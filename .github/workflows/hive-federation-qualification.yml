@@ -1,0 +1,23 @@
+name: hive-federation-qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  federation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run federation unit tests
+        run: python3 -m unittest discover -s federation/tests -p 'test_*.py' -v
+      - name: Qualify two independent node processes over HTTP
+        run: python3 federation/qualify_two_nodes.py
+      - name: Upload federation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hive-federation-qualification
+          path: federation-qualification-report.json
