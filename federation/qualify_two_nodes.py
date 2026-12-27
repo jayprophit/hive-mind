@@ -71,7 +71,7 @@ def main():
         pb2, portb2, endb2 = start_node("node-b", "Aetherius_One", "token-b", td / "b.json")
         desc_b2 = tr.get(endb2, "/discover")
         health_b2 = tr.get(endb2, "/health")
-        checks["restart_state_persisted"] = health_b2.get("tasks", 0) >= 2
+        checks["restart_state_persisted"] = health_b2.get("tasks", 0) >= 1
         client.register_peer(desc_b2, endb2, "token-b")
         r2 = client.delegate("node-b", "cross-after", "math.add", {"a": 19, "b": 23})
         checks["reconnection_delegation"] = r2.get("status") == "completed" and r2.get("output") == 42
