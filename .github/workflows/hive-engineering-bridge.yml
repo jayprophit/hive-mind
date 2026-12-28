@@ -1,0 +1,34 @@
+name: hive-engineering-bridge
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - federation/node_process.py
+      - federation/qualify_engineering_bridge.py
+      - .github/workflows/hive-engineering-bridge.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Materialize Agent-Bridge snapshot
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/jayprophit/Agent-Bridge/tarball/main" -o ab.tar.gz
+          mkdir -p /tmp/agent-bridge && tar -xzf ab.tar.gz --strip-components=1 -C /tmp/agent-bridge
+          rm -f ab.tar.gz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify Hive Mind independent nodes delegating engineering read through Agent-Bridge
+        env:
+          AGENT_BRIDGE_DIR: /tmp/agent-bridge
+        run: python3 federation/qualify_engineering_bridge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hive-engineering-bridge-evidence
+          path: federation-engineering-report.json
