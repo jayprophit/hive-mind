@@ -41,7 +41,7 @@ def main():
         ab_url = "http://127.0.0.1:%d" % port; deadline = time.time() + 25; health = None
         while time.time() < deadline:
             if ab.poll() is not None: raise RuntimeError("Agent-Bridge exited: " + (ab.stderr.read() or "")[:800])
-            try: health = get_json(ab_url + "/v1/health", token); break
+            try: health = get_json(ab_url + "/health", token); break
             except Exception: time.sleep(0.2)
         if not health: raise RuntimeError("Agent-Bridge not healthy")
         checks["agent_bridge_process_started"] = True
