@@ -39,6 +39,15 @@ def main():
                     "bytes": len(content.encode("utf-8")), "sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
                     "source_runtime": "Agent-Bridge", "protocol_version": "agent-bridge.v1"}
         node.register_handler("engineering.file_read", _engineering_file_read)
+    # Discovery and local execution must implement the same operator-selected
+    # capability set. Registering a handler does not grant execution authority.
+    configured = set(caps)
+    unavailable = configured.difference(node.handlers)
+    if unavailable:
+        ap.error("configured capabilities have no handler: " + ", ".join(sorted(unavailable)))
+    for capability in set(node.handlers).difference(configured):
+        del node.handlers[capability]
+
     server = NodeHTTPServer(node, {args.token}, port=args.port).start()
     print(f"READY {server.port} {server.endpoint}", flush=True)
     stop = False

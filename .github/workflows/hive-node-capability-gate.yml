@@ -1,0 +1,45 @@
+name: hive-node-capability-gate
+on:
+  pull_request:
+    paths:
+      - federation/**
+      - .github/workflows/hive-node-capability-gate.yml
+  push:
+    branches: [main]
+    paths:
+      - federation/**
+      - .github/workflows/hive-node-capability-gate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jayprophit/Agent-Bridge
+          ref: 503f22c4012adf014d58f566452f08bc0137f4dd
+          path: _agent_bridge
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Qualify real local and federated capability authorization
+        env:
+          AGENT_BRIDGE_DIR: ${{ github.workspace }}/_agent_bridge
+        run: python federation/qualify_node_capabilities.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hive-node-capability-${{ matrix.os }}
+          path: node-capability-report.json
+          if-no-files-found: error
