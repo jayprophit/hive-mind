@@ -2,19 +2,20 @@
 from __future__ import annotations
 import json, threading, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from federation.node import _strict_loads
 
 class HttpTransport:
     def __init__(self, timeout=5): self.timeout = timeout
     def get(self, endpoint, path="/discover", timeout=None):
         req = urllib.request.Request(endpoint.rstrip("/") + path, method="GET")
         with urllib.request.urlopen(req, timeout=timeout or self.timeout) as r:
-            return json.loads(r.read().decode())
+            return _strict_loads(r.read().decode())
     def post(self, endpoint, path, obj, timeout=None):
-        data = json.dumps(obj).encode()
+        data = json.dumps(obj, allow_nan=False).encode()
         req = urllib.request.Request(endpoint.rstrip("/") + path, data=data, method="POST",
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=timeout or self.timeout) as r:
-            return json.loads(r.read().decode())
+            return _strict_loads(r.read().decode())
 
 class NodeHTTPServer:
     def __init__(self, node, trusted_tokens, host="127.0.0.1", port=0):
@@ -23,7 +24,7 @@ class NodeHTTPServer:
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *a): pass
             def _send(self, code, payload):
-                raw = json.dumps(payload).encode(); self.send_response(code)
+                raw = json.dumps(payload, allow_nan=False).encode(); self.send_response(code)
                 self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(raw)))
                 self.end_headers(); self.wfile.write(raw)
             def do_GET(self):
@@ -36,7 +37,7 @@ class NodeHTTPServer:
                     n = int(self.headers.get("Content-Length", "0") or 0)
                     if n < 0 or n > 1000000:
                         return self._send(413, {"error": "invalid_length"})
-                    body = json.loads(self.rfile.read(n).decode() or "{}")
+                    body = _strict_loads(self.rfile.read(n).decode() or "{}")
                     if self.path == "/local":
                         if body.get("trust_token") not in owner.trusted_tokens:
                             return self._send(403, {"error": "permission_denied"})
