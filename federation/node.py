@@ -9,6 +9,7 @@ import contextlib
 import copy
 import hashlib
 import json
+import math
 import os
 import secrets
 import tempfile
@@ -28,6 +29,42 @@ class FederationError(ValueError):
 def _sha(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"),
                                      allow_nan=False).encode()).hexdigest()
+
+
+def _snapshot(value):
+    """Detach a strict JSON value without coercing caller-owned Python objects."""
+    kind = type(value)
+    if value is None or kind in (str, int, bool):
+        return value
+    if kind is float:
+        if not math.isfinite(value):
+            raise ValueError("nonfinite JSON number")
+        return value
+    if kind is list:
+        return [_snapshot(item) for item in value]
+    if kind is dict and all(type(key) is str for key in value):
+        return {key: _snapshot(item) for key, item in value.items()}
+    raise ValueError("only JSON values with string object keys are supported")
+
+
+def _strict_loads(raw):
+    def object_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate JSON object key")
+            result[key] = value
+        return result
+    return _snapshot(json.loads(raw, object_pairs_hook=object_pairs))
+
+
+def _request_snapshot(value):
+    try:
+        snap = _snapshot(value)
+        _sha(snap)  # also prove canonical serialization before reserving a task
+        return snap
+    except (ValueError, TypeError, RuntimeError, OverflowError) as exc:
+        raise FederationError("invalid JSON request", "invalid_request") from exc
 
 
 @contextlib.contextmanager
@@ -125,7 +162,7 @@ class FederationNode:
             self._save()
             raw = self.state_file.read_text(encoding="utf-8")
         try:
-            d = json.loads(raw)
+            d = _strict_loads(raw)
             if (not isinstance(d, dict) or not isinstance(d.get("tasks"), dict)
                     or not isinstance(d.get("peers"), dict) or not isinstance(d.get("events"), list)
                     or type(d.get("fence")) is not int or d["fence"] < 0
@@ -136,14 +173,14 @@ class FederationNode:
                 raise ValueError("state belongs to a different node")
             self.fence = d["fence"]; self.tasks = d["tasks"]
             self.peers = d["peers"]; self.events = d["events"]
-        except (OSError, ValueError, TypeError):
+        except (OSError, ValueError, TypeError, RuntimeError):
             raise FederationError("corrupt or mismatched node state file", "state_corrupt")
         if self._marker.exists():
             try:
-                marker = json.loads(self._marker.read_text(encoding="utf-8"))
+                marker = _strict_loads(self._marker.read_text(encoding="utf-8"))
                 if marker != {"node_id": self.node_id, "project_id": self.project_id}:
                     raise ValueError("marker belongs to another node")
-            except (ValueError, OSError):
+            except (ValueError, OSError, RuntimeError):
                 raise FederationError("node state marker invalid", "state_corrupt")
         elif initialise:
             _atomic_json(self._marker, {"node_id": self.node_id, "project_id": self.project_id})
@@ -174,8 +211,11 @@ class FederationNode:
                     "capabilities": list(self.capabilities), "tasks": len(self.tasks), "peers": len(self.peers)}
 
     def register_peer(self, descriptor, endpoint, trust_token):
+        descriptor = _request_snapshot(descriptor)
+        if not isinstance(descriptor, dict):
+            raise FederationError("invalid peer descriptor", "invalid_peer")
         pid = descriptor.get("node_id")
-        if not pid or pid == self.node_id:
+        if not isinstance(pid, str) or not pid or pid == self.node_id:
             raise FederationError("invalid peer identity", "invalid_peer")
         with self._guard():
             self.peers[pid] = {"descriptor": descriptor, "endpoint": endpoint.rstrip("/"),
@@ -200,9 +240,28 @@ class FederationNode:
     def _public(self, record):
         return copy.deepcopy({k: v for k,v in record.items() if k not in ("request_sha256", "claim_id")})
 
+    def _validate_cached(self, record, tid, capability, payload):
+        """Reject stale/corrupt receipts rather than publishing unbound output."""
+        payload_digest = _sha(payload)
+        try:
+            status = record["status"]
+            evidence = record["evidence"]
+            if (record["task_id"] != tid or record["capability"] != capability
+                    or record["payload_sha256"] != payload_digest
+                    or evidence["input_sha256"] != payload_digest
+                    or status not in ("running", "completed", "failed", "reconciliation_required")):
+                raise ValueError("cached claim mismatch")
+            if status == "completed":
+                if record["error"] is not None or evidence["output_sha256"] != _sha(_snapshot(record["output"])):
+                    raise ValueError("cached result mismatch")
+            elif record["output"] is not None or evidence["output_sha256"] is not None:
+                raise ValueError("unexpected cached result")
+        except (KeyError, ValueError, TypeError, RuntimeError, OverflowError) as exc:
+            raise FederationError("cached receipt requires reconciliation", "reconciliation_required") from exc
+
     def _claim(self, tid, capability, payload, identity, origin):
-        if not tid:
-            raise FederationError("task id required", "invalid_request")
+        if not tid or type(capability) is not str or not capability:
+            raise FederationError("task id and capability required", "invalid_request")
         digest = _sha({"capability": capability, "payload": payload, "identity": identity})
         with self._guard():
             old = self.tasks.get(tid)
@@ -213,6 +272,7 @@ class FederationNode:
                 if old["request_sha256"] != digest:
                     raise FederationError("task id already bound to a different request or caller",
                                           "idempotency_conflict")
+                self._validate_cached(old, tid, capability, payload)
                 result = self._public(old)
                 result["duplicate_suppressed"] = True
                 if old["status"] == "running":
@@ -233,28 +293,47 @@ class FederationNode:
             return claim, None
 
     def _finish(self, tid, claim, status, output=None, error=None, delegated=None):
+        # Validate and detach before mutating the running claim. If a callback
+        # returned an invalid/ambiguous result, never advertise completion.
+        try:
+            output, error = _snapshot(output), _snapshot(error)
+            delegated = _snapshot(delegated)
+            if status == "completed":
+                output_digest = _sha(output)
+            else:
+                output = None
+                output_digest = None
+        except (ValueError, TypeError, RuntimeError, OverflowError):
+            status, output, delegated, output_digest = "reconciliation_required", None, None, None
+            error = {"code": "invalid_result", "message": "result is not canonical JSON"}
         with self._guard():
             rec = self.tasks.get(tid)
             if not rec or rec.get("claim_id") != claim or rec.get("status") != "running":
                 raise FederationError("task claim no longer current", "reconciliation_required")
             rec.update(status=status, output=output, error=error)
-            rec["evidence"]["output_sha256"] = _sha(output) if output is not None else None
+            rec["evidence"]["output_sha256"] = output_digest
             if delegated is not None:
                 rec.update(node_id=delegated.get("node_id"), project_id=delegated.get("project_id"),
-                           evidence=delegated.get("evidence", {}),
-                           duplicate_suppressed=bool(delegated.get("duplicate_suppressed")))
+                           duplicate_suppressed=delegated.get("duplicate_suppressed") is True)
+                if status == "completed":
+                    rec["evidence"] = delegated["evidence"]
             self._event("task_" + status, task_id=tid, capability=rec["capability"], origin=rec["origin"])
             self._save()
             return self._public(rec)
 
     def _submit(self, tid, capability, payload, identity, origin):
+        payload = _request_snapshot(payload)
+        identity = _request_snapshot(identity)
         claim, duplicate = self._claim(tid, capability, payload, identity, origin)
         if duplicate is not None:
             return duplicate
+        handler = self.handlers.get(capability)
+        if handler is None:
+            # The handler has not been invoked, so this refusal is durable.
+            return self._finish(tid, claim, "failed",
+                                error={"code": "capability_unavailable", "message": str(capability)})
         try:
-            out = self._execute_handler(tid, capability, payload)
-        except FederationError as exc:
-            return self._finish(tid, claim, "failed", error={"code": exc.code, "message": str(exc)})
+            out = handler(payload)
         except Exception as exc:
             return self._finish(tid, claim, "reconciliation_required",
                                 error={"code": "reconciliation_required", "message": type(exc).__name__})
@@ -269,6 +348,9 @@ class FederationNode:
             raise FederationError("task must be object", "invalid_request")
         token = task.get("trust_token")
         if not isinstance(token, str) or token not in trusted_tokens:
+            raise FederationError("permission refused", "permission_denied")
+        task = _request_snapshot(task)
+        if task.get("trust_token") != token:
             raise FederationError("permission refused", "permission_denied")
         if task.get("target_node") not in (None, self.node_id):
             raise FederationError("wrong target node", "wrong_target")
@@ -289,9 +371,13 @@ class FederationNode:
 
     def delegate(self, peer_id, task_id, capability, payload, timeout=5):
         tid = str(task_id)
+        payload = _request_snapshot(payload)
         with self._guard():
             peer = copy.deepcopy(self.peers.get(peer_id))
-        identity = {"origin": "delegated", "peer": peer_id}
+        identity = {"origin": "delegated", "peer": peer_id,
+                    "target_project": peer["descriptor"].get("project_id") if peer else None,
+                    "endpoint": peer["endpoint"] if peer else None,
+                    "credential": _sha(peer["trust_token"]) if peer else None}
         claim, duplicate = self._claim(tid, capability, payload, identity, "delegated_to_" + peer_id)
         if duplicate is not None:
             return duplicate
@@ -306,17 +392,26 @@ class FederationNode:
         request = {"protocol_version": PROTOCOL_VERSION, "task_id": tid, "source_node": self.node_id,
                    "source_project": self.project_id, "target_node": peer_id,
                    "target_project": peer["descriptor"].get("project_id"),
-                   "capability": capability, "payload": payload, "trust_token": peer["trust_token"]}
+                   "capability": capability, "payload": _snapshot(payload), "trust_token": peer["trust_token"]}
         try:
             resp = self.transport.post(peer["endpoint"], "/task", request, timeout=timeout)
         except Exception as exc:
             with self._guard():
-                if peer_id in self.peers and self.peers[peer_id].get("endpoint") == peer["endpoint"]:
-                    self.peers[peer_id]["online"] = False
+                current = self.peers.get(peer_id)
+                if (current and current.get("endpoint") == peer["endpoint"]
+                        and current.get("trust_token") == peer["trust_token"]
+                        and current.get("descriptor") == peer["descriptor"]):
+                    current["online"] = False
                 self._event("peer_failure", peer_id=peer_id, error=type(exc).__name__)
                 self._save()
             return self._finish(tid, claim, "reconciliation_required",
                                 error={"code": "peer_unreachable", "message": type(exc).__name__})
+        try:
+            resp = _snapshot(resp)
+            _sha(resp)
+        except (ValueError, TypeError, RuntimeError, OverflowError):
+            return self._finish(tid, claim, "reconciliation_required",
+                                error={"code": "invalid_response", "message": "noncanonical JSON response"})
         if (not isinstance(resp, dict) or resp.get("task_id") != tid
                 or resp.get("node_id") != peer_id or resp.get("project_id") != peer["descriptor"].get("project_id")
                 or resp.get("capability") != capability or resp.get("payload_sha256") != _sha(payload)):
@@ -324,12 +419,15 @@ class FederationNode:
                                 error={"code": "invalid_response", "message": "protocol mismatch"})
         status = resp.get("status")
         evidence = resp.get("evidence")
-        if status == "completed" and (not isinstance(evidence, dict)
+        if status == "completed" and ("output" not in resp or resp.get("error") is not None
+                or not isinstance(evidence, dict)
                 or evidence.get("input_sha256") != _sha(payload)
                 or evidence.get("output_sha256") != _sha(resp.get("output"))):
             return self._finish(tid, claim, "reconciliation_required",
                                 error={"code": "evidence_mismatch", "message": "remote evidence mismatch"})
-        if status not in ("completed", "failed", "reconciliation_required"):
-            status = "reconciliation_required"
+        if status not in ("completed", "failed", "reconciliation_required") or (
+                status != "completed" and resp.get("output") is not None):
+            return self._finish(tid, claim, "reconciliation_required",
+                                error={"code": "invalid_response", "message": "inconsistent response state"})
         return self._finish(tid, claim, status,
                             output=resp.get("output"), error=resp.get("error"), delegated=resp)
