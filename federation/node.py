@@ -274,6 +274,11 @@ class FederationNode:
             raise FederationError("wrong target node", "wrong_target")
         if task.get("target_project") not in (None, self.project_id):
             raise FederationError("wrong target project", "permission_denied")
+        # protocol version must be declared and compatible before anything executes
+        if task.get("protocol_version") != PROTOCOL_VERSION:
+            raise FederationError(
+                "unsupported protocol version: " + str(task.get("protocol_version")),
+                "protocol_version_unsupported")
         tid = str(task.get("task_id", ""))
         if not tid or task.get("capability") not in self.capabilities:
             raise FederationError("task id or capability invalid", "capability_unavailable")
