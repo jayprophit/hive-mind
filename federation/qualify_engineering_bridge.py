@@ -65,7 +65,7 @@ def main():
         except urllib.error.HTTPError as e: checks["permission_refusal"] = e.code == 403
         pb.terminate(); pb.wait(timeout=5)
         rdown = client.delegate("node-b", "eng-down", "engineering.file_read", {"path": "requirements.md"})
-        checks["peer_failure_isolated"] = rdown.get("status") == "failed"
+        checks["peer_failure_isolated"] = rdown.get("status") == "reconciliation_required"
         local_a = client.delegate("node-a", "local-a-107", "echo.upper", {"text": "still here"})
         checks["unaffected_node_standalone"] = local_a.get("status") == "completed" and local_a.get("output") == "STILL HERE"
         pb2, _, endb2 = start_node("node-b", "Ergynth", "token-b", td / "b.json", "engineering.file_read,echo.upper", ab_url, token, str(ws))
