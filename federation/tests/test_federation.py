@@ -30,8 +30,11 @@ class FederationTests(unittest.TestCase):
     def test_delegation_and_duplicate_prevention(self):
         r = self.client.delegate("b", "x1", "echo.upper", {"text":"fed"})
         self.assertEqual(r["status"], "completed"); self.assertEqual(r["output"], "FED")
-        again = self.client.delegate("b", "x1", "echo.upper", {"text":"changed"})
+        again = self.client.delegate("b", "x1", "echo.upper", {"text":"fed"})
         self.assertTrue(again["duplicate_suppressed"]); self.assertEqual(again["output"], "FED")
+        with self.assertRaises(FederationError) as cm:
+            self.client.delegate("b", "x1", "echo.upper", {"text":"changed"})
+        self.assertEqual(cm.exception.code, "idempotency_conflict")
     def test_permission_denied_and_offline_recovery(self):
         with self.assertRaises(FederationError) as cm:
             self.b.execute_remote({"task_id":"bad","capability":"echo.upper","payload":{"text":"x"},"trust_token":"wrong"}, {"tb"})
@@ -47,6 +50,6 @@ class FederationTests(unittest.TestCase):
             n.register_handler("echo.upper", lambda x: x["text"].upper())
             n.local_submit("p1", "echo.upper", {"text":"persist"})
             n2 = FederationNode("n", "Ergynth", ["echo.upper"], state_file=p)
-            self.assertIn("p1", n2.tasks); self.assertTrue(n2.local_submit("p1", "echo.upper", {"text":"x"})["duplicate_suppressed"])
+            self.assertIn("p1", n2.tasks); self.assertTrue(n2.local_submit("p1", "echo.upper", {"text":"persist"})["duplicate_suppressed"])
 
 if __name__ == "__main__": unittest.main()
