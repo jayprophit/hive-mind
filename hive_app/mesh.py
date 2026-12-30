@@ -168,11 +168,25 @@ class WorkerRegistry:
         return {"ok": True, "worker_id": worker_id, "revoked": True}
 
     def authenticate(self, worker_id: str, token: str | None) -> bool:
+        # Crypto identities must never silently fall back to legacy token auth.
+        if worker_id in self.workers and self.workers[worker_id].get("crypto_identity"):
+            return False
+        if worker_id not in self.workers and self.state_db:
+            con = sqlite3.connect(self.state_db, timeout=30)
+            try:
+                row = con.execute("SELECT revoked FROM identities WHERE worker_id=?", (worker_id,)).fetchone()
+                if row is not None:
+                    return False  # known crypto identity: require signed challenge
+            finally:
+                con.close()
         import hmac
         exp = self._tokens.get(str(worker_id))
         if not exp or not token:
             return False
         return hmac.compare_digest(exp, hashlib.sha256(str(token).encode()).hexdigest())
+
+    def authenticate_signed(self, worker_id: str, nonce: str, signature: dict) -> dict:
+        return self.verify_challenge(worker_id, nonce, signature)
 
     def verify_capabilities(self, worker_id: str, verified_capabilities, evidence: str) -> dict:
         """Capabilities are untrusted self-declarations until independently verified (HM-F015)."""
@@ -263,12 +277,12 @@ class MeshScheduler:
         return hashlib.sha256((self.secret + "|" + blob).encode()).hexdigest()
 
     def dispatch(self, task_id: str, capability: str, worker_id: str, token: str,
-                 units: float = 1.0, quota: dict | None = None) -> dict:
+                 units: float = 1.0, quota: dict | None = None, _auth_verified: bool = False) -> dict:
         tid = str(task_id)
         if tid in self.ledger and self.ledger[tid]["status"] in ("completed", "in_progress"):
             return {"ok": False, "error": "duplicate_task_suppressed", "task_id": tid,
                     "status": self.ledger[tid]["status"], "result": self.ledger[tid].get("result")}
-        if not self.registry.authenticate(worker_id, token):
+        if not _auth_verified and not self.registry.authenticate(worker_id, token):
             return {"ok": False, "error": "unauthenticated_worker"}
         w = self.registry.workers.get(worker_id)
         if not w or capability not in w["capabilities"]:
@@ -305,9 +319,17 @@ class MeshScheduler:
         return {"valid": valid, "task_id": str(task_id), "worker_id": rec.get("worker_id"),
                 "tampered": not valid}
 
-    def complete(self, task_id: str, worker_id: str, token: str, result) -> dict:
+    def dispatch_signed(self, task_id: str, capability: str, worker_id: str, nonce: str,
+                        signature: dict, units: float = 1.0, quota: dict | None = None) -> dict:
+        """Dispatch requiring asymmetric worker proof; no legacy token fallback (HM-F030)."""
+        proof = self.registry.authenticate_signed(worker_id, nonce, signature)
+        if not proof.get("ok"):
+            return {"ok": False, "error": "signed_auth_failed", "detail": proof.get("error")}
+        return self.dispatch(task_id, capability, worker_id, "", units=units, quota=quota, _auth_verified=True)
+
+    def complete(self, task_id: str, worker_id: str, token: str, result, _auth_verified: bool = False) -> dict:
         tid = str(task_id)
-        if not self.registry.authenticate(worker_id, token):
+        if not _auth_verified and not self.registry.authenticate(worker_id, token):
             return {"ok": False, "error": "unauthenticated_worker"}
         rec = self.ledger.get(tid)
         if rec and rec["status"] == "completed":
@@ -322,6 +344,12 @@ class MeshScheduler:
             if l["task_id"] == tid and l["state"] == "active":
                 l["state"] = "completed"
         return {"ok": True, "duplicate_suppressed": False, "result": result, "executions": 1}
+
+    def complete_signed(self, task_id: str, worker_id: str, nonce: str, signature: dict, result) -> dict:
+        proof = self.registry.authenticate_signed(worker_id, nonce, signature)
+        if not proof.get("ok"):
+            return {"ok": False, "error": "signed_auth_failed", "detail": proof.get("error")}
+        return self.complete(task_id, worker_id, "", result, _auth_verified=True)
 
     def reclaim_expired(self, task_id: str, new_worker_id: str, token: str,
                         units: float = 1.0, quota: dict | None = None) -> dict:
