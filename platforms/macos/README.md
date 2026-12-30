@@ -11,7 +11,7 @@ xcode-select --install                 # git + compilers
 brew install ollama node python@3.12
 
 # Clone and inspect
-git clone https://github.com/jayprophit/hive-mind-rea-template.git ~/hive
+git clone https://github.com/jayprophit/hive-mind.git ~/hive
 cd ~/hive
 python3 scripts/doctor.py
 
