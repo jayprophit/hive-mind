@@ -109,6 +109,44 @@ class MultiProcessQualificationTests(unittest.TestCase):
             self.assertFalse(ledger.reserve("a1", 1)["allowed"])
             self.assertEqual(ledger.status("a1")["reserved"], 5.0)
 
+    def test_hm_f028_abrupt_process_termination_recovery(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as td:
+            db = str(Path(td) / "kill.sqlite3")
+            from hive_app.governance import DurableBudgetLedger
+            DurableBudgetLedger(db).set_budget("a1", 5)
+            child_code = (
+                "import sys, time; sys.path.insert(0, sys.argv[1]);"
+                "from hive_app.governance import DurableBudgetLedger as L;"
+                "r=L(sys.argv[2]).reserve('a1', 2);"
+                "print(r['reservation_id'] if r.get('allowed') else 'DENIED', flush=True);"
+                "time.sleep(60)"
+            )
+            proc = subprocess.Popen([sys.executable, "-c", child_code, str(ROOT), db],
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            try:
+                line = proc.stdout.readline().strip()
+                self.assertTrue(line.startswith("dres-"), line)
+                # Abrupt termination after confirmed durable reservation, before commit
+                proc.kill()
+                proc.wait(timeout=15)
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+            rid = line
+            ledger = DurableBudgetLedger(db)
+            self.assertEqual(ledger.status("a1")["reserved"], 2.0)
+            self.assertEqual(ledger.status("a1")["spent"], 0.0)
+            # Capacity remains reduced after abrupt kill; uncertain outcome is NOT auto-released
+            self.assertTrue(ledger.reserve("a1", 3)["allowed"])
+            self.assertFalse(ledger.reserve("a1", 1)["allowed"])
+            # Explicit reconciliation/release restores 2 units
+            self.assertTrue(ledger.release(rid)["ok"])
+            self.assertEqual(ledger.status("a1")["reserved"], 3.0)
+            self.assertTrue(ledger.reserve("a1", 2)["allowed"])
+            self.assertFalse(ledger.reserve("a1", 1)["allowed"])
+            self.assertEqual(ledger.status("a1")["spent"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
