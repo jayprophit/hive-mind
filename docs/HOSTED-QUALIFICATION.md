@@ -22,5 +22,18 @@ test (`tests/test_p1_hosted.py`), skipped on iOS where subprocess is unavailable
 It executes on hosted Linux/Windows CI; until its hosted result is observed this
 increment is not hosted-qualified.
 
+## Reported P1b hosted result (Kai)
+
+- Commit `d251076baf57da3cb87b93712a25fb6426b0e5cb`, workflow `52842073496` success,
+  verification job `163577995037`.
+- Repository tests **67/67**, federation **4/4**, benchmark **21/21 / 50/50** fixture,
+  Linux + Windows smoke passed, macOS opt-in skipped, benchmark duration 1,470 ms.
+- `test_hm_f017_f028_real_independent_processes_share_budget ... ok` passed in the
+  primary verification job. Windows job was cross-platform smoke only; full
+  multi-process suite on Windows was not previously established.
+- This revision adds a `cross-platform-smoke` matrix step that runs
+  `tests/test_p1_hosted.py` on both Ubuntu and Windows runners; its hosted result
+  remains pending.
+
 Distinction: hosted HTTP success does not qualify native iOS HTTP serving;
 iOS continues to use `InProcessBus` or remote transport.
