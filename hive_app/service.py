@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "knowledge.db"
 STACK_PATH = ROOT / "core" / "stack.yaml"
 REPORT_PATH = ROOT / "docs" / "BENCHMARK-REPORT.md"
+ATLAS_PATH = ROOT / "data" / "inspiration-atlas.json"
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 STATIC_TYPES = {
@@ -181,6 +182,81 @@ def health() -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Inspiration atlas (cross-domain signals with epistemic status)
+# ---------------------------------------------------------------------------
+def load_atlas(path: Path | None = None) -> dict:
+    target = Path(path or ATLAS_PATH)
+    with open(target, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _atlas_counts(atlas: dict) -> dict:
+    counts: dict = {}
+    for entry in atlas.get("entries", []):
+        d = entry.get("domain", "other")
+        counts[d] = counts.get(d, 0) + 1
+    return counts
+
+
+def atlas_stats(path: Path | None = None) -> dict:
+    atlas = load_atlas(path)
+    counts = _atlas_counts(atlas)
+    domains = [{"id": d["id"], "label": d.get("label", d["id"]), "count": counts.get(d["id"], 0)}
+               for d in atlas.get("domains", [])]
+    return {
+        "schema": atlas.get("schema"),
+        "title": atlas.get("title"),
+        "version": atlas.get("version"),
+        "updated": atlas.get("updated"),
+        "entry_count": len(atlas.get("entries", [])),
+        "domain_count": len(domains),
+        "domains": domains,
+    }
+
+
+def atlas_search(query: str = "", domain: str = "", status: str = "",
+                 limit: int = 12, path: Path | None = None) -> dict:
+    atlas = load_atlas(path)
+    q = (query or "").strip()[:120].lower()
+    domain = (domain or "").strip().lower()
+    status = (status or "").strip().lower()
+    try:
+        limit = max(1, min(int(limit), 50))
+    except (TypeError, ValueError):
+        limit = 12
+    tokens = [t for t in re.split(r"[^0-9a-z_]+", q) if len(t) >= 2]
+    scored = []
+    for entry in atlas.get("entries", []):
+        if domain and entry.get("domain") != domain:
+            continue
+        if status and entry.get("epistemic_status") != status:
+            continue
+        blob = " ".join(str(entry.get(k, "")) for k in
+                        ("title", "creator", "source_type", "epistemic_status", "what_to_borrow",
+                         "hive_mind_application", "source_ref")).lower()
+        if tokens:
+            hits = sum(1 for t in tokens if t in blob)
+            if hits == 0:
+                continue
+            score = hits + (2 if any(t in str(entry.get("title", "")).lower() for t in tokens) else 0)
+        else:
+            score = 1
+        scored.append((score, entry))
+    scored.sort(key=lambda pair: (-pair[0], pair[1].get("id", "")))
+    results = [
+        {"id": e.get("id"), "domain": e.get("domain"), "title": e.get("title"),
+         "year": e.get("year"), "creator": e.get("creator"),
+         "epistemic_status": e.get("epistemic_status"),
+         "what_to_borrow": e.get("what_to_borrow"),
+         "hive_mind_application": e.get("hive_mind_application"),
+         "source_ref": e.get("source_ref")}
+        for _score, e in scored[:limit]
+    ]
+    return {"query": q, "domain": domain, "status": status, "limit": limit,
+            "count": len(results), "results": results}
+
+
+# ---------------------------------------------------------------------------
 # Testable dispatch (no sockets required)
 # ---------------------------------------------------------------------------
 def dispatch(method: str, target: str, db_path: Path | None = None,
@@ -212,6 +288,16 @@ def dispatch(method: str, target: str, db_path: Path | None = None,
         return json_response(200, knowledge_search(q, limit, db_path))
     if path == "/api/federation":
         return json_response(200, federation_info())
+    if path == "/api/atlas":
+        return json_response(200, load_atlas())
+    if path == "/api/atlas/stats":
+        return json_response(200, atlas_stats())
+    if path == "/api/atlas/search":
+        q = qs.get("q", [""])[0]
+        domain = qs.get("domain", [""])[0]
+        status = qs.get("status", [""])[0]
+        limit = qs.get("limit", ["12"])[0]
+        return json_response(200, atlas_search(q, domain, status, limit))
     if path == "/api/benchmark":
         return json_response(200, benchmark_summary(report_path))
 
