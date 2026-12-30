@@ -131,7 +131,7 @@ def check_required_docs() -> tuple[bool, str, float]:
         "GOVERNANCE_AND_COMPLIANCE.md", "ONBOARDING_AND_NETWORK_ID.md",
         "docs/TEAM-BRIEF.md", "docs/GAP-ANALYSIS.md", "docs/REQUEST-LEDGER.md",
         "docs/REA-EVIDENCE.md", "docs/LEGAL-REVIEW.md", "docs/TROUBLESHOOTING.md",
-        "docs/BENCHMARK-REPORT.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
+        "docs/BENCHMARK-REPORT.md", "docs/FULL-STACK-APP.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
     ]
     missing = [d for d in docs if not (ROOT / d).is_file() or (ROOT / d).stat().st_size == 0]
     ms = (time.perf_counter() - t0) * 1000
@@ -221,6 +221,31 @@ def check_federation_feature_markers() -> tuple[bool, str, float]:
     return ok, "federation tests cover permission, dedupe, persistence, offline recovery", ms
 
 
+def check_fullstack() -> tuple[bool, str, float]:
+    t0 = time.perf_counter()
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from hive_app import service
+    status, _, body, _ = service.dispatch("GET", "/api/health")
+    health = json.loads(body) if status == 200 else {}
+    status2, _, body2, _ = service.dispatch("GET", "/api/stack")
+    stack = json.loads(body2) if status2 == 200 else {}
+    status3, _, body3, _ = service.dispatch("GET", "/api/knowledge/stats")
+    stats = json.loads(body3) if status3 == 200 else {}
+    status4, _, body4, _ = service.dispatch("GET", "/api/knowledge/search?q=hive&limit=3")
+    search = json.loads(body4) if status4 == 200 else {}
+    status5, _, body5, _ = service.dispatch("GET", "/api/federation")
+    fed = json.loads(body5) if status5 == 200 else {}
+    status6, _, body6, _ = service.dispatch("GET", "/")
+    status7, _, _, _ = service.dispatch("POST", "/api/health")
+    ok = (health.get("status") == "ok" and stack.get("component_count", 0) >= 8
+          and stats.get("counts", {}).get("documents", 0) > 0 and search.get("count", 0) > 0
+          and fed.get("protocol_version") == "aetherius.federation/v1"
+          and status6 == 200 and b"Hive Mind" in body6 and status7 == 405)
+    ms = (time.perf_counter() - t0) * 1000
+    return ok, "full-stack endpoints (health/stack/knowledge/federation/dashboard) respond locally", ms
+
+
 def check_tests_and_benchmark_present() -> tuple[bool, str, float]:
     t0 = time.perf_counter()
     tests = sorted((ROOT / "tests").glob("test_*.py"))
@@ -252,7 +277,7 @@ def check_licensing_governance() -> tuple[bool, str, float]:
 def check_readme_sections() -> tuple[bool, str, float]:
     t0 = time.perf_counter()
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    needed = ["## Quick start", "## Verified status", "## Troubleshooting", "## Build benchmark", "docs/BENCHMARK-REPORT.md"]
+    needed = ["## Quick start", "## Verified status", "## Troubleshooting", "## Build benchmark", "## Full-stack app", "docs/BENCHMARK-REPORT.md"]
     missing = [n for n in needed if n not in text]
     ms = (time.perf_counter() - t0) * 1000
     return not missing, ("README covers quick start, status, troubleshooting, benchmark" if not missing else "missing: " + ", ".join(missing)), ms
@@ -270,6 +295,7 @@ CHECKS = [
     ("readme_sections", "README navigation/benchmark section", check_readme_sections),
     ("stack_config", "Portable stack definition", check_stack_config),
     ("module_layout", "Repository layer structure", check_module_layout),
+    ("fullstack", "Full-stack API + dashboard endpoint logic", check_fullstack),
     ("secret_scan", "No hard-coded credentials", check_secret_scan),
     ("gitignore", "Runtime state ignored", check_gitignore_state),
     ("knowledge_db", "Knowledge DB integrity + FTS latency", check_knowledge_db),
@@ -279,7 +305,7 @@ CHECKS = [
 ]
 
 RUBRIC = [
-    ("Functionality", ["scripts_compile", "doctor", "bootstrap", "federation_tests"]),
+    ("Functionality", ["scripts_compile", "doctor", "bootstrap", "federation_tests", "fullstack"]),
     ("Architecture", ["stack_config", "module_layout"]),
     ("Security", ["secret_scan", "federation_features", "gitignore"]),
     ("Reliability", ["federation_tests", "federation_features", "rea_evidence", "knowledge_db"]),
@@ -287,7 +313,7 @@ RUBRIC = [
     ("Documentation", ["required_docs", "readme_sections", "platform_ci"]),
     ("Compatibility", ["platform_ci", "scripts_compile"]),
     ("Sustainability", ["licensing_governance", "required_docs"]),
-    ("Deployment", ["bootstrap", "doctor", "platform_ci"]),
+    ("Deployment", ["bootstrap", "doctor", "platform_ci", "fullstack"]),
     ("Maintainability", ["tests_benchmark", "federation_tests", "readme_sections"]),
 ]
 
