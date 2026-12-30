@@ -1,4 +1,4 @@
-# Hive Mind REA Template
+# Hive Mind
 
 > **Shared component of Genesis, Aetherius-OS and Aetherius One — Agent Communication Bridge:** hive-mind is being merged into [`Genesis-Model`](https://github.com/jayprophit/Genesis-Model) as the **agent communication bridge**, and the same bridge is shared/integrated into **Aetherius-OS** and **Aetherius One**, so AI agents can talk across 5+ communication languages/protocols (ATSM, MCP, A2A, FIPA-ACL/KQML, AgentSpeak/Jason, and **Gobble** once the owner supplies its grammar). See [Agent Communication Bridge](https://github.com/jayprophit/Genesis-Model/blob/main/docs/AGENT-COMMUNICATION-BRIDGE.md) and the [starred repo absorption map](https://github.com/jayprophit/Aetherius-OS/blob/master/docs/STARRED-REPO-ABSORPTION-MAP.md). The old repository is retired only after all three integrations are verified.
 
@@ -54,8 +54,8 @@ capacity-limited, so the macOS smoke job is opt-in via manual workflow_dispatch
 ## Quick start
 
 ```bash
-git clone https://github.com/jayprophit/hive-mind-rea-template.git
-cd hive-mind-rea-template
+git clone https://github.com/jayprophit/hive-mind.git
+cd hive-mind
 python scripts/doctor.py          # what does this machine already have?
 python scripts/bootstrap.py       # dry run: show what would change
 python scripts/bootstrap.py --apply --scaffold-vault
@@ -277,7 +277,7 @@ The vault is the memory; the loop is the thing that keeps it honest.
    ```
 2. **Clone, don't copy.** Copying a working tree brings stale locks with it.
    ```powershell
-   git clone https://github.com/jayprophit/hive-mind-rea-template.git C:\hive
+   git clone https://github.com/jayprophit/hive-mind.git C:\hive
    cd C:\hive
    ```
 3. **Check the machine before changing it.**
@@ -435,6 +435,8 @@ any driver update.
 Part of the same build:
 
 - [`jayprophit/Aetherius-OS`](https://github.com/jayprophit/Aetherius-OS) — AI operating system shell
+- [`jayprophit/Aetherius_One`](https://github.com/jayprophit/Aetherius_One) — engineering harness and orchestration environment
+- [`jayprophit/Genesis`](https://github.com/jayprophit/Genesis) — native intelligence core (absorbs the agent communication bridge)
 - [`jayprophit/Agent-Bridge`](https://github.com/jayprophit/Agent-Bridge) — unified agent/tool runtime
 - [`jayprophit/craft-anything`](https://github.com/jayprophit/craft-anything) — investigation engine (fork)
 
