@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Install established crypto provider (hosted qualification only)
+        run: python -m pip install cryptography
       - name: Check Python scripts compile
         run: python -m compileall -q scripts hive_app tests
       - name: Run repository and federation tests
