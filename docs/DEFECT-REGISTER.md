@@ -17,5 +17,22 @@ Status meanings: **remediated-in-code** = bounded mechanism + automated test add
 | HM-F011 | Distributed workers may report inaccurate capabilities/telemetry | Self-reported telemetry unverified | `mesh.WorkerRegistry` separates self-reported vs measured telemetry, flags mismatches, energy summary measured-only; test `test_hm_f011_worker_telemetry_mismatch_and_energy` | remediated-in-code (in-process model) |
 | HM-F012 | Research references may be unvalidated | Source refs accepted without checks | `research.source_authenticity` format check, never claims verified without evidence; ingest records `format_ok_unverified`; test `test_hm_f012_source_authenticity_never_claimed` | remediated-in-code |
 
+## Additional findings HM-F013..HM-F024 (investigated this phase)
+
+| ID | Finding | Remediation / investigation evidence | Status |
+|---|---|---|---|
+| HM-F013 | Correlation discount calibration | Discount remains an experimental heuristic; calibrated_confidence/independence_factor exposed; fixture tests only; empirical calibration open | investigated-in-code |
+| HM-F014 | Collective confidence inflation | `calibrated_confidence` lowers confidence under correlated voters; `confidence_inflation_flag`; test F013/F014 | remediated-in-code |
+| HM-F015 | Untrusted worker capability declarations | `declared_capabilities` vs `verified_capabilities`; discovery can require verified capabilities; test | remediated-in-code |
+| HM-F016 | Stale/replayed worker telemetry | `report_telemetry` rejects stale timestamps, future timestamps and non-monotonic sequences; test | remediated-in-code |
+| HM-F017 | Persistent multi-process budget consistency | SQLite WAL `DurableBudgetLedger` with BEGIN IMMEDIATE reserve/commit/release across connections; 20-thread test | remediated-in-code |
+| HM-F018 | Checkpoint authenticity | Checkpoint digest binds task+worker+state; tampered/stolen checkpoint rejected; recovery verifies | remediated-in-code |
+| HM-F019 | Cross-tenant knowledge leakage | Tenant-scoped keys/search/export/delete tests extend HM-F003 | remediated-in-code (tests) |
+| HM-F020 | Research provenance/source independence | `source_independence` groups shared authors/sources; warns distinct labels do not prove statistical independence | investigated-in-code |
+| HM-F021 | Agent collusion/correlated failures | Duplicate evidence-ref collusion flags + correlation discount; no claim of statistical independence | remediated-in-code |
+| HM-F022 | Authenticated write-path coverage | Write endpoints intentionally disabled (405); threat model documented in `docs/WRITE-PATH-THREAT-MODEL.md`; no write path claimed | controlled-open |
+| HM-F023 | Candidate-controlled qualification policies | Benchmark explicitly fixture-only; self-assessment not independent acceptance; independent reviewer required | open (policy) |
+| HM-F024 | Distributed workload resource exhaustion | Mesh quotas enforce max units + max active tasks; queue/body limits remain for real deployment | remediated-in-code (model) |
+
 ## Closure criteria
 Each item requires: bounded mechanism + regression test + hosted CI pass + independent reviewer acceptance for closure to `closed`. Current statuses remain `remediated-in-code` until independent review.
