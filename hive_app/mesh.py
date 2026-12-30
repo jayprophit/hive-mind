@@ -23,6 +23,8 @@ class WorkerRegistry:
     def __init__(self):
         self.workers: dict = {}
         self._tokens: dict = {}
+        self._challenges: dict = {}
+        self.fence_counter: int = 0
 
     def register(self, worker_id: str, token: str, capabilities, *, domains=None,
                  resources: dict | None = None, authorization_scope: str = "local",
@@ -45,6 +47,36 @@ class WorkerRegistry:
         }
         self.workers[wid] = rec
         return copy.deepcopy(rec)
+
+    def issue_challenge(self, worker_id: str, ttl_seconds: float = 60.0) -> dict:
+        """Issue a single-use, expiring challenge for worker proof-of-identity (HM-F030)."""
+        import secrets
+        if worker_id not in self.workers:
+            return {"ok": False, "error": "unknown_worker"}
+        nonce = secrets.token_hex(16)
+        self._challenges[nonce] = {"worker_id": worker_id, "expires_at": time.time() + float(ttl_seconds), "used": False}
+        return {"ok": True, "worker_id": worker_id, "nonce": nonce, "algorithm": "HMAC-SHA256(token_hash, nonce)"}
+
+    def verify_challenge(self, worker_id: str, nonce: str, proof: str) -> dict:
+        rec = self._challenges.get(nonce)
+        if not rec:
+            return {"ok": False, "error": "unknown_nonce"}
+        if rec["used"]:
+            return {"ok": False, "error": "replayed_nonce"}
+        if rec["worker_id"] != worker_id:
+            return {"ok": False, "error": "worker_mismatch"}
+        if rec["expires_at"] < time.time():
+            return {"ok": False, "error": "expired_nonce"}
+        expected = hmac.new(self._tokens.get(worker_id, "").encode(), nonce.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(expected, str(proof)):
+            return {"ok": False, "error": "invalid_proof"}
+        rec["used"] = True
+        return {"ok": True, "worker_id": worker_id, "proof_verified": True, "evidence": "nonce:" + nonce[:8]}
+
+    def worker_proof(self, worker_id: str, token: str, nonce: str) -> str:
+        """Client-side helper: HMAC-SHA256 keyed by token_hash (never exports raw token)."""
+        token_hash = hashlib.sha256(str(token).encode()).hexdigest()
+        return hmac.new(token_hash.encode(), nonce.encode(), hashlib.sha256).hexdigest()
 
     def authenticate(self, worker_id: str, token: str | None) -> bool:
         import hmac
@@ -133,6 +165,7 @@ class MeshScheduler:
         self.leases: dict = {}
         self.ledger: dict = {}
         self.checkpoints: dict = {}
+        self.fence_counter: int = 0
 
     def _checkpoint_digest(self, task_id: str, worker_id: str, state: dict) -> str:
         import json
@@ -200,6 +233,42 @@ class MeshScheduler:
             if l["task_id"] == tid and l["state"] == "active":
                 l["state"] = "completed"
         return {"ok": True, "duplicate_suppressed": False, "result": result, "executions": 1}
+
+    def reclaim_expired(self, task_id: str, new_worker_id: str, token: str,
+                        units: float = 1.0, quota: dict | None = None) -> dict:
+        """Atomic expired-lease reclaim with fence increment (HM-F029)."""
+        tid = str(task_id)
+        rec = self.ledger.get(tid)
+        if not rec:
+            return {"ok": False, "error": "unknown_task"}
+        if rec["status"] == "completed":
+            return {"ok": False, "error": "task_already_completed", "duplicate_suppressed": True,
+                    "result": rec.get("result")}
+        if not self.registry.authenticate(new_worker_id, token):
+            return {"ok": False, "error": "unauthenticated_worker"}
+        expired = [l for l in self.leases.values()
+                   if l["task_id"] == tid and l["state"] == "active" and l["expires_at"] < time.time()]
+        if not expired and rec["status"] != "requires_recovery":
+            return {"ok": False, "error": "lease_not_expired"}
+        if quota is not None:
+            active = sum(1 for l in self.leases.values()
+                         if l.get("worker_id") == new_worker_id and l.get("state") == "active")
+            if active >= int(quota.get("max_tasks", 10**9)):
+                return {"ok": False, "error": "quota_exceeded"}
+        for l in expired:
+            l["state"] = "expired"
+        self.fence_counter += 1
+        lease_id = "lease-reclaim-" + hashlib.sha256((tid + new_worker_id + str(self.fence_counter)).encode()).hexdigest()[:12]
+        self.leases[lease_id] = {"lease_id": lease_id, "task_id": tid, "worker_id": new_worker_id,
+                                 "capability": rec.get("capability", ""), "units": float(units),
+                                 "state": "active", "fence": self.fence_counter,
+                                 "expires_at": time.time() + self.default_lease}
+        rec["worker_id"] = new_worker_id
+        rec["status"] = "in_progress"
+        rec["fence"] = self.fence_counter
+        return {"ok": True, "lease_id": lease_id, "task_id": tid, "worker_id": new_worker_id,
+                "fence": self.fence_counter, "checkpoint_preserved": tid in self.checkpoints,
+                "duplicate_suppressed": False}
 
     def recover_expired(self, task_id: str) -> dict:
         tid = str(task_id)
