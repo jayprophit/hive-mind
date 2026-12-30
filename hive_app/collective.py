@@ -205,6 +205,48 @@ class MemoryStore:
         return {"schema": "hive.memory/v1", "tenant_scope": tenant, "entries": self.query(tenant=tenant),
                 "note": "Memory updates are not model fine-tuning."}
 
+    def merge(self, remote_entries: list, tenant: str = "default") -> dict:
+        """Conflict-aware merge for distributed memory (HM-F031).
+
+        Same version + different content -> preserved as a conflict for review;
+        strictly newer version replaces local; older/equal duplicate skipped.
+        """
+        applied, skipped, conflicts = [], [], []
+        for incoming in remote_entries:
+            if incoming.get("tenant", tenant) != tenant:
+                skipped.append({"id": incoming.get("id"), "reason": "tenant_mismatch"})
+                continue
+            mem_id = incoming.get("id")
+            if not mem_id:
+                continue
+            local = self.get(mem_id, tenant=tenant)
+            in_ver = int(incoming.get("version", 1))
+            if local is None:
+                key = self._key(tenant, mem_id)
+                rec = copy.deepcopy(incoming)
+                rec["tenant"] = tenant
+                rec.setdefault("version", 1)
+                self.entries[key] = rec
+                self._enforce_retention()
+                applied.append(mem_id)
+                continue
+            lv = int(local.get("version", 1))
+            if in_ver == lv and incoming.get("content") != local.get("content"):
+                conflicts.append({"id": mem_id, "local_version": lv, "remote_version": in_ver,
+                                  "resolution": "preserved_for_review", "local": local.get("content"),
+                                  "remote": incoming.get("content")})
+            elif in_ver > lv:
+                key = self._key(tenant, mem_id)
+                rec = copy.deepcopy(incoming)
+                rec["tenant"] = tenant
+                rec["supersedes"] = local.get("content")
+                self.entries[key] = rec
+                applied.append(mem_id)
+            else:
+                skipped.append({"id": mem_id, "reason": "not_newer"})
+        return {"applied": applied, "skipped": skipped, "conflicts": conflicts,
+                "conflict_policy": "preserve_for_review", "tenant": tenant}
+
 
 def critique(proposal: dict, evidence_refs: list | None = None) -> dict:
     """Independent critique of a proposal; flags missing evidence/uncertainty."""
@@ -288,6 +330,10 @@ def collective_reason(proposals: list, weights: dict | None = None, quorum: floa
         "collusion_flags": collusion_flags,
         "correlation_discount_applied": bool(correlations) or any(p.get("correlation_group") or p.get("model") for p in proposals),
         "independence_factor": round(independence_factor, 4),
+        "escalation_required": bool(collusion_flags or disagreement or calibrated < 0.6),
+        "escalation_reason": ("collusion_or_shared_evidence" if collusion_flags else
+                              "disagreement_preserved" if disagreement else
+                              "low_calibrated_confidence" if calibrated < 0.6 else None),
         "consensus_is_proof": False, "requires_independent_review": True,
         "synthesis": "consensus=%s (share=%.2f); minority views preserved=%d" % (consensus_claim, share, len(disagreement)),
     }
