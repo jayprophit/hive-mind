@@ -6,7 +6,7 @@ attributed design lesson mapped to a concrete Hive Mind capability, with an
 explicit epistemic label.
 
 - Data: [`data/inspiration-atlas.json`](../data/inspiration-atlas.json) — schema `hive.atlas/v1`
-- Size: **57 signals across 17 domains**
+- Size: **132 signals across 42 domains**
 - API: `GET /api/atlas`, `/api/atlas/stats`, `/api/atlas/search?q=&domain=&status=&limit=`
 - Dashboard: “Inspiration atlas” card on `http://127.0.0.1:8787`
 - Tests: `tests/test_atlas.py`
@@ -32,6 +32,20 @@ explicit epistemic label.
 | Research | 4 | Memex trails, augmenting intellect, causal ordering, linked information spaces |
 | Development | 4 | short feedback loops, delivery metrics, secure SDLC, decision records |
 | Futures | 3 | defensive/verifiable acceleration, graded autonomy, sovereign portable data |
+
+### WP-HM-001 expansion families (25 added domains)
+
+Natural sciences: physics, chemistry, biology, astronomy, geology · Mathematics ·
+Computer science · Artificial intelligence · Neuroscience · Biological intelligence ·
+Engineering · Emerging computing · Materials science · Medicine · Sustainability ·
+Agriculture · Philosophy · Religious and historical texts · Unconventional research ·
+Economics · Sociology · Linguistics · Manufacturing · Research methodology ·
+Intellectual property.
+
+Epistemic legend expanded with: established scientific evidence, reproduced
+experimental finding, documented observation, historical record, interpretation,
+theoretical model, hypothesis, speculation, contested claim, debunked claim,
+fictional inspiration (original statuses preserved).
 
 ## Epistemic labels
 
