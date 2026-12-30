@@ -59,6 +59,39 @@
       (f.capabilities || []).join(", ");
   }).catch(function () { $("federation").textContent = "federation info unavailable"; });
 
+  getJSON("/api/collective").then(function (c) {
+    $("collective-layers").textContent = Object.keys(c.layers || {}).length + " layers · " +
+      c.authority_boundary;
+    var b = c.reasoning_benchmark || {};
+    $("collective-bench").textContent = "Collective reasoning fixture: individual accuracy " +
+      Math.round((b.individual_accuracy || 0) * 100) + "% vs collective " +
+      Math.round((b.collective_accuracy || 0) * 100) + "% (consensus is not proof)";
+  }).catch(function () { $("collective-layers").textContent = "collective status unavailable"; });
+
+  getJSON("/api/research?limit=3").then(function (r) {
+    $("research-summary").textContent = r.atlas_entries + " atlas signals · " + r.stages.length +
+      " workflow stages · " + r.proposals.length + " traceable proposals (all unverified)";
+    var out = $("research-proposals");
+    out.innerHTML = "";
+    (r.proposals || []).forEach(function (p) {
+      var li = document.createElement("li");
+      li.innerHTML = "<div><span class=\"tag\">" + esc(p.status) + "</span><strong>" +
+        esc(p.hypothesis) + "</strong></div><div class=\"path\">origin: " +
+        esc(p.origin_signal) + " · " + esc(p.origin_source_ref) + " · score " +
+        esc(p.evidence_score) + "</div>";
+      out.appendChild(li);
+    });
+  }).catch(function () { $("research-summary").textContent = "research pipeline unavailable"; });
+
+  getJSON("/api/governance").then(function (g) {
+    $("governance").textContent = "Policy engine: " + Object.keys(g.mechanisms || {}).join(", ");
+  }).catch(function () { $("governance").textContent = "governance unavailable"; });
+
+  getJSON("/api/bridge").then(function (b) {
+    $("bridge").textContent = b.service_id + " → " + b.bridge_interface.protocol +
+      " · authority: " + b.bridge_interface.execution_authority;
+  }).catch(function () { $("bridge").textContent = "bridge manifest unavailable"; });
+
   function renderAtlas(r) {
     var out = $("atlas-results");
     out.innerHTML = "";
