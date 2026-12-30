@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import hmac
 import time
 
 DOMAINS = [
@@ -32,9 +33,12 @@ class WorkerRegistry:
         self._tokens[wid] = hashlib.sha256(str(token).encode()).hexdigest()
         rec = {
             "worker_id": wid, "capabilities": sorted(set(capabilities)),
+            "declared_capabilities": sorted(set(capabilities)),
+            "verified_capabilities": [], "capabilities_verified": False,
             "domains": sorted(set(domains or ["cpu"])),
             "resources": copy.deepcopy(resources or {}),
-            "telemetry": {"self_reported": {}, "measured": None, "telemetry_verified": False},
+            "telemetry": {"self_reported": {}, "measured": None, "telemetry_verified": False,
+                          "last_seq": 0, "self_report_unverified": True},
             "authorization_scope": authorization_scope, "authorized": True,
             "physical_hardware": bool(physical_hardware),
             "state": "healthy", "registered_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -49,13 +53,41 @@ class WorkerRegistry:
             return False
         return hmac.compare_digest(exp, hashlib.sha256(str(token).encode()).hexdigest())
 
-    def report_telemetry(self, worker_id: str, token: str, self_reported: dict) -> dict:
+    def verify_capabilities(self, worker_id: str, verified_capabilities, evidence: str) -> dict:
+        """Capabilities are untrusted self-declarations until independently verified (HM-F015)."""
+        if worker_id not in self.workers:
+            return {"ok": False, "error": "unknown_worker"}
+        w = self.workers[worker_id]
+        declared = set(w["declared_capabilities"])
+        verified = sorted(set(verified_capabilities) & declared)
+        w["verified_capabilities"] = verified
+        w["capabilities"] = verified
+        w["capabilities_verified"] = True
+        w["capability_verification_evidence"] = str(evidence or "")
+        return {"ok": True, "verified_capabilities": verified, "evidence": w["capability_verification_evidence"]}
+
+    def report_telemetry(self, worker_id: str, token: str, self_reported: dict,
+                         seq: int | None = None, timestamp: float | None = None,
+                         max_age_seconds: float = 300.0) -> dict:
         if not self.authenticate(worker_id, token):
             return {"ok": False, "error": "unauthenticated_worker"}
         w = self.workers[worker_id]
+        now = time.time()
+        if timestamp is not None and (now - float(timestamp)) > float(max_age_seconds):
+            return {"ok": False, "error": "stale_telemetry", "age_seconds": round(now - float(timestamp), 2)}
+        if timestamp is not None and float(timestamp) > now + 30:
+            return {"ok": False, "error": "future_timestamp"}
+        last_seq = int(w["telemetry"].get("last_seq", 0))
+        if seq is not None:
+            if int(seq) <= last_seq:
+                return {"ok": False, "error": "replayed_or_out_of_order_telemetry", "last_seq": last_seq}
+            w["telemetry"]["last_seq"] = int(seq)
+        else:
+            w["telemetry"]["last_seq"] = last_seq + 1
         w["telemetry"]["self_reported"] = dict(self_reported)
         w["telemetry"]["telemetry_verified"] = False
         w["telemetry"]["self_report_unverified"] = True
+        w["telemetry"]["reported_at"] = now
         return {"ok": True, "telemetry": copy.deepcopy(w["telemetry"])}
 
     def reconcile_telemetry(self, worker_id: str, measured: dict, tolerance: float = 0.25) -> dict:
@@ -73,10 +105,13 @@ class WorkerRegistry:
         w["telemetry"]["accuracy_flagged"] = bool(mismatches)
         return {"ok": True, "mismatches": mismatches, "telemetry_verified": True}
 
-    def discover(self, capability: str = "", domain: str = "", only_verified_telemetry: bool = False) -> list:
+    def discover(self, capability: str = "", domain: str = "", only_verified_telemetry: bool = False,
+                 require_verified_capabilities: bool = False) -> list:
         out = []
         for w in self.workers.values():
             if not w.get("authorized") or w.get("state") != "healthy":
+                continue
+            if require_verified_capabilities and not w.get("capabilities_verified"):
                 continue
             if capability and capability not in w["capabilities"]:
                 continue
@@ -91,12 +126,19 @@ class WorkerRegistry:
 class MeshScheduler:
     """Lease + checkpoint + idempotency ledger; state can be exported/restored."""
 
-    def __init__(self, registry: WorkerRegistry, default_lease_seconds: int = 30):
+    def __init__(self, registry: WorkerRegistry, default_lease_seconds: int = 30, secret: str = "hive-mesh-integrity"):
         self.registry = registry
         self.default_lease = default_lease_seconds
+        self.secret = str(secret)
         self.leases: dict = {}
         self.ledger: dict = {}
         self.checkpoints: dict = {}
+
+    def _checkpoint_digest(self, task_id: str, worker_id: str, state: dict) -> str:
+        import json
+        blob = json.dumps({"task": str(task_id), "worker": str(worker_id), "state": state},
+                          sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256((self.secret + "|" + blob).encode()).hexdigest()
 
     def dispatch(self, task_id: str, capability: str, worker_id: str, token: str,
                  units: float = 1.0, quota: dict | None = None) -> dict:
@@ -112,7 +154,9 @@ class MeshScheduler:
         if quota is not None:
             used = sum(float(l.get("units", 0)) for l in self.leases.values()
                        if l.get("worker_id") == worker_id and l.get("state") == "active")
-            if used + units > float(quota.get("max_units", float("inf"))):
+            active = sum(1 for l in self.leases.values()
+                         if l.get("worker_id") == worker_id and l.get("state") == "active")
+            if used + units > float(quota.get("max_units", float("inf"))) or active >= int(quota.get("max_tasks", 10**9)):
                 return {"ok": False, "error": "quota_exceeded"}
         lease_id = "lease-" + hashlib.sha256(("%s:%s:%s:%s" % (tid, worker_id, time.time(), len(self.leases))).encode()).hexdigest()[:12]
         self.leases[lease_id] = {"lease_id": lease_id, "task_id": tid, "worker_id": worker_id,
@@ -124,10 +168,20 @@ class MeshScheduler:
     def checkpoint(self, task_id: str, worker_id: str, token: str, state: dict) -> dict:
         if not self.registry.authenticate(worker_id, token):
             return {"ok": False, "error": "unauthenticated_worker"}
+        digest = self._checkpoint_digest(task_id, worker_id, state)
         self.checkpoints[str(task_id)] = {"state": copy.deepcopy(state),
-                                          "worker_id": worker_id,
+                                          "worker_id": worker_id, "digest": digest,
                                           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-        return {"ok": True, "task_id": str(task_id)}
+        return {"ok": True, "task_id": str(task_id), "digest": digest}
+
+    def verify_checkpoint(self, task_id: str, checkpoint_record: dict | None = None) -> dict:
+        rec = checkpoint_record if checkpoint_record is not None else self.checkpoints.get(str(task_id))
+        if not rec:
+            return {"valid": False, "error": "missing_checkpoint"}
+        expected = self._checkpoint_digest(task_id, rec.get("worker_id"), rec.get("state"))
+        valid = hmac.compare_digest(expected, rec.get("digest", ""))
+        return {"valid": valid, "task_id": str(task_id), "worker_id": rec.get("worker_id"),
+                "tampered": not valid}
 
     def complete(self, task_id: str, worker_id: str, token: str, result) -> dict:
         tid = str(task_id)
@@ -159,8 +213,9 @@ class MeshScheduler:
                       for l in self.leases.values())
         if expired or rec["status"] == "in_progress":
             rec["status"] = "requires_recovery"
+            cp = copy.deepcopy(self.checkpoints.get(tid))
             return {"ok": True, "status": "requires_recovery", "recovery_required": True,
-                    "checkpoint": copy.deepcopy(self.checkpoints.get(tid)),
+                    "checkpoint": cp, "checkpoint_valid": self.verify_checkpoint(tid, cp)["valid"],
                     "duplicate_execution_guarded": True}
         return {"ok": True, "status": rec["status"], "recovery_required": False}
 
