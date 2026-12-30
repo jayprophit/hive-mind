@@ -90,6 +90,9 @@ jobs:
       - name: Compile scripts
         run: python -m compileall -q scripts
 
+      - name: Multi-process budget qualification (HM-F028, ${{ matrix.os }})
+        run: python -m unittest discover -s tests -p test_p1_hosted.py -v
+
       - name: Bootstrap dry run (per-OS path resolution)
         run: python scripts/bootstrap.py
 
