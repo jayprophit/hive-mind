@@ -1,5 +1,17 @@
 # Hosted qualification evidence (reported by Kai verification)
 
+## P1d failure and remediation lineage
+
+- `8384ff95…` workflow **52850515129 failed** on `test_hm_f028_interrupted_process_reservation_recovery` (`5.0 != 2.0`) in primary, Ubuntu and Windows jobs. Root cause: incorrect test expectation (outstanding reservations correctly summed to 5 after 2 + 3 allocations).
+- Kai remediation commit **`afafb7bd4bd2ac894fa487ad0f1b96a0f47759ba`** corrected and strengthened the test; production ledger unchanged.
+- Hosted result retrieved for `afafb7bd…`: workflow **52853864840 (run #154) success**.
+
+## P1e additional qualification tests (pending hosted)
+
+- Added separate abrupt process-termination test (`child.kill()` after durable reservation) verifying capacity remains constrained and release restores capacity.
+- Added signed request binding tests (worker/tenant/operation/task/payload digest/policy version/nonce/expiry).
+
+
 ## P1c hosted confirmation (Kai independently retrieved)
 
 Commit `f9131d43fe7281dbab0415f8ee9c5fc926661526`, workflow **52846559890 success**:
