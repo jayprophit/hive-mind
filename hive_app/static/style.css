@@ -1,0 +1,63 @@
+:root {
+  --bg: #0f1419;
+  --card: #172029;
+  --fg: #e7eef5;
+  --muted: #9bb0c1;
+  --accent: #4fd1c5;
+  --border: #263545;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --fg: #15202b;
+    --muted: #5b6b7c;
+    --accent: #0f766e;
+    --border: #d9e2ec;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+header { padding: 22px 18px 10px; max-width: 900px; margin: 0 auto; }
+h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.sub { color: var(--muted); margin: 4px 0 8px; }
+main {
+  max-width: 900px; margin: 0 auto; padding: 8px 14px 24px;
+  display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px;
+}
+.pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid var(--border); font-size: 12px; color: var(--muted);
+}
+.pill.ok { color: var(--accent); border-color: var(--accent); }
+.muted { color: var(--muted); font-size: 13px; }
+.areas { display: grid; gap: 4px; margin-top: 8px; }
+.area { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.stars { color: #f6b73c; letter-spacing: 1px; white-space: nowrap; }
+form { display: flex; gap: 8px; margin: 10px 0; }
+input[type=search] {
+  flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+}
+button {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: #061014; font-weight: 600; cursor: pointer;
+}
+.results { padding-left: 18px; margin: 8px 0 0; }
+.results li { margin-bottom: 8px; font-size: 13px; }
+.results .path { color: var(--muted); font-size: 12px; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+footer { text-align: center; color: var(--muted); padding: 10px 14px 28px; font-size: 12px; }
+a { color: var(--accent); }
