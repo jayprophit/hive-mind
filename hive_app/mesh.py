@@ -1,0 +1,196 @@
+"""Bounded distributed computing mesh model (stdlib only).
+
+Implements worker identity/authorization, capability discovery, self-reported
+vs measured telemetry (HM-F011), leases, checkpoints, duplicate suppression
+(HM-F008) and quota/energy summaries. This is an in-process contract + simulator;
+no claim of physical GPU/accelerator execution or measured multi-host fabric.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import time
+
+DOMAINS = [
+    "cpu", "gpu", "npu", "tpu", "fpga", "asic", "vm", "container", "wasm",
+    "browser_worker", "edge", "mobile", "cloud", "volunteer", "low_bit",
+    "quantum_simulation", "quantum_hardware", "storage_mesh",
+]
+
+
+class WorkerRegistry:
+    def __init__(self):
+        self.workers: dict = {}
+        self._tokens: dict = {}
+
+    def register(self, worker_id: str, token: str, capabilities, *, domains=None,
+                 resources: dict | None = None, authorization_scope: str = "local",
+                 physical_hardware: bool = False) -> dict:
+        wid = str(worker_id)
+        if not wid or not token or not capabilities:
+            raise ValueError("worker_id, token and capabilities required")
+        self._tokens[wid] = hashlib.sha256(str(token).encode()).hexdigest()
+        rec = {
+            "worker_id": wid, "capabilities": sorted(set(capabilities)),
+            "domains": sorted(set(domains or ["cpu"])),
+            "resources": copy.deepcopy(resources or {}),
+            "telemetry": {"self_reported": {}, "measured": None, "telemetry_verified": False},
+            "authorization_scope": authorization_scope, "authorized": True,
+            "physical_hardware": bool(physical_hardware),
+            "state": "healthy", "registered_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        self.workers[wid] = rec
+        return copy.deepcopy(rec)
+
+    def authenticate(self, worker_id: str, token: str | None) -> bool:
+        import hmac
+        exp = self._tokens.get(str(worker_id))
+        if not exp or not token:
+            return False
+        return hmac.compare_digest(exp, hashlib.sha256(str(token).encode()).hexdigest())
+
+    def report_telemetry(self, worker_id: str, token: str, self_reported: dict) -> dict:
+        if not self.authenticate(worker_id, token):
+            return {"ok": False, "error": "unauthenticated_worker"}
+        w = self.workers[worker_id]
+        w["telemetry"]["self_reported"] = dict(self_reported)
+        w["telemetry"]["telemetry_verified"] = False
+        w["telemetry"]["self_report_unverified"] = True
+        return {"ok": True, "telemetry": copy.deepcopy(w["telemetry"])}
+
+    def reconcile_telemetry(self, worker_id: str, measured: dict, tolerance: float = 0.25) -> dict:
+        w = self.workers[worker_id]
+        self_rep = w["telemetry"].get("self_reported", {})
+        mismatches = []
+        for k, v in measured.items():
+            if k in self_rep and isinstance(v, (int, float)) and isinstance(self_rep[k], (int, float)):
+                base = max(abs(float(v)), 1e-9)
+                if abs(float(self_rep[k]) - float(v)) / base > tolerance:
+                    mismatches.append({"metric": k, "self_reported": self_rep[k], "measured": v})
+        w["telemetry"]["measured"] = dict(measured)
+        w["telemetry"]["telemetry_verified"] = True
+        w["telemetry"]["mismatches"] = mismatches
+        w["telemetry"]["accuracy_flagged"] = bool(mismatches)
+        return {"ok": True, "mismatches": mismatches, "telemetry_verified": True}
+
+    def discover(self, capability: str = "", domain: str = "", only_verified_telemetry: bool = False) -> list:
+        out = []
+        for w in self.workers.values():
+            if not w.get("authorized") or w.get("state") != "healthy":
+                continue
+            if capability and capability not in w["capabilities"]:
+                continue
+            if domain and domain not in w["domains"]:
+                continue
+            if only_verified_telemetry and not w["telemetry"]["telemetry_verified"]:
+                continue
+            out.append(copy.deepcopy(w))
+        return sorted(out, key=lambda x: x["worker_id"])
+
+
+class MeshScheduler:
+    """Lease + checkpoint + idempotency ledger; state can be exported/restored."""
+
+    def __init__(self, registry: WorkerRegistry, default_lease_seconds: int = 30):
+        self.registry = registry
+        self.default_lease = default_lease_seconds
+        self.leases: dict = {}
+        self.ledger: dict = {}
+        self.checkpoints: dict = {}
+
+    def dispatch(self, task_id: str, capability: str, worker_id: str, token: str,
+                 units: float = 1.0, quota: dict | None = None) -> dict:
+        tid = str(task_id)
+        if tid in self.ledger and self.ledger[tid]["status"] in ("completed", "in_progress"):
+            return {"ok": False, "error": "duplicate_task_suppressed", "task_id": tid,
+                    "status": self.ledger[tid]["status"], "result": self.ledger[tid].get("result")}
+        if not self.registry.authenticate(worker_id, token):
+            return {"ok": False, "error": "unauthenticated_worker"}
+        w = self.registry.workers.get(worker_id)
+        if not w or capability not in w["capabilities"]:
+            return {"ok": False, "error": "capability_unavailable"}
+        if quota is not None:
+            used = sum(float(l.get("units", 0)) for l in self.leases.values()
+                       if l.get("worker_id") == worker_id and l.get("state") == "active")
+            if used + units > float(quota.get("max_units", float("inf"))):
+                return {"ok": False, "error": "quota_exceeded"}
+        lease_id = "lease-" + hashlib.sha256(("%s:%s:%s:%s" % (tid, worker_id, time.time(), len(self.leases))).encode()).hexdigest()[:12]
+        self.leases[lease_id] = {"lease_id": lease_id, "task_id": tid, "worker_id": worker_id,
+                                 "capability": capability, "units": float(units), "state": "active",
+                                 "expires_at": time.time() + self.default_lease}
+        self.ledger[tid] = {"task_id": tid, "worker_id": worker_id, "status": "in_progress", "result": None}
+        return {"ok": True, "lease_id": lease_id, "task_id": tid, "worker_id": worker_id}
+
+    def checkpoint(self, task_id: str, worker_id: str, token: str, state: dict) -> dict:
+        if not self.registry.authenticate(worker_id, token):
+            return {"ok": False, "error": "unauthenticated_worker"}
+        self.checkpoints[str(task_id)] = {"state": copy.deepcopy(state),
+                                          "worker_id": worker_id,
+                                          "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        return {"ok": True, "task_id": str(task_id)}
+
+    def complete(self, task_id: str, worker_id: str, token: str, result) -> dict:
+        tid = str(task_id)
+        if not self.registry.authenticate(worker_id, token):
+            return {"ok": False, "error": "unauthenticated_worker"}
+        rec = self.ledger.get(tid)
+        if rec and rec["status"] == "completed":
+            return {"ok": True, "duplicate_suppressed": True, "result": rec.get("result"),
+                    "executions": rec.get("executions", 1)}
+        if not rec or rec["worker_id"] != worker_id:
+            return {"ok": False, "error": "no_matching_lease"}
+        rec["status"] = "completed"
+        rec["result"] = result
+        rec["executions"] = rec.get("executions", 0) + 1
+        for l in self.leases.values():
+            if l["task_id"] == tid and l["state"] == "active":
+                l["state"] = "completed"
+        return {"ok": True, "duplicate_suppressed": False, "result": result, "executions": 1}
+
+    def recover_expired(self, task_id: str) -> dict:
+        tid = str(task_id)
+        rec = self.ledger.get(tid)
+        if not rec:
+            return {"ok": False, "error": "unknown_task"}
+        if rec["status"] == "completed":
+            return {"ok": True, "status": "completed", "duplicate_suppressed": True,
+                    "result": rec.get("result"), "recovery_required": False}
+        expired = any(l["task_id"] == tid and l["state"] == "active" and l["expires_at"] < time.time()
+                      for l in self.leases.values())
+        if expired or rec["status"] == "in_progress":
+            rec["status"] = "requires_recovery"
+            return {"ok": True, "status": "requires_recovery", "recovery_required": True,
+                    "checkpoint": copy.deepcopy(self.checkpoints.get(tid)),
+                    "duplicate_execution_guarded": True}
+        return {"ok": True, "status": rec["status"], "recovery_required": False}
+
+    def energy_summary(self, measured: bool = True) -> dict:
+        """Compute from measured telemetry only; otherwise returns estimate unavailable."""
+        total_w, workers = 0.0, 0
+        for w in self.registry.workers.values():
+            if not w["telemetry"]["telemetry_verified"]:
+                continue
+            m = w["telemetry"].get("measured") or {}
+            if isinstance(m.get("power_w"), (int, float)):
+                total_w += float(m["power_w"])
+                workers += 1
+        if not measured or workers == 0:
+            return {"measured": False, "note": "no verified measured power telemetry; estimates suppressed (HM-F011)"}
+        return {"measured": True, "measured_workers": workers, "combined_power_w": round(total_w, 3),
+                "kwh_24h": round(total_w * 24 / 1000.0, 4)}
+
+
+def mesh_status() -> dict:
+    return {
+        "schema": "hive.mesh/v1",
+        "domains": DOMAINS,
+        "implemented": ["worker_identity_auth", "capability_discovery", "telemetry_self_vs_measured",
+                        "leases", "quota_check", "checkpoints", "duplicate_suppression",
+                        "interruption_recovery", "energy_summary_measured_only"],
+        "boundaries": [
+            "in-process contract + simulator only; no physical accelerator execution claimed",
+            "self-reported telemetry unverified until reconciled with measurement",
+            "tasks execute locally or in authorized processes; no unauthorized device use",
+            "simulated/virtual hardware is not equivalent to physical GPU/quantum hardware",
+        ],
+    }
