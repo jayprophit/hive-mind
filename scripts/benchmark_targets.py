@@ -8,11 +8,16 @@ silently upgraded to Verified.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-APP = Path(r"C:\Users\jpowe\Desktop\projects\polsia free v1\app")
-OUT = REPO / "docs" / "BENCHMARK-REPORT.md"
+# External Polsia/Ergynth app checkout. Override with POLSIA_APP_DIR when running
+# the legacy 12-target static harness from another workspace. Missing markers
+# are reported Unverified (never upgraded); this report is separate from the
+# Hive Mind build benchmark in docs/BENCHMARK-REPORT.md.
+APP = Path(os.environ.get("POLSIA_APP_DIR", r"C:\Users\jpowe\Desktop\projects\polsia free v1\app"))
+OUT = REPO / "docs" / "BENCHMARK-TARGETS-REPORT.md"
 
 # (id, target, [(root, relative path, marker), ...], test marker or None)
 TARGETS = [
