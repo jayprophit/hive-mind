@@ -49,6 +49,18 @@ input[type=search] {
   flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px;
   border: 1px solid var(--border); background: var(--bg); color: var(--fg);
 }
+select {
+  padding: 8px 8px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--fg); max-width: 40%;
+}
+.results.atlas { list-style: none; padding-left: 0; }
+.results.atlas li {
+  border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px;
+}
+.tag {
+  display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--accent); margin-right: 6px;
+}
 button {
   padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
   background: var(--accent); color: #061014; font-weight: 600; cursor: pointer;
