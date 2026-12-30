@@ -100,6 +100,24 @@ docs/                   Architecture, integrations, install notes.
 tools/                  Windows maintenance and installer scripts.
 ```
 
+---
+
+## Full-stack app (local)
+
+A runnable stdlib-only full-stack slice: Python HTTP API + read-only SQLite
+knowledge base + responsive browser dashboard. No Node build, no cloud keys.
+
+```bash
+python scripts/hive_server.py                # http://127.0.0.1:8787
+```
+
+API: `/api/health`, `/api/stack`, `/api/knowledge/stats`, `/api/knowledge/search?q=...`,
+`/api/federation`, `/api/benchmark`. Tests: `tests/test_app.py`.
+See [`docs/FULL-STACK-APP.md`](docs/FULL-STACK-APP.md) for the layer map, endpoints
+and security boundaries.
+
+---
+
 ### The one rule that makes this portable
 
 > **Config lives in the repo. State lives on the machine.**
