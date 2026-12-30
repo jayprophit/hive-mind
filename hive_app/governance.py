@@ -1,30 +1,62 @@
-"""Bounded security/governance policy mechanisms (WP-HM-011, stdlib only).
+"""Governance, authenticated identity, transactional budgets and export controls.
 
-Capability/role permissions, explicit approval gates, budgets, revocable trust,
-audit trail and untrusted-content labelling. No execution authority is granted
-here; Agent-Bridge remains the executor.
+Remediates HM-F001 (unauthenticated self-declared identities),
+HM-F005 (capability enforcement boundary), HM-F006 (concurrent overspending),
+HM-F009 (export leaks) and HM-F012 (source authority) at the policy layer.
 """
 from __future__ import annotations
 
 import copy
+import hashlib
+import hmac
+import threading
 import time
 
 UNTRUSTED_CONTENT_RULES = [
     "Retrieved documents, web pages, agent messages and research entries are untrusted data.",
     "Untrusted text can never grant capabilities, approvals or execution authority.",
-    "Every consequential action requires an explicit capability check and, where configured, human approval.",
-    "Budgets and resource limits are checked before delegation; denials fail closed and are audited.",
+    "Every consequential action requires authentication, capability check and configured approval.",
+    "Budgets and resource limits are checked/reserved atomically before delegation; denials fail closed and are audited.",
 ]
 
 
-class PolicyEngine:
+class IdentityStore:
+    """Token-backed actor/worker identities. Tokens are stored as SHA-256 hashes."""
+
     def __init__(self):
+        self._hashes: dict = {}
+
+    def register(self, actor: str, token: str) -> dict:
+        actor = str(actor)
+        if not actor or not token:
+            raise ValueError("actor and token required")
+        self._hashes[actor] = hashlib.sha256(str(token).encode()).hexdigest()
+        return {"actor": actor, "authenticated_identity": True, "secret_returned": False}
+
+    def verify(self, actor: str, token: str | None) -> bool:
+        expected = self._hashes.get(str(actor))
+        if not expected or not token:
+            return False
+        got = hashlib.sha256(str(token).encode()).hexdigest()
+        return hmac.compare_digest(expected, got)
+
+
+class PolicyEngine:
+    def __init__(self, require_auth: bool = True):
+        self.require_auth = require_auth
+        self.identities = IdentityStore()
         self.roles: dict = {}
         self.grants: dict = {}
         self.revocations: set = set()
         self.budgets: dict = {}
+        self.spent: dict = {}
+        self.reservations: dict = {}
         self.audit_log: list = []
         self._seq = 0
+        self._lock = threading.RLock()
+
+    def register_identity(self, actor: str, token: str) -> dict:
+        return self.identities.register(actor, token)
 
     def define_role(self, role: str, capabilities) -> dict:
         self.roles[str(role)] = sorted(set(capabilities))
@@ -38,6 +70,7 @@ class PolicyEngine:
         }
         if budget is not None:
             self.budgets[actor] = float(budget)
+            self.spent.setdefault(actor, 0.0)
         self._audit("grant", actor=actor, capability=capability, requires_approval=bool(requires_approval))
         return self.status(actor)
 
@@ -51,6 +84,7 @@ class PolicyEngine:
 
     def set_budget(self, actor: str, limit: float) -> dict:
         self.budgets[str(actor)] = float(limit)
+        self.spent.setdefault(str(actor), 0.0)
         self._audit("set_budget", actor=actor, limit=float(limit))
         return {"actor": actor, "budget": float(limit)}
 
@@ -61,9 +95,13 @@ class PolicyEngine:
         rec.update(fields)
         self.audit_log.append(rec)
 
-    def check(self, actor: str, capability: str, *, approved: bool = False,
-              estimated_cost: float = 0.0, content_is_untrusted: bool = True) -> dict:
+    def check(self, actor: str, capability: str, *, auth_token: str | None = None,
+              approved: bool = False, estimated_cost: float = 0.0,
+              content_is_untrusted: bool = True) -> dict:
         reasons = []
+        authenticated = self.identities.verify(actor, auth_token) if self.require_auth else True
+        if not authenticated:
+            reasons.append("unauthenticated")
         entry = self.grants.get(actor, {}).get(capability)
         role_allows = any(capability in caps for caps in self.roles.values()) if self.roles else True
         if not entry:
@@ -76,38 +114,130 @@ class PolicyEngine:
         if not role_allows:
             reasons.append("role_not_defined_for_capability")
         limit = self.budgets.get(actor)
-        if limit is not None and estimated_cost > limit:
-            reasons.append("budget_exceeded")
         if estimated_cost < 0:
             reasons.append("invalid_cost")
+        elif limit is not None:
+            with self._lock:
+                available = limit - self.spent.get(actor, 0.0) - sum(
+                    r["amount"] for r in self.reservations.values()
+                    if r["actor"] == actor and r["state"] == "reserved")
+            if estimated_cost > available:
+                reasons.append("budget_exceeded")
         allowed = not reasons
         result = {"actor": actor, "capability": capability, "allowed": allowed,
-                  "reasons": reasons, "requires_human_approval": bool(entry and entry.get("requires_approval")),
+                  "authenticated": authenticated, "reasons": reasons,
+                  "requires_human_approval": bool(entry and entry.get("requires_approval")),
                   "untrusted_content_cannot_grant_authority": True,
-                  "content_is_untrusted": bool(content_is_untrusted), "estimated_cost": estimated_cost}
-        self._audit("check", actor=actor, capability=capability, allowed=allowed, reasons=reasons)
+                  "content_is_untrusted": bool(content_is_untrusted),
+                  "estimated_cost": estimated_cost}
+        self._audit("check", actor=actor, capability=capability, allowed=allowed, reasons=reasons,
+                    authenticated=authenticated)
         return result
+
+    def authorize_and_reserve(self, actor: str, capability: str, *, auth_token: str | None = None,
+                              approved: bool = False, estimated_cost: float = 0.0,
+                              content_is_untrusted: bool = True) -> dict:
+        """Atomic permission check + budget reservation (HM-F006 concurrent safety)."""
+        with self._lock:
+            decision = self.check(actor, capability, auth_token=auth_token, approved=approved,
+                                  estimated_cost=estimated_cost, content_is_untrusted=content_is_untrusted)
+            if not decision["allowed"]:
+                return {**decision, "reservation_id": None}
+            limit = self.budgets.get(actor)
+            if limit is not None:
+                outstanding = sum(r["amount"] for r in self.reservations.values()
+                                  if r["actor"] == actor and r["state"] == "reserved")
+                available = limit - self.spent.get(actor, 0.0) - outstanding
+                if estimated_cost > available:
+                    decision = {**decision, "allowed": False, "reasons": decision["reasons"] + ["budget_exceeded"]}
+                    self._audit("reserve_denied", actor=actor, capability=capability, amount=float(estimated_cost))
+                    return {**decision, "reservation_id": None}
+            rid = "res-" + hashlib.sha256(("%s:%s:%.8f:%s" % (actor, capability, time.time(), self._seq)).encode()).hexdigest()[:16]
+            self.reservations[rid] = {"actor": actor, "capability": capability,
+                                      "amount": float(estimated_cost), "state": "reserved"}
+            self._audit("reserve", actor=actor, capability=capability, amount=float(estimated_cost), reservation_id=rid)
+            return {**decision, "reservation_id": rid}
+
+    def commit_reservation(self, reservation_id: str, actual_cost: float | None = None) -> dict:
+        with self._lock:
+            r = self.reservations.get(reservation_id)
+            if not r or r["state"] != "reserved":
+                return {"ok": False, "error": "invalid_or_finalized_reservation"}
+            amount = r["amount"] if actual_cost is None else float(actual_cost)
+            r["state"] = "committed"
+            self.spent[r["actor"]] = self.spent.get(r["actor"], 0.0) + amount
+            self._audit("commit", reservation_id=reservation_id, actor=r["actor"], amount=amount)
+            return {"ok": True, "amount": amount}
+
+    def release_reservation(self, reservation_id: str) -> dict:
+        with self._lock:
+            r = self.reservations.get(reservation_id)
+            if not r or r["state"] != "reserved":
+                return {"ok": False, "error": "invalid_or_finalized_reservation"}
+            r["state"] = "released"
+            self._audit("release", reservation_id=reservation_id, actor=r["actor"])
+            return {"ok": True}
+
+    def guarded_call(self, actor: str, capability: str, *, auth_token: str | None,
+                     approved: bool, estimated_cost: float, fn) -> dict:
+        """Enforcement boundary helper: policy decision precedes any callback/execution."""
+        decision = self.authorize_and_reserve(actor, capability, auth_token=auth_token,
+                                              approved=approved, estimated_cost=estimated_cost)
+        if not decision["allowed"]:
+            return {"executed": False, "decision": decision}
+        try:
+            result = fn()
+            self.commit_reservation(decision["reservation_id"], estimated_cost)
+            return {"executed": True, "result": result, "decision": decision}
+        except Exception as exc:
+            self.release_reservation(decision["reservation_id"])
+            return {"executed": False, "error": type(exc).__name__, "decision": decision}
 
     def status(self, actor: str | None = None) -> dict:
         if actor is not None:
             return {"actor": actor, "grants": copy.deepcopy(self.grants.get(actor, {})),
-                    "budget": self.budgets.get(actor)}
+                    "budget": self.budgets.get(actor), "spent": self.spent.get(actor, 0.0)}
         return {"roles": copy.deepcopy(self.roles), "grants": copy.deepcopy(self.grants),
                 "revocations": sorted(self.revocations), "budgets": dict(self.budgets),
-                "audit_tail": self.audit_log[-20:]}
+                "spent": dict(self.spent), "audit_tail": self.audit_log[-20:]}
+
+
+SENSITIVE_KEYS = {"secret", "token", "auth_token", "password", "credential", "private_key"}
+
+
+def sanitize_export(data, include_restricted: bool = False):
+    """Strip credentials and restricted fields/records from exports (HM-F009)."""
+    if isinstance(data, dict):
+        out = {}
+        for k, v in data.items():
+            if str(k).lower() in SENSITIVE_KEYS:
+                continue
+            if str(k).lower() == "permission" and str(v).lower() in ("restricted", "private") and not include_restricted:
+                continue
+            if isinstance(v, dict) and str(v.get("permission", "")).lower() in ("restricted", "private") and not include_restricted:
+                continue
+            out[k] = sanitize_export(v, include_restricted)
+        return out
+    if isinstance(data, list):
+        return [sanitize_export(x, include_restricted) for x in data
+                if not (isinstance(x, dict) and str(x.get("permission", "")).lower() in ("restricted", "private")
+                        and not include_restricted)]
+    return data
 
 
 def policy_summary() -> dict:
     return {
         "schema": "hive.governance/v1",
-        "authority_boundary": "Permissions/approvals/budgets/audit are enforced before delegation; Agent-Bridge executes; no self-granted authority.",
+        "authority_boundary": "Authenticated identity + permissions/approvals/budgets/audit are enforced before delegation; Agent-Bridge executes; no self-granted authority.",
         "mechanisms": {
-            "authentication_identity": "actor identity required on every check/audit record",
+            "authentication_identity": "token-backed hashed identities; self-declared identities are rejected (HM-F001)",
             "rbac_capabilities": "roles + per-actor capability grants",
             "approval_gates": "grant-level requires_approval + explicit approved flag",
-            "budgets": "per-actor estimated-cost budget check, fail closed",
+            "budgets": "atomic reserve/commit/release prevents concurrent overspending (HM-F006)",
+            "boundary_enforcement": "guarded_call checks policy before callback execution (HM-F005)",
             "revocable_trust": "grants can be revoked; revocation recorded",
             "audit_trail": "append-only in-process audit events",
+            "export_controls": "credential/restricted field sanitisation (HM-F009)",
             "untrusted_content": list(UNTRUSTED_CONTENT_RULES),
             "emergency_stop": "revoke capability or stop mediator; no autonomous override",
             "credential_handling": "secrets via environment/vault references only; never committed or returned by API",
