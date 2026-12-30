@@ -118,6 +118,24 @@ and security boundaries.
 
 ---
 
+## Inspiration atlas
+
+Cross-domain signals for improving and future-proofing Hive Mind — **57 entries
+across 17 domains** (film, TV, books, comics, games, anime, animation, art,
+history, patents, science, technology, theories/frameworks, conspiracy studies,
+research, development, futures), each with an explicit epistemic label and
+source reference:
+
+- Data: [`data/inspiration-atlas.json`](data/inspiration-atlas.json) (`hive.atlas/v1`)
+- Docs: [`docs/INSPIRATION-ATLAS.md`](docs/INSPIRATION-ATLAS.md), [`docs/FUTURE-PROOFING.md`](docs/FUTURE-PROOFING.md)
+- API: `/api/atlas`, `/api/atlas/stats`, `/api/atlas/search?q=&domain=&status=`
+- Dashboard: the **Inspiration atlas** card in the full-stack app
+
+Contested/debunked claims are kept only as labelled epistemic-hygiene case
+studies and are never presented as fact.
+
+---
+
 ### The one rule that makes this portable
 
 > **Config lives in the repo. State lives on the machine.**
