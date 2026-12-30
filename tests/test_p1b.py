@@ -64,17 +64,21 @@ class P1bInvestigationTests(unittest.TestCase):
         self.assertTrue(again["duplicate_suppressed"])
 
     def test_hm_f030_worker_challenge_response(self):
+        from hive_app import crypto
+        keys = crypto.generate_keypair()
         reg = mesh.WorkerRegistry()
-        reg.register("w1", "secret-token", ["job"])
+        reg.register("w1", "unused-legacy-token", ["job"], public_key=keys["public_key"])
         ch = reg.issue_challenge("w1", ttl_seconds=30)
         self.assertTrue(ch["ok"])
-        proof = reg.worker_proof("w1", "secret-token", ch["nonce"])
-        self.assertTrue(reg.verify_challenge("w1", ch["nonce"], proof)["ok"])
-        replay = reg.verify_challenge("w1", ch["nonce"], proof)
+        sig = crypto.sign(keys["private_key"], ch["challenge"])
+        self.assertTrue(reg.verify_challenge("w1", ch["nonce"], sig)["ok"])
+        replay = reg.verify_challenge("w1", ch["nonce"], sig)
         self.assertEqual(replay["error"], "replayed_nonce")
         bad = reg.issue_challenge("w1")
-        self.assertEqual(reg.verify_challenge("w1", bad["nonce"], "00" * 32)["error"], "invalid_proof")
-        self.assertEqual(reg.verify_challenge("w1", "unknown", "x")["error"], "unknown_nonce")
+        self.assertEqual(reg.verify_challenge("w1", bad["nonce"], {"r": "00" * 32, "s": "00" * 32})["error"], "invalid_proof")
+        self.assertEqual(reg.verify_challenge("w1", "unknown", sig)["error"], "unknown_nonce")
+        # stored public key cannot sign; stolen registry state does not authenticate
+        self.assertFalse(crypto.verify(keys["public_key"], bad["challenge"], sig))
 
     def test_hm_f031_memory_merge_conflict_newer_and_tenant(self):
         mem = collective.MemoryStore()
