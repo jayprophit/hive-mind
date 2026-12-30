@@ -131,7 +131,8 @@ def check_required_docs() -> tuple[bool, str, float]:
         "GOVERNANCE_AND_COMPLIANCE.md", "ONBOARDING_AND_NETWORK_ID.md",
         "docs/TEAM-BRIEF.md", "docs/GAP-ANALYSIS.md", "docs/REQUEST-LEDGER.md",
         "docs/REA-EVIDENCE.md", "docs/LEGAL-REVIEW.md", "docs/TROUBLESHOOTING.md",
-        "docs/BENCHMARK-REPORT.md", "docs/FULL-STACK-APP.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
+        "docs/BENCHMARK-REPORT.md", "docs/FULL-STACK-APP.md", "docs/INSPIRATION-ATLAS.md",
+        "docs/FUTURE-PROOFING.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
     ]
     missing = [d for d in docs if not (ROOT / d).is_file() or (ROOT / d).stat().st_size == 0]
     ms = (time.perf_counter() - t0) * 1000
@@ -238,12 +239,54 @@ def check_fullstack() -> tuple[bool, str, float]:
     fed = json.loads(body5) if status5 == 200 else {}
     status6, _, body6, _ = service.dispatch("GET", "/")
     status7, _, _, _ = service.dispatch("POST", "/api/health")
+    status8, _, body8, _ = service.dispatch("GET", "/api/atlas/stats")
+    atlas_stats = json.loads(body8) if status8 == 200 else {}
+    status9, _, body9, _ = service.dispatch("GET", "/api/atlas/search?domain=film&limit=2")
+    atlas_hits = json.loads(body9) if status9 == 200 else {}
     ok = (health.get("status") == "ok" and stack.get("component_count", 0) >= 8
           and stats.get("counts", {}).get("documents", 0) > 0 and search.get("count", 0) > 0
           and fed.get("protocol_version") == "aetherius.federation/v1"
-          and status6 == 200 and b"Hive Mind" in body6 and status7 == 405)
+          and status6 == 200 and b"Hive Mind" in body6 and status7 == 405
+          and atlas_stats.get("entry_count", 0) >= 50 and atlas_hits.get("count", 0) >= 1)
     ms = (time.perf_counter() - t0) * 1000
-    return ok, "full-stack endpoints (health/stack/knowledge/federation/dashboard) respond locally", ms
+    return ok, "full-stack endpoints (health/stack/knowledge/federation/atlas/dashboard) respond locally", ms
+
+
+def check_atlas() -> tuple[bool, str, float]:
+    t0 = time.perf_counter()
+    path = ROOT / "data" / "inspiration-atlas.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entries = data.get("entries", [])
+    domains = {d.get("id") for d in data.get("domains", [])}
+    required_domains = {
+        "film", "tv", "books", "comics", "games", "anime", "animation", "art",
+        "history", "patents", "science", "technology", "theory",
+        "conspiracy_studies", "research", "development", "futures",
+    }
+    required_fields = ("id", "domain", "title", "year", "creator", "source_type",
+                       "epistemic_status", "source_ref", "what_to_borrow", "hive_mind_application")
+    legend = data.get("epistemic_legend", {})
+    ids = set()
+    problems = []
+    for e in entries:
+        for f in required_fields:
+            if not str(e.get(f, "")).strip():
+                problems.append("%s missing %s" % (e.get("id"), f))
+        if e.get("id") in ids:
+            problems.append("duplicate id %s" % e.get("id"))
+        ids.add(e.get("id"))
+        if e.get("epistemic_status") not in legend:
+            problems.append("bad status %s" % e.get("epistemic_status"))
+        if e.get("domain") == "conspiracy_studies" and e.get("epistemic_status") not in (
+                "contested_or_debunked", "documented_history"):
+            problems.append("conspiracy label %s" % e.get("id"))
+    ok = (data.get("schema") == "hive.atlas/v1" and len(entries) >= 50
+          and required_domains.issubset(domains) and {e.get("domain") for e in entries} == domains
+          and not problems)
+    ms = (time.perf_counter() - t0) * 1000
+    detail = ("%d signals across %d domains, provenance/epistemic labels valid" % (len(entries), len(domains))
+              if ok else "; ".join(problems[:3]) or "atlas coverage incomplete")
+    return ok, detail, ms
 
 
 def check_tests_and_benchmark_present() -> tuple[bool, str, float]:
@@ -277,7 +320,7 @@ def check_licensing_governance() -> tuple[bool, str, float]:
 def check_readme_sections() -> tuple[bool, str, float]:
     t0 = time.perf_counter()
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    needed = ["## Quick start", "## Verified status", "## Troubleshooting", "## Build benchmark", "## Full-stack app", "docs/BENCHMARK-REPORT.md"]
+    needed = ["## Quick start", "## Verified status", "## Troubleshooting", "## Build benchmark", "## Full-stack app", "## Inspiration atlas", "docs/BENCHMARK-REPORT.md"]
     missing = [n for n in needed if n not in text]
     ms = (time.perf_counter() - t0) * 1000
     return not missing, ("README covers quick start, status, troubleshooting, benchmark" if not missing else "missing: " + ", ".join(missing)), ms
@@ -296,6 +339,7 @@ CHECKS = [
     ("stack_config", "Portable stack definition", check_stack_config),
     ("module_layout", "Repository layer structure", check_module_layout),
     ("fullstack", "Full-stack API + dashboard endpoint logic", check_fullstack),
+    ("atlas", "Inspiration atlas coverage + epistemic labels", check_atlas),
     ("secret_scan", "No hard-coded credentials", check_secret_scan),
     ("gitignore", "Runtime state ignored", check_gitignore_state),
     ("knowledge_db", "Knowledge DB integrity + FTS latency", check_knowledge_db),
@@ -305,12 +349,12 @@ CHECKS = [
 ]
 
 RUBRIC = [
-    ("Functionality", ["scripts_compile", "doctor", "bootstrap", "federation_tests", "fullstack"]),
+    ("Functionality", ["scripts_compile", "doctor", "bootstrap", "federation_tests", "fullstack", "atlas"]),
     ("Architecture", ["stack_config", "module_layout"]),
     ("Security", ["secret_scan", "federation_features", "gitignore"]),
     ("Reliability", ["federation_tests", "federation_features", "rea_evidence", "knowledge_db"]),
     ("Performance", ["_performance"]),
-    ("Documentation", ["required_docs", "readme_sections", "platform_ci"]),
+    ("Documentation", ["required_docs", "readme_sections", "platform_ci", "atlas"]),
     ("Compatibility", ["platform_ci", "scripts_compile"]),
     ("Sustainability", ["licensing_governance", "required_docs"]),
     ("Deployment", ["bootstrap", "doctor", "platform_ci", "fullstack"]),
