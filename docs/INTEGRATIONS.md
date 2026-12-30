@@ -1,4 +1,4 @@
-# Integration & Tooling Manifest (Hive Mind REA Template)
+# Integration & Tooling Manifest (Hive Mind)
 Updated: 2026-11-10
 
 This file tracks requested integrations. On this i3-1005G1/7.75GB RAM Windows host, prefer lightweight CLI/MCP configs and Dockerized services only when needed. Many items require API keys, accounts, or separate services - configure via .env / secrets, never commit keys.
@@ -11,11 +11,11 @@ This file tracks requested integrations. On this i3-1005G1/7.75GB RAM Windows ho
 - **pending**: not yet installed
 
 ## GitHub Repository
-- **URL**: https://github.com/jayprophit/hive-mind-rea-template
+- **URL**: https://github.com/jayprophit/hive-mind
 - **Visibility**: Public
 - **Starred**: Yes (by jayprophit)
 - **Branch**: main (9 commits)
-- **Clone**: `git clone https://github.com/jayprophit/hive-mind-rea-template.git`
+- **Clone**: `git clone https://github.com/jayprophit/hive-mind.git`
 - **Contents**: hermes/profiles/, opencode/agents/, grafana/provisioning/, obsidian-vault/, mcp/, docker/, docs/, tools/, repos/ (gitignored)
 
 ## Reverse Engineering Stack (complete - 2026-11-11)
