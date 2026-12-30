@@ -10,7 +10,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import hmac
+import sqlite3
 import time
+
+from . import crypto
 
 DOMAINS = [
     "cpu", "gpu", "npu", "tpu", "fpga", "asic", "vm", "container", "wasm",
@@ -20,15 +23,26 @@ DOMAINS = [
 
 
 class WorkerRegistry:
-    def __init__(self):
+    def __init__(self, state_db: str | None = None):
         self.workers: dict = {}
         self._tokens: dict = {}
         self._challenges: dict = {}
+        self._public_keys: dict = {}
+        self._revoked: set = set()
         self.fence_counter: int = 0
+        self.state_db = str(state_db) if state_db else None
+        if self.state_db:
+            con = sqlite3.connect(self.state_db, timeout=30)
+            try:
+                con.execute("CREATE TABLE IF NOT EXISTS identities(worker_id TEXT PRIMARY KEY, public_key TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)")
+                con.execute("CREATE TABLE IF NOT EXISTS challenges(nonce TEXT PRIMARY KEY, worker_id TEXT NOT NULL, expires_at REAL NOT NULL, used INTEGER NOT NULL DEFAULT 0)")
+                con.commit()
+            finally:
+                con.close()
 
     def register(self, worker_id: str, token: str, capabilities, *, domains=None,
                  resources: dict | None = None, authorization_scope: str = "local",
-                 physical_hardware: bool = False) -> dict:
+                 physical_hardware: bool = False, public_key: str | None = None) -> dict:
         wid = str(worker_id)
         if not wid or not token or not capabilities:
             raise ValueError("worker_id, token and capabilities required")
@@ -37,6 +51,7 @@ class WorkerRegistry:
             "worker_id": wid, "capabilities": sorted(set(capabilities)),
             "declared_capabilities": sorted(set(capabilities)),
             "verified_capabilities": [], "capabilities_verified": False,
+            "public_key": public_key, "crypto_identity": bool(public_key), "identity_revoked": False,
             "domains": sorted(set(domains or ["cpu"])),
             "resources": copy.deepcopy(resources or {}),
             "telemetry": {"self_reported": {}, "measured": None, "telemetry_verified": False,
@@ -46,18 +61,77 @@ class WorkerRegistry:
             "state": "healthy", "registered_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
         self.workers[wid] = rec
+        if public_key:
+            self._public_keys[wid] = public_key
+            if self.state_db:
+                con = sqlite3.connect(self.state_db, timeout=30)
+                try:
+                    con.execute("INSERT OR REPLACE INTO identities(worker_id, public_key, revoked) VALUES(?,?,0)", (wid, public_key))
+                    con.commit()
+                finally:
+                    con.close()
         return copy.deepcopy(rec)
 
     def issue_challenge(self, worker_id: str, ttl_seconds: float = 60.0) -> dict:
-        """Issue a single-use, expiring challenge for worker proof-of-identity (HM-F030)."""
+        """Issue a single-use, expiring challenge for asymmetric worker proof (HM-F030)."""
         import secrets
-        if worker_id not in self.workers:
+        if worker_id in self._revoked:
+            return {"ok": False, "error": "identity_revoked"}
+        public_key = self._public_keys.get(worker_id)
+        if self.state_db:
+            con = sqlite3.connect(self.state_db, timeout=30)
+            try:
+                row = con.execute("SELECT public_key, revoked FROM identities WHERE worker_id=?", (worker_id,)).fetchone()
+                if not row or row[1]:
+                    return {"ok": False, "error": "identity_revoked" if row else "unknown_worker"}
+                public_key = row[0]
+            finally:
+                con.close()
+        if worker_id not in self.workers and not self.state_db:
             return {"ok": False, "error": "unknown_worker"}
+        if not public_key:
+            return {"ok": False, "error": "no_crypto_identity"}
         nonce = secrets.token_hex(16)
-        self._challenges[nonce] = {"worker_id": worker_id, "expires_at": time.time() + float(ttl_seconds), "used": False}
-        return {"ok": True, "worker_id": worker_id, "nonce": nonce, "algorithm": "HMAC-SHA256(token_hash, nonce)"}
+        expires = time.time() + float(ttl_seconds)
+        if self.state_db:
+            con = sqlite3.connect(self.state_db, timeout=30)
+            try:
+                con.execute("INSERT INTO challenges(nonce, worker_id, expires_at, used) VALUES(?,?,?,0)", (nonce, worker_id, expires))
+                con.commit()
+            finally:
+                con.close()
+        else:
+            self._challenges[nonce] = {"worker_id": worker_id, "expires_at": expires, "used": False}
+        return {"ok": True, "worker_id": worker_id, "nonce": nonce, "algorithm": "P-256-SHA256",
+                "challenge": "hive-worker-challenge/v1:" + nonce}
 
-    def verify_challenge(self, worker_id: str, nonce: str, proof: str) -> dict:
+    def verify_challenge(self, worker_id: str, nonce: str, signature: dict) -> dict:
+        if self.state_db:
+            con = sqlite3.connect(self.state_db, timeout=30)
+            try:
+                con.execute("BEGIN IMMEDIATE")
+                rec = con.execute("SELECT worker_id, expires_at, used FROM challenges WHERE nonce=?", (nonce,)).fetchone()
+                ident = con.execute("SELECT public_key, revoked FROM identities WHERE worker_id=?", (worker_id,)).fetchone()
+                if not rec:
+                    con.execute("ROLLBACK"); return {"ok": False, "error": "unknown_nonce"}
+                if rec[2]:
+                    con.execute("ROLLBACK"); return {"ok": False, "error": "replayed_nonce"}
+                if rec[0] != worker_id:
+                    con.execute("ROLLBACK"); return {"ok": False, "error": "worker_mismatch"}
+                if float(rec[1]) < time.time():
+                    con.execute("ROLLBACK"); return {"ok": False, "error": "expired_nonce"}
+                if not ident or ident[1]:
+                    con.execute("ROLLBACK"); return {"ok": False, "error": "identity_revoked"}
+                public_key = ident[0]
+                valid = crypto.verify(public_key, "hive-worker-challenge/v1:" + nonce, signature)
+                if not valid:
+                    con.execute("ROLLBACK"); return {"ok": False, "error": "invalid_proof"}
+                con.execute("UPDATE challenges SET used=1 WHERE nonce=?", (nonce,))
+                con.execute("COMMIT")
+                return {"ok": True, "worker_id": worker_id, "proof_verified": True, "persistent": True,
+                        "evidence": "ecdsa-p256:" + nonce[:8]}
+            finally:
+                con.close()
         rec = self._challenges.get(nonce)
         if not rec:
             return {"ok": False, "error": "unknown_nonce"}
@@ -67,16 +141,31 @@ class WorkerRegistry:
             return {"ok": False, "error": "worker_mismatch"}
         if rec["expires_at"] < time.time():
             return {"ok": False, "error": "expired_nonce"}
-        expected = hmac.new(self._tokens.get(worker_id, "").encode(), nonce.encode(), hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(expected, str(proof)):
+        if worker_id in self._revoked:
+            return {"ok": False, "error": "identity_revoked"}
+        public_key = self._public_keys.get(worker_id)
+        if not public_key:
+            return {"ok": False, "error": "no_crypto_identity"}
+        valid = crypto.verify(public_key, "hive-worker-challenge/v1:" + nonce, signature)
+        if not valid:
             return {"ok": False, "error": "invalid_proof"}
         rec["used"] = True
-        return {"ok": True, "worker_id": worker_id, "proof_verified": True, "evidence": "nonce:" + nonce[:8]}
+        return {"ok": True, "worker_id": worker_id, "proof_verified": True,
+                "evidence": "ecdsa-p256:" + nonce[:8]}
 
-    def worker_proof(self, worker_id: str, token: str, nonce: str) -> str:
-        """Client-side helper: HMAC-SHA256 keyed by token_hash (never exports raw token)."""
-        token_hash = hashlib.sha256(str(token).encode()).hexdigest()
-        return hmac.new(token_hash.encode(), nonce.encode(), hashlib.sha256).hexdigest()
+    def revoke_identity(self, worker_id: str) -> dict:
+        self._revoked.add(worker_id)
+        if worker_id in self.workers:
+            self.workers[worker_id]["identity_revoked"] = True
+            self.workers[worker_id]["authorized"] = False
+        if self.state_db:
+            con = sqlite3.connect(self.state_db, timeout=30)
+            try:
+                con.execute("UPDATE identities SET revoked=1 WHERE worker_id=?", (worker_id,))
+                con.commit()
+            finally:
+                con.close()
+        return {"ok": True, "worker_id": worker_id, "revoked": True}
 
     def authenticate(self, worker_id: str, token: str | None) -> bool:
         import hmac
