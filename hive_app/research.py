@@ -89,6 +89,18 @@ def source_authenticity(signal: dict) -> dict:
             "requires_human_source_review": not explicitly_verified}
 
 
+def source_independence(signals: list) -> dict:
+    """Report shared source/author groups; independent sources require distinct provenance (HM-F020)."""
+    groups = {}
+    for s in signals:
+        group = str(s.get("source_group") or s.get("creator") or s.get("source_ref", "")).strip().lower()
+        groups.setdefault(group, []).append(s.get("id"))
+    shared = [{"source_group": g, "signals": ids} for g, ids in groups.items() if len(ids) > 1]
+    return {"total_signals": len(signals), "distinct_source_groups": len(groups),
+            "shared_groups": shared, "independent": not shared,
+            "note": "distinct labels do not guarantee statistical independence; review provenance manually."}
+
+
 def ingest(signal: dict, existing: list | None = None) -> dict:
     """Validate + deduplicate a research signal. Never mutates global state."""
     required = ("id", "title", "domain", "source_ref", "epistemic_status")
