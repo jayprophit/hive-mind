@@ -132,7 +132,8 @@ def check_required_docs() -> tuple[bool, str, float]:
         "docs/TEAM-BRIEF.md", "docs/GAP-ANALYSIS.md", "docs/REQUEST-LEDGER.md",
         "docs/REA-EVIDENCE.md", "docs/LEGAL-REVIEW.md", "docs/TROUBLESHOOTING.md",
         "docs/BENCHMARK-REPORT.md", "docs/FULL-STACK-APP.md", "docs/INSPIRATION-ATLAS.md",
-        "docs/FUTURE-PROOFING.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
+        "docs/FUTURE-PROOFING.md", "docs/COLLECTIVE-INTELLIGENCE.md", "docs/RESEARCH-WORKFLOW.md",
+        "docs/CROSS-PLATFORM-QUALIFICATION.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
     ]
     missing = [d for d in docs if not (ROOT / d).is_file() or (ROOT / d).stat().st_size == 0]
     ms = (time.perf_counter() - t0) * 1000
@@ -243,13 +244,19 @@ def check_fullstack() -> tuple[bool, str, float]:
     atlas_stats = json.loads(body8) if status8 == 200 else {}
     status9, _, body9, _ = service.dispatch("GET", "/api/atlas/search?domain=film&limit=2")
     atlas_hits = json.loads(body9) if status9 == 200 else {}
+    extra_ok = True
+    for p in ("/api/research?limit=1", "/api/collective", "/api/governance", "/api/bridge",
+              "/api/export", "/api/v1/health"):
+        st, _, bd, _ = service.dispatch("GET", p)
+        if st != 200 or not json.loads(bd):
+            extra_ok = False
     ok = (health.get("status") == "ok" and stack.get("component_count", 0) >= 8
           and stats.get("counts", {}).get("documents", 0) > 0 and search.get("count", 0) > 0
           and fed.get("protocol_version") == "aetherius.federation/v1"
           and status6 == 200 and b"Hive Mind" in body6 and status7 == 405
-          and atlas_stats.get("entry_count", 0) >= 50 and atlas_hits.get("count", 0) >= 1)
+          and atlas_stats.get("entry_count", 0) >= 120 and atlas_hits.get("count", 0) >= 1 and extra_ok)
     ms = (time.perf_counter() - t0) * 1000
-    return ok, "full-stack endpoints (health/stack/knowledge/federation/atlas/dashboard) respond locally", ms
+    return ok, "full-stack endpoints (health/stack/knowledge/federation/atlas/research/collective/governance/bridge/v1) respond locally", ms
 
 
 def check_atlas() -> tuple[bool, str, float]:
@@ -262,6 +269,19 @@ def check_atlas() -> tuple[bool, str, float]:
         "film", "tv", "books", "comics", "games", "anime", "animation", "art",
         "history", "patents", "science", "technology", "theory",
         "conspiracy_studies", "research", "development", "futures",
+        "physics", "chemistry", "biology", "astronomy", "geology", "mathematics",
+        "computer_science", "artificial_intelligence", "neuroscience",
+        "biological_intelligence", "engineering", "emerging_computing",
+        "materials_science", "medicine", "sustainability", "agriculture",
+        "philosophy", "religious_texts", "unconventional_research", "economics",
+        "sociology", "linguistics", "manufacturing", "research_methodology",
+        "intellectual_property",
+    }
+    required_statuses = {
+        "established_scientific_evidence", "reproduced_experimental_finding",
+        "documented_observation", "historical_record", "interpretation",
+        "theoretical_model", "hypothesis", "speculation", "contested_claim",
+        "debunked_claim", "fictional_inspiration",
     }
     required_fields = ("id", "domain", "title", "year", "creator", "source_type",
                        "epistemic_status", "source_ref", "what_to_borrow", "hive_mind_application")
@@ -280,13 +300,50 @@ def check_atlas() -> tuple[bool, str, float]:
         if e.get("domain") == "conspiracy_studies" and e.get("epistemic_status") not in (
                 "contested_or_debunked", "documented_history"):
             problems.append("conspiracy label %s" % e.get("id"))
-    ok = (data.get("schema") == "hive.atlas/v1" and len(entries) >= 50
+    ok = (data.get("schema") == "hive.atlas/v1" and len(entries) >= 120
           and required_domains.issubset(domains) and {e.get("domain") for e in entries} == domains
-          and not problems)
+          and required_statuses.issubset(set(legend)) and not problems)
     ms = (time.perf_counter() - t0) * 1000
     detail = ("%d signals across %d domains, provenance/epistemic labels valid" % (len(entries), len(domains))
               if ok else "; ".join(problems[:3]) or "atlas coverage incomplete")
     return ok, detail, ms
+
+
+def check_research_workflow() -> tuple[bool, str, float]:
+    t0 = time.perf_counter()
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from hive_app import research
+    summary = research.pipeline_summary(limit=2)
+    ok = (summary.get("schema") == "hive.research.pipeline/v1"
+          and len(summary.get("stages", [])) == 10
+          and len(summary.get("proposals", [])) == 2
+          and all(p.get("origin_signal") and p.get("origin_source_ref")
+                  and p.get("is_verified_discovery") is False for p in summary["proposals"]))
+    ms = (time.perf_counter() - t0) * 1000
+    return ok, "10-stage research pipeline produces traceable unverified proposals", ms
+
+
+def check_collective_governance() -> tuple[bool, str, float]:
+    t0 = time.perf_counter()
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from hive_app import bridge_integration, collective, governance
+    bench = collective.reasoning_benchmark()
+    status = collective.collective_status()
+    pe = governance.PolicyEngine()
+    pe.define_role("worker", ["delegate"])
+    pe.grant("a1", "delegate", budget=2, requires_approval=True)
+    gate_ok = (not pe.check("a1", "delegate", estimated_cost=1)["allowed"]
+               and pe.check("a1", "delegate", approved=True, estimated_cost=1)["allowed"]
+               and not pe.check("a1", "delegate", approved=True, estimated_cost=9)["allowed"])
+    manifest = bridge_integration.service_manifest()
+    ok = (status.get("schema") == "hive.collective/v1"
+          and bench.get("collective_accuracy", 0) >= bench.get("individual_accuracy", 0)
+          and bench.get("consensus_is_proof") is False and gate_ok
+          and manifest.get("bridge_interface", {}).get("execution_authority") == "Agent-Bridge")
+    ms = (time.perf_counter() - t0) * 1000
+    return ok, "collective reasoning fixture + memory/task/governance gates + bridge manifest", ms
 
 
 def check_tests_and_benchmark_present() -> tuple[bool, str, float]:
@@ -320,7 +377,7 @@ def check_licensing_governance() -> tuple[bool, str, float]:
 def check_readme_sections() -> tuple[bool, str, float]:
     t0 = time.perf_counter()
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    needed = ["## Quick start", "## Verified status", "## Troubleshooting", "## Build benchmark", "## Full-stack app", "## Inspiration atlas", "docs/BENCHMARK-REPORT.md"]
+    needed = ["## Quick start", "## Verified status", "## Troubleshooting", "## Build benchmark", "## Full-stack app", "## Inspiration atlas", "## Collective intelligence", "docs/BENCHMARK-REPORT.md"]
     missing = [n for n in needed if n not in text]
     ms = (time.perf_counter() - t0) * 1000
     return not missing, ("README covers quick start, status, troubleshooting, benchmark" if not missing else "missing: " + ", ".join(missing)), ms
@@ -340,6 +397,8 @@ CHECKS = [
     ("module_layout", "Repository layer structure", check_module_layout),
     ("fullstack", "Full-stack API + dashboard endpoint logic", check_fullstack),
     ("atlas", "Inspiration atlas coverage + epistemic labels", check_atlas),
+    ("research", "Active research workflow traceability", check_research_workflow),
+    ("collective_governance", "Collective reasoning, governance and bridge contracts", check_collective_governance),
     ("secret_scan", "No hard-coded credentials", check_secret_scan),
     ("gitignore", "Runtime state ignored", check_gitignore_state),
     ("knowledge_db", "Knowledge DB integrity + FTS latency", check_knowledge_db),
@@ -349,9 +408,9 @@ CHECKS = [
 ]
 
 RUBRIC = [
-    ("Functionality", ["scripts_compile", "doctor", "bootstrap", "federation_tests", "fullstack", "atlas"]),
+    ("Functionality", ["scripts_compile", "doctor", "bootstrap", "federation_tests", "fullstack", "atlas", "research", "collective_governance"]),
     ("Architecture", ["stack_config", "module_layout"]),
-    ("Security", ["secret_scan", "federation_features", "gitignore"]),
+    ("Security", ["secret_scan", "federation_features", "gitignore", "collective_governance"]),
     ("Reliability", ["federation_tests", "federation_features", "rea_evidence", "knowledge_db"]),
     ("Performance", ["_performance"]),
     ("Documentation", ["required_docs", "readme_sections", "platform_ci", "atlas"]),
