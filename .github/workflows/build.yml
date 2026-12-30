@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Check Python scripts compile
-        run: python -m compileall -q scripts
+        run: python -m compileall -q scripts hive_app tests
       - name: Run repository and federation tests
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
