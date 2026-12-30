@@ -332,11 +332,13 @@ def check_collective_governance() -> tuple[bool, str, float]:
     bench = collective.reasoning_benchmark()
     status = collective.collective_status()
     pe = governance.PolicyEngine()
+    pe.register_identity("a1", "bench-token")
     pe.define_role("worker", ["delegate"])
     pe.grant("a1", "delegate", budget=2, requires_approval=True)
-    gate_ok = (not pe.check("a1", "delegate", estimated_cost=1)["allowed"]
-               and pe.check("a1", "delegate", approved=True, estimated_cost=1)["allowed"]
-               and not pe.check("a1", "delegate", approved=True, estimated_cost=9)["allowed"])
+    gate_ok = (not pe.check("a1", "delegate", auth_token="bench-token", estimated_cost=1)["allowed"]
+               and pe.check("a1", "delegate", auth_token="bench-token", approved=True, estimated_cost=1)["allowed"]
+               and not pe.check("a1", "delegate", auth_token="bench-token", approved=True, estimated_cost=9)["allowed"]
+               and not pe.check("a1", "delegate", estimated_cost=1)["allowed"])
     manifest = bridge_integration.service_manifest()
     ok = (status.get("schema") == "hive.collective/v1"
           and bench.get("collective_accuracy", 0) >= bench.get("individual_accuracy", 0)
