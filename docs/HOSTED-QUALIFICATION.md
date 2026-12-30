@@ -1,5 +1,16 @@
 # Hosted qualification evidence (reported by Kai verification)
 
+## P1c hosted confirmation (Kai independently retrieved)
+
+Commit `f9131d43fe7281dbab0415f8ee9c5fc926661526`, workflow **52846559890 success**:
+- primary verification job `163593265956` — success
+- Ubuntu cross-OS job `163593266239` — success
+- Windows cross-OS job `163593266575` — success
+- macOS optional job `163593268556` — skipped
+- repository/federation tests, benchmark/scorecard, Ubuntu and Windows multi-process budget qualification all passed.
+
+## Earlier hosted records
+
 This file records hosted GitHub Actions results supplied for the exact commits.
 Local iOS test runs are not equivalent to these hosted results; hosted success
 is regression evidence, not independent defect closure or live collective
