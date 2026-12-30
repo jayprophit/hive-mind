@@ -1,0 +1,21 @@
+# Defect register — HM-F001 to HM-F012 remediation record
+
+Status meanings: **remediated-in-code** = bounded mechanism + automated test added; does not imply external audit or production acceptance.
+
+| ID | Finding | Root cause / risk | Remediation + evidence | Status |
+|---|---|---|---|---|
+| HM-F001 | Self-declared identities could be mistaken for authenticated | No token-backed identity in policy checks | `governance.IdentityStore` hashed tokens + `PolicyEngine.check` rejects unauthenticated; test `test_hm_f001_unauthenticated_identity_denied` | remediated-in-code |
+| HM-F002 | Consensus could amplify correlated model errors | Unweighted belief in repeated identical claims | `collective_reason(..., correlations=...)` discounts grouped voters by √group size; test `test_hm_f002_correlated_consensus_discounted` | remediated-in-code |
+| HM-F003 | Collective memory could leak across tenants | Single shared key space | `MemoryStore` tenant-scoped keys/put/get/query/export; test `test_hm_f003_memory_tenant_isolation` | remediated-in-code |
+| HM-F004 | Research ingestion could introduce malicious instructions | External text treated as trusted data | `research.sanitize_untrusted` + injection-pattern quarantine; returned `never_execute_as_instruction`; test `test_hm_f004_research_ingestion_quarantines_instructions` | remediated-in-code |
+| HM-F005 | Capability grants may not be enforced at every boundary | Policy decisions separated from callbacks | `PolicyEngine.guarded_call` authorizes/reserves before callback; test `test_hm_f005_boundary_enforcement_and_f009_export_redaction` | remediated-in-code |
+| HM-F006 | Per-actor budgets may allow concurrent overspend | Non-atomic check-then-spend | `authorize_and_reserve` locked reservation ledger + commit/release; 30-thread test yields exactly 10 allowed for budget 10 | remediated-in-code |
+| HM-F007 | Task dependencies may contain cycles/permanent blocks | No cycle reporting | `TaskBoard.cycles()` DFS detection included in schedule result; test `test_hm_f007_task_cycles_flagged` | remediated-in-code |
+| HM-F008 | Worker interruption may produce duplicate execution | No lease/idempotency recovery model | `mesh.MeshScheduler` leases, checkpoints, interrupt recovery, duplicate-suppressed completion; test `test_hm_f008_mesh_leases_checkpoints_duplicate_suppression` | remediated-in-code (in-process model) |
+| HM-F009 | Exports may expose restricted/sensitive metadata | Unfiltered recursive export | `governance.sanitize_export` removes credential keys and restricted records; `/api/export` sanitized; test included above | remediated-in-code |
+| HM-F010 | Deterministic benchmark may overstate collective intelligence | Fixture could look like general evidence | Benchmark now returns `fixture_only: true`, `external_validation_required: true`; test `test_hm_f010_benchmark_labeled_fixture_only` | remediated-in-code |
+| HM-F011 | Distributed workers may report inaccurate capabilities/telemetry | Self-reported telemetry unverified | `mesh.WorkerRegistry` separates self-reported vs measured telemetry, flags mismatches, energy summary measured-only; test `test_hm_f011_worker_telemetry_mismatch_and_energy` | remediated-in-code (in-process model) |
+| HM-F012 | Research references may be unvalidated | Source refs accepted without checks | `research.source_authenticity` format check, never claims verified without evidence; ingest records `format_ok_unverified`; test `test_hm_f012_source_authenticity_never_claimed` | remediated-in-code |
+
+## Closure criteria
+Each item requires: bounded mechanism + regression test + hosted CI pass + independent reviewer acceptance for closure to `closed`. Current statuses remain `remediated-in-code` until independent review.
