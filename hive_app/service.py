@@ -16,6 +16,8 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from . import bridge_integration, collective, governance, research
+
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "knowledge.db"
 STACK_PATH = ROOT / "core" / "stack.yaml"
@@ -268,6 +270,8 @@ def dispatch(method: str, target: str, db_path: Path | None = None,
         return 405, "application/json; charset=utf-8", body, {"Allow": "GET, HEAD"}
     parts = urlsplit(target)
     path = parts.path
+    if path.startswith("/api/v1/"):
+        path = "/api/" + path[len("/api/v1/"):]
     qs = parse_qs(parts.query)
     headers = dict(SECURITY_HEADERS)
 
@@ -298,6 +302,32 @@ def dispatch(method: str, target: str, db_path: Path | None = None,
         status = qs.get("status", [""])[0]
         limit = qs.get("limit", ["12"])[0]
         return json_response(200, atlas_search(q, domain, status, limit))
+    if path in ("/api/research", "/api/research/pipeline"):
+        limit = qs.get("limit", ["5"])[0]
+        try:
+            limit_i = max(1, min(int(limit), 12))
+        except (TypeError, ValueError):
+            limit_i = 5
+        return json_response(200, research.pipeline_summary(limit=limit_i))
+    if path == "/api/collective":
+        return json_response(200, collective.collective_status())
+    if path == "/api/governance":
+        return json_response(200, governance.policy_summary())
+    if path == "/api/bridge":
+        return json_response(200, bridge_integration.service_manifest())
+    if path == "/api/export":
+        atlas = load_atlas()
+        payload = {
+            "schema": "hive.export/v1",
+            "exported_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "stack": read_stack(),
+            "knowledge_stats": knowledge_stats(db_path),
+            "atlas": {"schema": atlas.get("schema"), "version": atlas.get("version"),
+                      "entry_count": len(atlas.get("entries", [])),
+                      "domain_count": len(atlas.get("domains", []))},
+            "protocol_version": federation_info().get("protocol_version"),
+        }
+        return json_response(200, payload)
     if path == "/api/benchmark":
         return json_response(200, benchmark_summary(report_path))
 
