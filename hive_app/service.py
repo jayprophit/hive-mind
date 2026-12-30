@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import bridge_integration, collective, governance, research
+from . import bridge_integration, collective, governance, mechanisms, mesh, research, transports, workspaces
 
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "knowledge.db"
@@ -315,6 +315,14 @@ def dispatch(method: str, target: str, db_path: Path | None = None,
         return json_response(200, governance.policy_summary())
     if path == "/api/bridge":
         return json_response(200, bridge_integration.service_manifest())
+    if path == "/api/mesh":
+        return json_response(200, mesh.mesh_status())
+    if path == "/api/mechanisms":
+        return json_response(200, mechanisms.mechanism_catalog())
+    if path == "/api/workspaces":
+        return json_response(200, workspaces.workspace_status())
+    if path == "/api/transport":
+        return json_response(200, transports.transport_status())
     if path == "/api/export":
         atlas = load_atlas()
         payload = {
@@ -326,8 +334,9 @@ def dispatch(method: str, target: str, db_path: Path | None = None,
                       "entry_count": len(atlas.get("entries", [])),
                       "domain_count": len(atlas.get("domains", []))},
             "protocol_version": federation_info().get("protocol_version"),
+            "export_policy": "sanitized: credentials and restricted fields excluded (HM-F009)",
         }
-        return json_response(200, payload)
+        return json_response(200, governance.sanitize_export(payload))
     if path == "/api/benchmark":
         return json_response(200, benchmark_summary(report_path))
 
