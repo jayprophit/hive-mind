@@ -13,6 +13,7 @@ Windows 10/11 · macOS · Linux · WSL — one configuration, one vault, one com
 [![Status](https://img.shields.io/badge/status-working-brightgreen)](#verified-status)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](#platform-support)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-or-later-blue)](#)
+[![verify-repo](https://github.com/jayprophit/hive-mind/actions/workflows/build.yml/badge.svg)](https://github.com/jayprophit/hive-mind/actions/workflows/build.yml)
 
 ---
 
@@ -412,6 +413,22 @@ Measured on the reference machine (Windows 11 26200, i3-1005G1, 8 GB, WD SN550 2
 
 Known warnings on that machine, all expected: 7.7 GB usable RAM, ~21 GB free disk,
 Docker daemon stopped, `opencode` CLI not on `PATH`, three Obsidian vault copies.
+
+---
+
+## Build benchmark
+
+Automated, stdlib-only build benchmark and 10-area readiness scorecard:
+
+```bash
+python scripts/benchmark_build.py            # writes docs/BENCHMARK-REPORT.md
+python scripts/benchmark_build.py --check    # fails on any regression
+python -m unittest discover -s tests -p 'test_*.py' -v
+python -m unittest discover -s federation/tests -p 'test_*.py' -v
+```
+
+Latest measured report: [`docs/BENCHMARK-REPORT.md`](docs/BENCHMARK-REPORT.md).
+CI runs the same tests and benchmark on Ubuntu and Windows; macOS smoke is opt-in.
 
 ---
 
