@@ -34,5 +34,29 @@ Status meanings: **remediated-in-code** = bounded mechanism + automated test add
 | HM-F023 | Candidate-controlled qualification policies | Benchmark explicitly fixture-only; self-assessment not independent acceptance; independent reviewer required | open (policy) |
 | HM-F024 | Distributed workload resource exhaustion | Mesh quotas enforce max units + max active tasks; queue/body limits remain for real deployment | remediated-in-code (model) |
 
+## Additional investigation targets HM-F025..HM-F036 (P1b)
+
+| ID | Finding | Evidence / current position | Status |
+|---|---|---|---|
+| HM-F025 | Declared model diversity not genuine independence | `mechanisms.model_diversity` groups by weights_hash/family/provider; warns shared lineage | investigated-in-code |
+| HM-F026 | Confidence calibration on held-out data | `mechanisms.expected_calibration_error` (ECE) implemented + synthetic test; no held-out model eval yet | partial |
+| HM-F027 | Incorrect majority / consensus failure | `escalation_required` on collusion/disagreement/low calibrated confidence; wrong-majority test escalates; does not claim correction | remediated-in-code (flag) |
+| HM-F028 | Durable budgets across processes/restarts | `DurableBudgetLedger` SQLite WAL; hosted-only independent subprocess test added (`tests/test_p1_hosted.py`); hosted outcome pending | remediated-in-code (hosted test pending) |
+| HM-F029 | Atomic expired-lease recovery | `mesh.MeshScheduler.reclaim_expired` with fence increment; old worker completion rejected; test | remediated-in-code (model) |
+| HM-F030 | Cryptographic worker identity evidence | Challenge-response HMAC(token_hash, nonce), single-use expiring nonce, replay rejected; test | remediated-in-code |
+| HM-F031 | Distributed memory consistency/conflicts | `MemoryStore.merge` tenant-scoped; same-version conflict preserved for review; newer applied; test | remediated-in-code |
+| HM-F032 | Telemetry accuracy vs measured hardware | Existing self-vs-measured reconciliation (HM-F011); no physical hardware measurement in this runtime | open for physical |
+| HM-F033 | Cross-provider outage/failover | `mechanisms.provider_failover` ordered chain + all-unavailable result; no live provider outage test | model-only |
+| HM-F034 | Evidence provenance across federated agents | Research source groups + untrusted labels; no live federated provenance exchange yet | open |
+| HM-F035 | Browser accessibility/responsive qualification | Static marker audit test (lang/viewport/aria/media/prefers-color-scheme); hosted Playwright not yet run | partial |
+| HM-F036 | Independent benchmark reproducibility | Deterministic fixture equality test; no independent held-out dataset/scoring yet | partial |
+
+## Hosted regression evidence
+
+See `docs/HOSTED-QUALIFICATION.md`: hosted verify-repo runs `52795166499` (3c083967) and
+`52807735415` (2b19de46) reported success (Linux/Windows smoke + live HTTP test; macOS
+opt-in skipped). Hosted regression success is **not** independent defect closure;
+all defects remain without independent acceptance (0/24 closed).
+
 ## Closure criteria
 Each item requires: bounded mechanism + regression test + hosted CI pass + independent reviewer acceptance for closure to `closed`. Current statuses remain `remediated-in-code` until independent review.
