@@ -269,13 +269,25 @@ def collective_reason(proposals: list, weights: dict | None = None, quorum: floa
                      "evidence": d["evidence"]}
                     for c, d in ranked[1:]]
     contested = [p.get("proposal_id") for p in proposals if p.get("contested")]
+    all_groups = []
+    for p in proposals:
+        all_groups.append((correlations or {}).get(p.get("proposal_id"),
+                          p.get("correlation_group") or p.get("model") or p.get("proposal_id")))
+    independence_factor = 1.0 / (1.0 + 0.25 * max(0, len(proposals) - len(set(all_groups))))
+    evidence_counts = Counter(p.get("evidence_ref") for p in proposals if p.get("evidence_ref"))
+    collusion_flags = [{"evidence_ref": ref, "count": n} for ref, n in evidence_counts.items() if n > 1]
+    calibrated = round(share * independence_factor, 4)
     return {
         "consensus": consensus_claim, "weighted_share": round(share, 4),
-        "confidence": round(share, 4), "quorum_met": share >= quorum,
+        "confidence": round(share, 4), "calibrated_confidence": calibrated,
+        "confidence_inflation_flag": calibrated < round(share, 4),
+        "quorum_met": share >= quorum,
         "votes": {str(k): {"weight": round(v["weight"], 4), "supporters": v["supporters"]}
                   for k, v in votes.items()},
         "disagreement_preserved": disagreement, "contested_preserved": contested,
+        "collusion_flags": collusion_flags,
         "correlation_discount_applied": bool(correlations) or any(p.get("correlation_group") or p.get("model") for p in proposals),
+        "independence_factor": round(independence_factor, 4),
         "consensus_is_proof": False, "requires_independent_review": True,
         "synthesis": "consensus=%s (share=%.2f); minority views preserved=%d" % (consensus_claim, share, len(disagreement)),
     }
