@@ -59,6 +59,49 @@
       (f.capabilities || []).join(", ");
   }).catch(function () { $("federation").textContent = "federation info unavailable"; });
 
+  function renderAtlas(r) {
+    var out = $("atlas-results");
+    out.innerHTML = "";
+    if (!r.results.length) { out.innerHTML = "<li class=\"muted\">No atlas entries match.</li>"; return; }
+    r.results.forEach(function (e) {
+      var li = document.createElement("li");
+      li.innerHTML = "<div><span class=\"tag\">" + esc(e.domain) + " · " + esc(e.epistemic_status) +
+        "</span><strong>" + esc(e.title) + "</strong> <span class=\"muted\">(" + esc(e.year) + ")" +
+        "</span></div><div>" + esc(e.what_to_borrow) + "</div><div class=\"path\">Hive Mind: " +
+        esc(e.hive_mind_application) + "</div><div class=\"path\">" + esc(e.source_ref) + "</div>";
+      out.appendChild(li);
+    });
+  }
+
+  function atlasSearch(domain) {
+    var q = $("atlas-q").value.trim();
+    var url = "/api/atlas/search?limit=12&domain=" + encodeURIComponent(domain || "") +
+      "&q=" + encodeURIComponent(q);
+    getJSON(url).then(renderAtlas).catch(function () {
+      $("atlas-results").innerHTML = "<li class=\"muted\">Atlas unavailable.</li>";
+    });
+  }
+
+  getJSON("/api/atlas/stats").then(function (s) {
+    $("atlas-stats").textContent = s.title + " · " + s.entry_count + " signals across " +
+      s.domain_count + " domains · schema " + s.schema;
+    var sel = $("atlas-domain");
+    sel.innerHTML = "<option value=\"\">All domains</option>";
+    (s.domains || []).forEach(function (d) {
+      var opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = d.label + " (" + d.count + ")";
+      sel.appendChild(opt);
+    });
+    atlasSearch("");
+  }).catch(function () { $("atlas-stats").textContent = "atlas unavailable"; });
+
+  $("atlas-domain").addEventListener("change", function (ev) { atlasSearch(ev.target.value); });
+  $("atlas-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    atlasSearch($("atlas-domain").value);
+  });
+
   $("search-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var q = $("search-q").value.trim();
