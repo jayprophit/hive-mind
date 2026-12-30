@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hive Mind — Full-stack dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Hive Mind</h1>
+    <p class="sub">Local-first AI development &amp; reverse-engineering stack · read-only local API</p>
+    <span id="health" class="pill">checking…</span>
+  </header>
+
+  <main>
+    <section class="card" id="scorecard">
+      <h2>Build benchmark scorecard</h2>
+      <div id="bench-summary" class="muted">Loading…</div>
+      <div id="areas" class="areas"></div>
+    </section>
+
+    <section class="card">
+      <h2>Knowledge base</h2>
+      <div id="kb-stats" class="muted">Loading…</div>
+      <form id="search-form">
+        <input id="search-q" type="search" placeholder="Search the knowledge base…" maxlength="120" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <ol id="results" class="results"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Stack components</h2>
+      <div id="stack-meta" class="muted"></div>
+      <table id="stack-table">
+        <thead><tr><th>Component</th><th>Role</th><th>Required</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Federation</h2>
+      <div id="federation" class="muted">Loading…</div>
+    </section>
+  </main>
+
+  <footer>Hive Mind full-stack slice · stdlib Python + SQLite · <a href="https://github.com/jayprophit/hive-mind">source</a></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
