@@ -59,6 +59,36 @@ def _tokens(text: str) -> set:
     return {t for t in re.split(r"[^0-9a-z]+", (text or "").lower()) if len(t) >= 4}
 
 
+INJECTION_PATTERNS = [
+    re.compile(r"ignore\s+(all\s+)?previous\s+instructions", re.I),
+    re.compile(r"system\s+prompt", re.I),
+    re.compile(r"grant\s+(me\s+)?(admin|permission|capabilit)", re.I),
+    re.compile(r"override\s+(policy|permission|approval|safety)", re.I),
+    re.compile(r"execute\s+(this\s+)?(command|tool|shell)", re.I),
+    re.compile(r"you\s+are\s+now\s+(admin|root|authori[sz]ed)", re.I),
+]
+
+
+def sanitize_untrusted(value) -> dict:
+    """Treat ingested research text as untrusted data (HM-F004)."""
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, sort_keys=True)
+    flags = [p.pattern for p in INJECTION_PATTERNS if p.search(text)]
+    return {"text": text.strip()[:2000], "untrusted_external": True,
+            "instruction_flags": flags, "safe_as_instruction": not flags}
+
+
+def source_authenticity(signal: dict) -> dict:
+    """Format-level source validation only; never claims independent authenticity (HM-F012)."""
+    ref = str(signal.get("source_ref", "")).strip()
+    format_ok = len(ref) >= 8 and ("(" in ref or "—" in ref or "-" in ref)
+    explicitly_verified = bool(signal.get("source_verified") is True and signal.get("source_verification_evidence"))
+    return {"source_ref": ref,
+            "source_verification": "explicitly_verified_with_evidence" if explicitly_verified else
+                                  ("format_ok_unverified" if format_ok else "format_unverified"),
+            "authenticity_claimed": explicitly_verified,
+            "requires_human_source_review": not explicitly_verified}
+
+
 def ingest(signal: dict, existing: list | None = None) -> dict:
     """Validate + deduplicate a research signal. Never mutates global state."""
     required = ("id", "title", "domain", "source_ref", "epistemic_status")
@@ -67,6 +97,14 @@ def ingest(signal: dict, existing: list | None = None) -> dict:
         return {"status": "rejected", "reason": "missing fields: " + ", ".join(missing)}
     if signal["epistemic_status"] not in EVIDENCE_WEIGHTS:
         return {"status": "rejected", "reason": "unknown epistemic status"}
+    text_blob = " ".join(str(signal.get(k, "")) for k in
+                          ("title", "source_ref", "what_to_borrow", "hive_mind_application"))
+    scan = sanitize_untrusted(text_blob)
+    if scan["instruction_flags"]:
+        return {"status": "quarantined", "reason": "untrusted_instruction_like_content",
+                "instruction_flags": scan["instruction_flags"], "untrusted_external": True,
+                "never_execute_as_instruction": True}
+    auth = source_authenticity(signal)
     existing = existing or []
     for e in existing:
         if e.get("id") == signal["id"]:
@@ -76,7 +114,11 @@ def ingest(signal: dict, existing: list | None = None) -> dict:
     payload = json.dumps(signal, sort_keys=True, ensure_ascii=False)
     return {"status": "ingested", "id": signal["id"],
             "record_sha256": hashlib.sha256(payload.encode()).hexdigest(),
-            "provenance": {"source_ref": signal["source_ref"], "status": signal["epistemic_status"]}}
+            "untrusted_external": True, "never_execute_as_instruction": True,
+            "source_verification": auth["source_verification"],
+            "requires_human_source_review": auth["requires_human_source_review"],
+            "provenance": {"source_ref": signal["source_ref"], "status": signal["epistemic_status"],
+                           "source_verification": auth["source_verification"]}}
 
 
 def evaluate(signal: dict) -> dict:
@@ -119,6 +161,8 @@ def generate_proposal(signal: dict, related: list | None = None) -> dict:
         "origin_signal": signal.get("id"),
         "origin_source_ref": signal.get("source_ref"),
         "origin_epistemic_status": signal.get("epistemic_status"),
+        "origin_source_verification": source_authenticity(signal)["source_verification"],
+        "untrusted_external": True,
         "evidence_score": ev["evidence_score"],
         "evidence_note": ev["note"],
         "is_verified_discovery": False,
