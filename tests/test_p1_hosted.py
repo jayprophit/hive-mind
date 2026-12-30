@@ -75,6 +75,9 @@ class MultiProcessQualificationTests(unittest.TestCase):
                                    capture_output=True, text=True, check=True, timeout=30)
             rid = child.stdout.strip().splitlines()[-1]
             self.assertTrue(rid.startswith("dres-"), rid)
+            from hive_app.governance import DurableBudgetLedger
+            ledger = DurableBudgetLedger(db)
+            self.assertEqual(ledger.status('a1')['reserved'], 2.0)
             # Budget remains constrained after child termination: only 3 remains
             parent_code = (
                 "import sys, json; sys.path.insert(0, sys.argv[1]);"
@@ -89,7 +92,8 @@ class MultiProcessQualificationTests(unittest.TestCase):
                                  capture_output=True, text=True, check=True, timeout=30)
             data = json.loads(res.stdout.strip().splitlines()[-1])
             self.assertEqual(sum(1 for x in data["allowed"] if x), 3, data)
-            self.assertEqual(data["status"]["reserved"], 2.0)
+            self.assertEqual(data["status"]["reserved"], 5.0)
+            self.assertEqual(data["status"]["spent"], 0.0)
             # release stale interrupted reservation and verify capacity restored
             release_code = (
                 "import sys, json; sys.path.insert(0, sys.argv[1]);"
@@ -100,6 +104,10 @@ class MultiProcessQualificationTests(unittest.TestCase):
             rel = subprocess.run([sys.executable, "-c", release_code, str(ROOT), db, rid],
                                  capture_output=True, text=True, check=True, timeout=30)
             self.assertTrue(json.loads(rel.stdout.strip().splitlines()[-1])["released"])
+            self.assertEqual(ledger.status("a1")["reserved"], 3.0)
+            self.assertTrue(ledger.reserve("a1", 2)["allowed"])
+            self.assertFalse(ledger.reserve("a1", 1)["allowed"])
+            self.assertEqual(ledger.status("a1")["reserved"], 5.0)
 
 
 if __name__ == "__main__":
