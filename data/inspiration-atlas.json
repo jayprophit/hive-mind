@@ -12,7 +12,18 @@
     "research_paper": "Published research; implementation claims require reproduction.",
     "engineering_practice": "Practitioner/professional literature; validate in this repository.",
     "standard_or_framework": "Published standard/framework; cite edition/version when applied.",
-    "contested_or_debunked": "Contested/debunked claim recorded only for epistemic-hygiene lessons; never assert as fact."
+    "contested_or_debunked": "Contested/debunked claim recorded only for epistemic-hygiene lessons; never assert as fact.",
+    "established_scientific_evidence": "Well-established scientific evidence; still cite the specific result and domain limits.",
+    "reproduced_experimental_finding": "Experimental finding reported as reproduced; local reproduction still required before engineering claims.",
+    "documented_observation": "Documented observation or field evidence; distinguish observation from causal explanation.",
+    "historical_record": "Historical/archival record; preserve context, uncertainty and provenance.",
+    "interpretation": "Interpretation of texts/evidence; present as one reading among others.",
+    "theoretical_model": "Formal or conceptual model; useful for reasoning, not proof of reality.",
+    "hypothesis": "Testable but unconfirmed hypothesis; label and plan falsification.",
+    "speculation": "Speculative idea; investigate without presenting as fact or granting authority.",
+    "contested_claim": "Contested claim; keep both evidence and counter-evidence visible.",
+    "debunked_claim": "Debunked or unsupported claim; retained only as a lesson in evidence evaluation.",
+    "fictional_inspiration": "Fictional invention used only as design provocation, never as evidence."
   },
   "domains": [
     {
@@ -99,6 +110,131 @@
       "id": "futures",
       "label": "Futures",
       "description": "Horizon-scanning principles for defensive, verifiable, portable systems."
+    },
+    {
+      "id": "physics",
+      "label": "Physics",
+      "description": "Fundamental laws, symmetries, invariants and bottom-up design."
+    },
+    {
+      "id": "chemistry",
+      "label": "Chemistry",
+      "description": "Classification, equilibrium and reaction/feedback thinking."
+    },
+    {
+      "id": "biology",
+      "label": "Biology",
+      "description": "Variation, selection, precise editing and containment."
+    },
+    {
+      "id": "astronomy",
+      "label": "Astronomy",
+      "description": "Measurement calibration, model fit and independent evidence."
+    },
+    {
+      "id": "geology",
+      "label": "Geology",
+      "description": "Layering, slow accumulation and provenance of records."
+    },
+    {
+      "id": "mathematics",
+      "label": "Mathematics",
+      "description": "Graphs, information, logic and formal limits."
+    },
+    {
+      "id": "computer_science",
+      "label": "Computer science",
+      "description": "Structured control, composability and distributed trade-offs."
+    },
+    {
+      "id": "artificial_intelligence",
+      "label": "Artificial intelligence",
+      "description": "Evaluation, world models, agent decomposition and transformer baselines."
+    },
+    {
+      "id": "neuroscience",
+      "label": "Neuroscience",
+      "description": "Learning rules, predictive processing, memory consolidation."
+    },
+    {
+      "id": "biological_intelligence",
+      "label": "Biological intelligence",
+      "description": "Swarm, stigmergy, mycelial and ecosystem coordination."
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering",
+      "description": "Traceable systems, pull-based flow and fail-safe redundancy."
+    },
+    {
+      "id": "emerging_computing",
+      "label": "Emerging computing",
+      "description": "Quantum, ternary, neuromorphic and photonic research."
+    },
+    {
+      "id": "materials_science",
+      "label": "Materials science",
+      "description": "Metamaterials, nanomaterials and engineered material properties."
+    },
+    {
+      "id": "medicine",
+      "label": "Medicine",
+      "description": "Evidence synthesis, informed consent, epidemiology and diagnostics."
+    },
+    {
+      "id": "sustainability",
+      "label": "Sustainability",
+      "description": "Circular resource loops, life-cycle accounting and local energy."
+    },
+    {
+      "id": "agriculture",
+      "label": "Agriculture",
+      "description": "Closed-loop growing, rotation diversity and precision sensing."
+    },
+    {
+      "id": "philosophy",
+      "label": "Philosophy",
+      "description": "Epistemology, ethics and philosophy of mind boundaries."
+    },
+    {
+      "id": "religious_texts",
+      "label": "Religious and historical texts",
+      "description": "Comparative textual history, archives and interpretation with context."
+    },
+    {
+      "id": "unconventional_research",
+      "label": "Unconventional research",
+      "description": "Disputed/experimental claims evaluated with explicit evidence labels."
+    },
+    {
+      "id": "economics",
+      "label": "Economics",
+      "description": "Incentives, mechanism design, commons and resource allocation."
+    },
+    {
+      "id": "sociology",
+      "label": "Sociology",
+      "description": "Collective behaviour, social networks and team intelligence."
+    },
+    {
+      "id": "linguistics",
+      "label": "Linguistics",
+      "description": "Grammar, frequency laws, speech acts and language tags."
+    },
+    {
+      "id": "manufacturing",
+      "label": "Manufacturing",
+      "description": "Additive fabrication, digital twins and statistical process control."
+    },
+    {
+      "id": "research_methodology",
+      "label": "Research methodology",
+      "description": "Preregistration, replication, peer review and statistical discipline."
+    },
+    {
+      "id": "intellectual_property",
+      "label": "Intellectual property",
+      "description": "Patents, prior art, licensing standards and confidentiality."
     }
   ],
   "entries": [
@@ -785,11 +921,911 @@
       "source_ref": "Digital-sovereignty practice — Sovereign, portable data stacks (2020s)",
       "what_to_borrow": "Exportable open formats avoid vendor lock-in and single points of failure.",
       "hive_mind_application": "Keep data in open JSON/SQLite + standard formats; expose exportable APIs and offline operation."
+    },
+    {
+      "id": "physics-01",
+      "domain": "physics",
+      "title": "Noether's theorem (symmetry and conservation laws)",
+      "year": 1918,
+      "creator": "Emmy Noether",
+      "source_type": "theorem",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Emmy Noether — Noether's theorem (symmetry and conservation laws) (1918)",
+      "what_to_borrow": "Every symmetry corresponds to a conserved quantity.",
+      "hive_mind_application": "Track invariants for capability grants and state transitions; check nothing protected is silently lost."
+    },
+    {
+      "id": "physics-02",
+      "domain": "physics",
+      "title": "There's Plenty of Room at the Bottom",
+      "year": 1959,
+      "creator": "Richard Feynman",
+      "source_type": "lecture",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Richard Feynman — There's Plenty of Room at the Bottom (1959)",
+      "what_to_borrow": "Bottom-up assembly opens new design spaces.",
+      "hive_mind_application": "Prefer small modular components with clear interfaces over monolithic stacks."
+    },
+    {
+      "id": "physics-03",
+      "domain": "physics",
+      "title": "Thermodynamics and entropy accounting",
+      "year": 1850,
+      "creator": "Rudolf Clausius / Sadi Carnot",
+      "source_type": "scientific framework",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Rudolf Clausius / Sadi Carnot — Thermodynamics and entropy accounting (1850)",
+      "what_to_borrow": "Every transformation has costs and irreversibilities.",
+      "hive_mind_application": "Measure resource/energy budgets for runs; record costs instead of pretending work is free."
+    },
+    {
+      "id": "chemistry-01",
+      "domain": "chemistry",
+      "title": "Periodic table of elements",
+      "year": 1869,
+      "creator": "Dmitri Mendeleev",
+      "source_type": "classification system",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Dmitri Mendeleev — Periodic table of elements (1869)",
+      "what_to_borrow": "Structured classification reveals gaps and families.",
+      "hive_mind_application": "Classify stack components and atlas signals by family, capability and lifecycle status."
+    },
+    {
+      "id": "chemistry-02",
+      "domain": "chemistry",
+      "title": "Le Chatelier's principle",
+      "year": 1884,
+      "creator": "Henri Louis Le Chatelier",
+      "source_type": "principle",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Henri Louis Le Chatelier — Le Chatelier's principle (1884)",
+      "what_to_borrow": "Systems under constraint shift equilibrium in response.",
+      "hive_mind_application": "Design feedback loops and budgets that respond proportionally to load and pressure."
+    },
+    {
+      "id": "biology-01",
+      "domain": "biology",
+      "title": "On the Origin of Species",
+      "year": 1859,
+      "creator": "Charles Darwin",
+      "source_type": "book",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Charles Darwin — On the Origin of Species (1859)",
+      "what_to_borrow": "Variation plus selection drives adaptation across generations.",
+      "hive_mind_application": "Evolve prompts, experiments and benchmarks through measured selection rather than fixed assumptions."
+    },
+    {
+      "id": "biology-02",
+      "domain": "biology",
+      "title": "CRISPR-Cas9 gene editing",
+      "year": 2012,
+      "creator": "Doudna / Charpentier",
+      "source_type": "research finding",
+      "epistemic_status": "reproduced_experimental_finding",
+      "source_ref": "Doudna / Charpentier — CRISPR-Cas9 gene editing (2012)",
+      "what_to_borrow": "Precise edits are powerful and require protocol, containment and review.",
+      "hive_mind_application": "Any autonomous edit to state or permissions needs explicit protocol, sandboxing and human review."
+    },
+    {
+      "id": "astronomy-01",
+      "domain": "astronomy",
+      "title": "Kepler's laws of planetary motion",
+      "year": 1609,
+      "creator": "Johannes Kepler",
+      "source_type": "scientific law",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Johannes Kepler — Kepler's laws of planetary motion (1609)",
+      "what_to_borrow": "Fitting observations and explaining mechanism are different achievements.",
+      "hive_mind_application": "Benchmark scores measure observed behaviour; document the mechanism separately and test both."
+    },
+    {
+      "id": "astronomy-02",
+      "domain": "astronomy",
+      "title": "Hubble expansion observation",
+      "year": 1929,
+      "creator": "Edwin Hubble",
+      "source_type": "observation",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Edwin Hubble — Hubble expansion observation (1929)",
+      "what_to_borrow": "Independent measurements calibrate instruments and reveal systematic error.",
+      "hive_mind_application": "Cross-check benchmark timings and results across OSes; publish exact environments."
+    },
+    {
+      "id": "geology-01",
+      "domain": "geology",
+      "title": "Stratigraphy and superposition",
+      "year": 1669,
+      "creator": "Nicolas Steno",
+      "source_type": "principle",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Nicolas Steno — Stratigraphy and superposition (1669)",
+      "what_to_borrow": "Layers preserve order and provenance; disturbances must be explained.",
+      "hive_mind_application": "Keep append-only evidence/version order and explain overwritten or migrated records."
+    },
+    {
+      "id": "geology-02",
+      "domain": "geology",
+      "title": "Plate tectonics",
+      "year": "1912-1960s",
+      "creator": "Alfred Wegener and others",
+      "source_type": "scientific theory",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Alfred Wegener and others — Plate tectonics (1912-1960s)",
+      "what_to_borrow": "Slow accumulation of evidence overcomes initial scepticism.",
+      "hive_mind_application": "Keep evidence logs and incremental review; let conclusions follow accumulated data."
+    },
+    {
+      "id": "mathematics-01",
+      "domain": "mathematics",
+      "title": "Graph theory (Seven Bridges of Königsberg)",
+      "year": 1736,
+      "creator": "Leonhard Euler",
+      "source_type": "mathematical theory",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Leonhard Euler — Graph theory (Seven Bridges of Königsberg) (1736)",
+      "what_to_borrow": "Graph structure reveals feasible paths and bottlenecks.",
+      "hive_mind_application": "Model agent/task/knowledge dependencies as explicit graphs with cycle and reachability checks."
+    },
+    {
+      "id": "mathematics-02",
+      "domain": "mathematics",
+      "title": "Shannon information theory",
+      "year": 1948,
+      "creator": "Claude Shannon",
+      "source_type": "mathematical theory",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Claude Shannon — Shannon information theory (1948)",
+      "what_to_borrow": "Information, redundancy and noise have precise trade-offs.",
+      "hive_mind_application": "Compress logs without losing evidence; checksum and duplicate-detect data; measure payload costs."
+    },
+    {
+      "id": "mathematics-03",
+      "domain": "mathematics",
+      "title": "Gödel's incompleteness theorems",
+      "year": 1931,
+      "creator": "Kurt Gödel",
+      "source_type": "theorem",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Kurt Gödel — Gödel's incompleteness theorems (1931)",
+      "what_to_borrow": "Any sufficiently powerful formal system has limits it cannot prove internally.",
+      "hive_mind_application": "State non-goals and limits; require external verification/independent review rather than self-certification."
+    },
+    {
+      "id": "computer_science-01",
+      "domain": "computer_science",
+      "title": "Structured programming (Go To Considered Harmful)",
+      "year": 1968,
+      "creator": "Edsger W. Dijkstra",
+      "source_type": "letter/essay",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Edsger W. Dijkstra — Structured programming (Go To Considered Harmful) (1968)",
+      "what_to_borrow": "Structured control flow makes programs easier to reason about.",
+      "hive_mind_application": "Keep route/pipeline code explicit and testable; avoid hidden jumps in state transitions."
+    },
+    {
+      "id": "computer_science-02",
+      "domain": "computer_science",
+      "title": "CAP theorem",
+      "year": 2000,
+      "creator": "Eric Brewer",
+      "source_type": "theorem/framework",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Eric Brewer — CAP theorem (2000)",
+      "what_to_borrow": "Partitioned systems trade consistency, availability and partition tolerance.",
+      "hive_mind_application": "Document federation trade-offs explicitly; fail closed or mark reconciliation_required when uncertain."
+    },
+    {
+      "id": "computer_science-03",
+      "domain": "computer_science",
+      "title": "Unix philosophy",
+      "year": "1970s",
+      "creator": "Ken Thompson / Dennis Ritchie / Doug McIlroy",
+      "source_type": "engineering practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Ken Thompson / Dennis Ritchie / Doug McIlroy — Unix philosophy (1970s)",
+      "what_to_borrow": "Small composable tools with text contracts compose widely.",
+      "hive_mind_application": "Keep scripts single-purpose with JSON/exit-code contracts; compose via documented workflows."
+    },
+    {
+      "id": "artificial_intelligence-01",
+      "domain": "artificial_intelligence",
+      "title": "Computing Machinery and Intelligence (Turing test)",
+      "year": 1950,
+      "creator": "Alan Turing",
+      "source_type": "paper",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Alan Turing — Computing Machinery and Intelligence (Turing test) (1950)",
+      "what_to_borrow": "Behavioural evaluation needs a defined protocol and imitation context.",
+      "hive_mind_application": "Evaluate agents with explicit task protocols; do not claim general intelligence from one benchmark."
+    },
+    {
+      "id": "artificial_intelligence-02",
+      "domain": "artificial_intelligence",
+      "title": "Joint Embedding Predictive Architecture (JEPA)",
+      "year": 2022,
+      "creator": "Yann LeCun",
+      "source_type": "research framework",
+      "epistemic_status": "hypothesis",
+      "source_ref": "Yann LeCun — Joint Embedding Predictive Architecture (JEPA) (2022)",
+      "what_to_borrow": "Predicting representations may support world models without pixel reconstruction.",
+      "hive_mind_application": "Treat world-model research as hypothesis; keep provider-neutral interfaces and bounded experiments."
+    },
+    {
+      "id": "artificial_intelligence-03",
+      "domain": "artificial_intelligence",
+      "title": "Society of Mind",
+      "year": 1986,
+      "creator": "Marvin Minsky",
+      "source_type": "book",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Marvin Minsky — Society of Mind (1986)",
+      "what_to_borrow": "Intelligence can arise from many simple interacting agents.",
+      "hive_mind_application": "Build specialist agents with explicit roles, communication and conflict resolution."
+    },
+    {
+      "id": "artificial_intelligence-04",
+      "domain": "artificial_intelligence",
+      "title": "Attention Is All You Need (Transformer)",
+      "year": 2017,
+      "creator": "Vaswani et al.",
+      "source_type": "paper",
+      "epistemic_status": "reproduced_experimental_finding",
+      "source_ref": "Vaswani et al. — Attention Is All You Need (Transformer) (2017)",
+      "what_to_borrow": "Attention changed sequence modelling; architecture claims need ablation.",
+      "hive_mind_application": "Record model/version/provenance and compare baselines; avoid architecture hype."
+    },
+    {
+      "id": "neuroscience-01",
+      "domain": "neuroscience",
+      "title": "Hebbian learning",
+      "year": 1949,
+      "creator": "Donald Hebb",
+      "source_type": "theory",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Donald Hebb — Hebbian learning (1949)",
+      "what_to_borrow": "Cells that fire together wire together.",
+      "hive_mind_application": "Reinforce procedural memory from repeated successful tasks; require decay/review to avoid runaway habits."
+    },
+    {
+      "id": "neuroscience-02",
+      "domain": "neuroscience",
+      "title": "Predictive coding",
+      "year": 1999,
+      "creator": "Rao & Ballard",
+      "source_type": "paper",
+      "epistemic_status": "hypothesis",
+      "source_ref": "Rao & Ballard — Predictive coding (1999)",
+      "what_to_borrow": "The brain predicts input and propagates prediction errors.",
+      "hive_mind_application": "Use error signals from tests/doctor to prioritise feedback loops and memory updates."
+    },
+    {
+      "id": "neuroscience-03",
+      "domain": "neuroscience",
+      "title": "Ebbinghaus memory/forgetting curve",
+      "year": 1885,
+      "creator": "Hermann Ebbinghaus",
+      "source_type": "experiment",
+      "epistemic_status": "reproduced_experimental_finding",
+      "source_ref": "Hermann Ebbinghaus — Ebbinghaus memory/forgetting curve (1885)",
+      "what_to_borrow": "Retention decays without spaced review.",
+      "hive_mind_application": "Schedule memory consolidation/review; expire stale state and label memory age."
+    },
+    {
+      "id": "biological_intelligence-01",
+      "domain": "biological_intelligence",
+      "title": "Swarm intelligence",
+      "year": 1989,
+      "creator": "Bonabeau / Dorigo / Theraulaz",
+      "source_type": "research field",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Bonabeau / Dorigo / Theraulaz — Swarm intelligence (1989)",
+      "what_to_borrow": "Local simple rules produce robust colony-level behaviour.",
+      "hive_mind_application": "Use local capability-scoped agents with stigmergic shared state; never assume swarm = wisdom without tests."
+    },
+    {
+      "id": "biological_intelligence-02",
+      "domain": "biological_intelligence",
+      "title": "Mycelial networks",
+      "year": "1990s-2020s",
+      "creator": "Fungal network research",
+      "source_type": "research field",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Fungal network research — Mycelial networks (1990s-2020s)",
+      "what_to_borrow": "Decentralised networks route resources and adapt to damage.",
+      "hive_mind_application": "Design federated routing and recovery patterns with redundant peers and health checks."
+    },
+    {
+      "id": "biological_intelligence-03",
+      "domain": "biological_intelligence",
+      "title": "Stigmergy",
+      "year": 1959,
+      "creator": "Pierre-Paul Grassé",
+      "source_type": "concept",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Pierre-Paul Grassé — Stigmergy (1959)",
+      "what_to_borrow": "Agents coordinate through traces left in a shared environment.",
+      "hive_mind_application": "Use durable task/receipt traces in shared state; keep writes attributable and idempotent."
+    },
+    {
+      "id": "engineering-01",
+      "domain": "engineering",
+      "title": "Systems engineering V-model",
+      "year": "1980s-2000s",
+      "creator": "INCOSE / NASA",
+      "source_type": "standard/framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "INCOSE / NASA — Systems engineering V-model (1980s-2000s)",
+      "what_to_borrow": "Requirements and verification should pair at every decomposition level.",
+      "hive_mind_application": "Map every Hive Mind feature to requirements, tests and qualification evidence."
+    },
+    {
+      "id": "engineering-02",
+      "domain": "engineering",
+      "title": "Toyota Production System / pull and stop-the-line",
+      "year": "1948-1975",
+      "creator": "Taiichi Ohno",
+      "source_type": "engineering practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Taiichi Ohno — Toyota Production System / pull and stop-the-line (1948-1975)",
+      "what_to_borrow": "Pull-based flow and stopping on defects prevents waste.",
+      "hive_mind_application": "Use CI gates that fail closed on regressions; pull work only when ready and bounded."
+    },
+    {
+      "id": "engineering-03",
+      "domain": "engineering",
+      "title": "Fail-safe and redundancy design",
+      "year": "20th century",
+      "creator": "Aerospace/safety engineering",
+      "source_type": "engineering practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Aerospace/safety engineering — Fail-safe and redundancy design (20th century)",
+      "what_to_borrow": "Design assumes components will fail; redundancy and safe states limit harm.",
+      "hive_mind_application": "Provide offline fallback, checkpoints, rollback and explicit emergency stop."
+    },
+    {
+      "id": "emerging_computing-01",
+      "domain": "emerging_computing",
+      "title": "Quantum annealing and gate models",
+      "year": "1980s-2020s",
+      "creator": "Feynman / Deutsch / D-Wave research",
+      "source_type": "research field",
+      "epistemic_status": "hypothesis",
+      "source_ref": "Feynman / Deutsch / D-Wave research — Quantum annealing and gate models (1980s-2020s)",
+      "what_to_borrow": "Quantum computation offers different search/model spaces, not automatic speedups.",
+      "hive_mind_application": "Keep quantum/ternary backends behind optional adapters; never claim hardware execution without evidence."
+    },
+    {
+      "id": "emerging_computing-02",
+      "domain": "emerging_computing",
+      "title": "Ternary computing (Setun)",
+      "year": 1958,
+      "creator": "Nikolay Brusentsov / Moscow State University",
+      "source_type": "historical machine",
+      "epistemic_status": "historical_record",
+      "source_ref": "Nikolay Brusentsov / Moscow State University — Ternary computing (Setun) (1958)",
+      "what_to_borrow": "Balanced ternary is a real historical computing substrate.",
+      "hive_mind_application": "Keep emerging-compute research labelled; avoid claiming native ternary execution without hardware tests."
+    },
+    {
+      "id": "emerging_computing-03",
+      "domain": "emerging_computing",
+      "title": "Neuromorphic computing",
+      "year": 1990,
+      "creator": "Carver Mead",
+      "source_type": "research field",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Carver Mead — Neuromorphic computing (1990)",
+      "what_to_borrow": "Event-driven analogue structures can reduce energy for sparse signals.",
+      "hive_mind_application": "Track energy/latency per worker; use event-driven designs where they can be measured."
+    },
+    {
+      "id": "materials_science-01",
+      "domain": "materials_science",
+      "title": "Metamaterials",
+      "year": 1967,
+      "creator": "Victor Veselago (theoretical) and later labs",
+      "source_type": "research field",
+      "epistemic_status": "hypothesis",
+      "source_ref": "Victor Veselago (theoretical) and later labs — Metamaterials (1967)",
+      "what_to_borrow": "Engineered structure can produce properties not found in bulk materials.",
+      "hive_mind_application": "Treat structure/architecture as design surface; validate claims experimentally, not by analogy."
+    },
+    {
+      "id": "materials_science-02",
+      "domain": "materials_science",
+      "title": "Graphene isolation",
+      "year": 2004,
+      "creator": "Novoselov & Geim",
+      "source_type": "experiment",
+      "epistemic_status": "reproduced_experimental_finding",
+      "source_ref": "Novoselov & Geim — Graphene isolation (2004)",
+      "what_to_borrow": "Single-layer materials show unexpected properties; reproducibility matters.",
+      "hive_mind_application": "Record exact protocol/parameters for benchmark and experiment reproduction."
+    },
+    {
+      "id": "materials_science-03",
+      "domain": "materials_science",
+      "title": "Shape-memory and smart materials",
+      "year": "1930s-1960s",
+      "creator": "Arne Ölander and others",
+      "source_type": "research field",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Arne Ölander and others — Shape-memory and smart materials (1930s-1960s)",
+      "what_to_borrow": "Materials can encode reversible state transitions.",
+      "hive_mind_application": "Design reversible configuration/state transitions and rollback rather than permanent mutation."
+    },
+    {
+      "id": "medicine-01",
+      "domain": "medicine",
+      "title": "Evidence-based medicine / Cochrane reviews",
+      "year": 1972,
+      "creator": "Archie Cochrane",
+      "source_type": "framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "Archie Cochrane — Evidence-based medicine / Cochrane reviews (1972)",
+      "what_to_borrow": "Systematic reviews grade evidence and update as new trials arrive.",
+      "hive_mind_application": "Add evidence grade and revision history to atlas signals; prefer systematic verification."
+    },
+    {
+      "id": "medicine-02",
+      "domain": "medicine",
+      "title": "John Snow cholera mapping (epidemiology)",
+      "year": 1854,
+      "creator": "John Snow",
+      "source_type": "historical study",
+      "epistemic_status": "historical_record",
+      "source_ref": "John Snow — John Snow cholera mapping (epidemiology) (1854)",
+      "what_to_borrow": "Spatial data linkage exposed a contamination source.",
+      "hive_mind_application": "Connect observations across sources with provenance; distinguish correlation from cause."
+    },
+    {
+      "id": "medicine-03",
+      "domain": "medicine",
+      "title": "Informed consent (Nuremberg Code)",
+      "year": 1947,
+      "creator": "Nuremberg Tribunal / medical ethics",
+      "source_type": "standard",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "Nuremberg Tribunal / medical ethics — Informed consent (Nuremberg Code) (1947)",
+      "what_to_borrow": "Interventions require informed, revocable consent and human protection.",
+      "hive_mind_application": "Any data collection or consequential agent action requires consent, approval gates and revocation."
+    },
+    {
+      "id": "sustainability-01",
+      "domain": "sustainability",
+      "title": "Circular economy",
+      "year": 1966,
+      "creator": "Kenneth Boulding / Walter Stahel",
+      "source_type": "framework",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Kenneth Boulding / Walter Stahel — Circular economy (1966)",
+      "what_to_borrow": "Design out waste by closing resource loops.",
+      "hive_mind_application": "Reuse state/evidence, preserve failed experiments as lessons, avoid throwaway infrastructure."
+    },
+    {
+      "id": "sustainability-02",
+      "domain": "sustainability",
+      "title": "Life-cycle assessment (ISO 14040)",
+      "year": 2006,
+      "creator": "ISO",
+      "source_type": "standard",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "ISO — Life-cycle assessment (ISO 14040) (2006)",
+      "what_to_borrow": "Account for impacts across the whole life cycle.",
+      "hive_mind_application": "Track computation, storage and energy costs across the full task lifecycle where measured."
+    },
+    {
+      "id": "sustainability-03",
+      "domain": "sustainability",
+      "title": "Renewable microgrids and storage",
+      "year": "20th-21st century",
+      "creator": "Energy engineering practice",
+      "source_type": "engineering practice",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Energy engineering practice — Renewable microgrids and storage (20th-21st century)",
+      "what_to_borrow": "Local generation plus storage improves resilience.",
+      "hive_mind_application": "Design local-first operation with periodic sync; avoid mandatory central availability."
+    },
+    {
+      "id": "agriculture-01",
+      "domain": "agriculture",
+      "title": "Aquaponics and hydroponics",
+      "year": "20th century",
+      "creator": "Controlled-environment agriculture practice",
+      "source_type": "practice",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Controlled-environment agriculture practice — Aquaponics and hydroponics (20th century)",
+      "what_to_borrow": "Closed-loop nutrient cycles support controlled growing.",
+      "hive_mind_application": "Design closed feedback loops for resource reuse and local experiments."
+    },
+    {
+      "id": "agriculture-02",
+      "domain": "agriculture",
+      "title": "Crop rotation",
+      "year": "Ancient-20th century",
+      "creator": "Agricultural practice",
+      "source_type": "practice",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Agricultural practice — Crop rotation (Ancient-20th century)",
+      "what_to_borrow": "Diversity in sequence reduces depletion and failure.",
+      "hive_mind_application": "Rotate roles/models/tests to reduce monoculture and single-provider risk."
+    },
+    {
+      "id": "agriculture-03",
+      "domain": "agriculture",
+      "title": "Precision agriculture",
+      "year": "1990s-2020s",
+      "creator": "GPS/GIS agricultural research",
+      "source_type": "engineering practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "GPS/GIS agricultural research — Precision agriculture (1990s-2020s)",
+      "what_to_borrow": "Sensed local variation enables targeted action.",
+      "hive_mind_application": "Use telemetry and per-worker health to route tasks to capable available resources."
+    },
+    {
+      "id": "philosophy-01",
+      "domain": "philosophy",
+      "title": "Epistemology and justification",
+      "year": "Ancient-20th century",
+      "creator": "Plato / Descartes / Gettier and later",
+      "source_type": "philosophical framework",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Plato / Descartes / Gettier and later — Epistemology and justification (Ancient-20th century)",
+      "what_to_borrow": "Belief needs justification, truth and attention to luck/defeaters.",
+      "hive_mind_application": "Attach source/evidence/confidence to claims; expose defeaters and contradictions."
+    },
+    {
+      "id": "philosophy-02",
+      "domain": "philosophy",
+      "title": "Ethics of autonomy and duty",
+      "year": "18th-19th century",
+      "creator": "Kant / Mill / Aristotelian ethics",
+      "source_type": "philosophical framework",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Kant / Mill / Aristotelian ethics — Ethics of autonomy and duty (18th-19th century)",
+      "what_to_borrow": "Different ethical frameworks stress duty, outcomes and character.",
+      "hive_mind_application": "Make governance trade-offs explicit; require human approval and avoid hidden coercive automation."
+    },
+    {
+      "id": "philosophy-03",
+      "domain": "philosophy",
+      "title": "Hard problem of consciousness",
+      "year": 1995,
+      "creator": "David Chalmers",
+      "source_type": "paper",
+      "epistemic_status": "hypothesis",
+      "source_ref": "David Chalmers — Hard problem of consciousness (1995)",
+      "what_to_borrow": "Subjective experience is not obviously explained by function.",
+      "hive_mind_application": "Never claim consciousness from simulation or benchmark performance; keep claims bounded."
+    },
+    {
+      "id": "religious_texts-01",
+      "domain": "religious_texts",
+      "title": "Historical-critical textual method",
+      "year": "18th-20th century",
+      "creator": "Biblical/philological scholarship",
+      "source_type": "method",
+      "epistemic_status": "interpretation",
+      "source_ref": "Biblical/philological scholarship — Historical-critical textual method (18th-20th century)",
+      "what_to_borrow": "Multiple manuscripts, variants and context matter for interpretation.",
+      "hive_mind_application": "Keep multiple sources and versions; label interpretation and avoid flattening differences."
+    },
+    {
+      "id": "religious_texts-02",
+      "domain": "religious_texts",
+      "title": "Library of Ashurbanipal",
+      "year": "7th c. BCE",
+      "creator": "Assyrian royal archive",
+      "source_type": "historical archive",
+      "epistemic_status": "historical_record",
+      "source_ref": "Assyrian royal archive — Library of Ashurbanipal (7th c. BCE)",
+      "what_to_borrow": "Clay-tablet archives preserved literature and records across millennia.",
+      "hive_mind_application": "Keep durable plain-text/JSON/SQLite archives with metadata and restore drills."
+    },
+    {
+      "id": "religious_texts-03",
+      "domain": "religious_texts",
+      "title": "Oral tradition and transmission",
+      "year": "Ancient traditions",
+      "creator": "Comparative oral-history research",
+      "source_type": "historical practice",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Comparative oral-history research — Oral tradition and transmission (Ancient traditions)",
+      "what_to_borrow": "Repetition and structured retelling preserve knowledge without a single authoritative copy.",
+      "hive_mind_application": "Use replicated evidence and consistent schemas; label provenance across copies."
+    },
+    {
+      "id": "unconventional_research-01",
+      "domain": "unconventional_research",
+      "title": "Cold fusion claim",
+      "year": 1989,
+      "creator": "Fleischmann & Pons",
+      "source_type": "experiment claim",
+      "epistemic_status": "debunked_claim",
+      "source_ref": "Fleischmann & Pons — Cold fusion claim (1989)",
+      "what_to_borrow": "Extraordinary claims require extraordinary reproducibility.",
+      "hive_mind_application": "Record failed replications and do not promote unreproducible results to engineering requirements."
+    },
+    {
+      "id": "unconventional_research-02",
+      "domain": "unconventional_research",
+      "title": "EMDrive / propellantless propulsion claims",
+      "year": "2010s-2020s",
+      "creator": "Public experimental reports and critiques",
+      "source_type": "contested claim",
+      "epistemic_status": "contested_claim",
+      "source_ref": "Public experimental reports and critiques — EMDrive / propellantless propulsion claims (2010s-2020s)",
+      "what_to_borrow": "Measurement artifacts and leakage can mimic anomalous effects.",
+      "hive_mind_application": "Require independent replication, isolation and error budgets before accepting novel claims."
+    },
+    {
+      "id": "unconventional_research-03",
+      "domain": "unconventional_research",
+      "title": "Remote viewing (Stargate Project)",
+      "year": "1972-1995",
+      "creator": "US government-funded research programme",
+      "source_type": "declassified records",
+      "epistemic_status": "contested_claim",
+      "source_ref": "US government-funded research programme — Remote viewing (Stargate Project) (1972-1995)",
+      "what_to_borrow": "Archival study shows the importance of controls and statistical criticism.",
+      "hive_mind_application": "Preserve contested records with status labels; never present as validated capability."
+    },
+    {
+      "id": "economics-01",
+      "domain": "economics",
+      "title": "Comparative advantage and incentives",
+      "year": 1817,
+      "creator": "David Ricardo and later economists",
+      "source_type": "economic theory",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "David Ricardo and later economists — Comparative advantage and incentives (1817)",
+      "what_to_borrow": "Specialisation and incentives shape allocation.",
+      "hive_mind_application": "Route tasks to specialist agents/capabilities; document budgets and incentive trade-offs."
+    },
+    {
+      "id": "economics-02",
+      "domain": "economics",
+      "title": "Mechanism design",
+      "year": "20th-21st century",
+      "creator": "Hurwicz / Maskin / Myerson",
+      "source_type": "theory",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Hurwicz / Maskin / Myerson — Mechanism design (20th-21st century)",
+      "what_to_borrow": "Rules shape strategic behaviour and truthful information.",
+      "hive_mind_application": "Design approval/voting/quorum rules so agents cannot self-grant capability or fake evidence."
+    },
+    {
+      "id": "economics-03",
+      "domain": "economics",
+      "title": "Governing the commons (polycentric governance)",
+      "year": 1990,
+      "creator": "Elinor Ostrom",
+      "source_type": "book/research",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Elinor Ostrom — Governing the commons (polycentric governance) (1990)",
+      "what_to_borrow": "Communities sustain shared resources with polycentric rules and monitoring.",
+      "hive_mind_application": "Use federated trust, shared registries, audits and revocable grants rather than one central governor."
+    },
+    {
+      "id": "sociology-01",
+      "domain": "sociology",
+      "title": "Social network analysis and small-world networks",
+      "year": 1967,
+      "creator": "Stanley Milgram and later network science",
+      "source_type": "research",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Stanley Milgram and later network science — Social network analysis and small-world networks (1967)",
+      "what_to_borrow": "Graph structure affects reach, brokerage and resilience.",
+      "hive_mind_application": "Expose topology/health metrics; avoid assuming dense connectivity means reliable coordination."
+    },
+    {
+      "id": "sociology-02",
+      "domain": "sociology",
+      "title": "Collective intelligence factor",
+      "year": 2010,
+      "creator": "Woolley, Chabris, Pentland, Hashmi & Malone",
+      "source_type": "research paper",
+      "epistemic_status": "reproduced_experimental_finding",
+      "source_ref": "Woolley, Chabris, Pentland, Hashmi & Malone — Collective intelligence factor (2010)",
+      "what_to_borrow": "Group performance correlates with participation balance and social sensitivity.",
+      "hive_mind_application": "Measure collective reasoning against individual baselines; preserve minority reports."
+    },
+    {
+      "id": "sociology-03",
+      "domain": "sociology",
+      "title": "Collective behaviour and emergence",
+      "year": "19th-20th century",
+      "creator": "Sociology research tradition",
+      "source_type": "framework",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Sociology research tradition — Collective behaviour and emergence (19th-20th century)",
+      "what_to_borrow": "Aggregate behaviour can differ from individual intentions.",
+      "hive_mind_application": "Model interactions and test emergent outcomes; never infer group intent without evidence."
+    },
+    {
+      "id": "linguistics-01",
+      "domain": "linguistics",
+      "title": "Generative grammar",
+      "year": 1957,
+      "creator": "Noam Chomsky",
+      "source_type": "book/theory",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Noam Chomsky — Generative grammar (1957)",
+      "what_to_borrow": "Finite rules can generate structured utterances.",
+      "hive_mind_application": "Define explicit message grammars/schemas and validate them; treat interface languages as contracts."
+    },
+    {
+      "id": "linguistics-02",
+      "domain": "linguistics",
+      "title": "Zipf's law",
+      "year": 1935,
+      "creator": "George Kingsley Zipf",
+      "source_type": "empirical law",
+      "epistemic_status": "documented_observation",
+      "source_ref": "George Kingsley Zipf — Zipf's law (1935)",
+      "what_to_borrow": "Word frequencies follow a heavy-tailed distribution.",
+      "hive_mind_application": "Design retrieval for rare and common tokens; test long-tail queries and compression."
+    },
+    {
+      "id": "linguistics-03",
+      "domain": "linguistics",
+      "title": "Speech act theory",
+      "year": 1962,
+      "creator": "J. L. Austin",
+      "source_type": "book/theory",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "J. L. Austin — Speech act theory (1962)",
+      "what_to_borrow": "Utterances can perform actions (request, commit, approve).",
+      "hive_mind_application": "Separate proposals from approvals/permissions in message types; require explicit acts for authority."
+    },
+    {
+      "id": "linguistics-04",
+      "domain": "linguistics",
+      "title": "BCP 47 language tags",
+      "year": 2006,
+      "creator": "IETF",
+      "source_type": "standard",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "IETF — BCP 47 language tags (2006)",
+      "what_to_borrow": "Language tags give interoperable locale identifiers.",
+      "hive_mind_application": "Use standard language/locale identifiers in APIs and UI localisation."
+    },
+    {
+      "id": "manufacturing-01",
+      "domain": "manufacturing",
+      "title": "Statistical process control",
+      "year": 1924,
+      "creator": "Walter Shewhart",
+      "source_type": "method",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Walter Shewhart — Statistical process control (1924)",
+      "what_to_borrow": "Measure variation and act on signals, not noise.",
+      "hive_mind_application": "Track benchmark timing/result variation; set thresholds and investigate regressions."
+    },
+    {
+      "id": "manufacturing-02",
+      "domain": "manufacturing",
+      "title": "Additive manufacturing",
+      "year": "1980s-2020s",
+      "creator": "3D printing practice",
+      "source_type": "engineering practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "3D printing practice — Additive manufacturing (1980s-2020s)",
+      "what_to_borrow": "Digital designs become physical objects through layered fabrication.",
+      "hive_mind_application": "Keep declarative configs and reproducible builds; avoid manual undocumented runtime edits."
+    },
+    {
+      "id": "manufacturing-03",
+      "domain": "manufacturing",
+      "title": "Digital twin",
+      "year": 2002,
+      "creator": "Michael Grieves",
+      "source_type": "concept",
+      "epistemic_status": "theoretical_model",
+      "source_ref": "Michael Grieves — Digital twin (2002)",
+      "what_to_borrow": "A live model mirrors a physical system for test and optimisation.",
+      "hive_mind_application": "Maintain an explicit test/evidence twin of stack state; never confuse model with reality."
+    },
+    {
+      "id": "research_methodology-01",
+      "domain": "research_methodology",
+      "title": "Preregistration",
+      "year": "2010s",
+      "creator": "Open-science movement",
+      "source_type": "standard",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "Open-science movement — Preregistration (2010s)",
+      "what_to_borrow": "Recording hypotheses and methods before data collection reduces bias.",
+      "hive_mind_application": "Write experiment plan and success criteria before running agent benchmarks."
+    },
+    {
+      "id": "research_methodology-02",
+      "domain": "research_methodology",
+      "title": "Replication crisis findings",
+      "year": 2015,
+      "creator": "Open Science Collaboration",
+      "source_type": "research report",
+      "epistemic_status": "documented_observation",
+      "source_ref": "Open Science Collaboration — Replication crisis findings (2015)",
+      "what_to_borrow": "Many published effects fail independent replication.",
+      "hive_mind_application": "Treat single-run claims as provisional; require independent reproduction and preserve failures."
+    },
+    {
+      "id": "research_methodology-03",
+      "domain": "research_methodology",
+      "title": "Peer review",
+      "year": 1665,
+      "creator": "Royal Society / scientific journals",
+      "source_type": "institutional process",
+      "epistemic_status": "historical_record",
+      "source_ref": "Royal Society / scientific journals — Peer review (1665)",
+      "what_to_borrow": "Independent scrutiny and revision improve reliability.",
+      "hive_mind_application": "Require independent review evidence; preserve reviewer disagreements."
+    },
+    {
+      "id": "research_methodology-04",
+      "domain": "research_methodology",
+      "title": "Statistical power and p-hacking",
+      "year": "1962-1990s",
+      "creator": "Jacob Cohen and later methodologists",
+      "source_type": "methodology",
+      "epistemic_status": "established_scientific_evidence",
+      "source_ref": "Jacob Cohen and later methodologists — Statistical power and p-hacking (1962-1990s)",
+      "what_to_borrow": "Underpowered studies and selective analysis inflate false positives.",
+      "hive_mind_application": "Use predeclared metrics, sample/run counts and avoid cherry-picked benchmark evidence."
+    },
+    {
+      "id": "intellectual_property-01",
+      "domain": "intellectual_property",
+      "title": "Patent prior-art search",
+      "year": "19th-21st century",
+      "creator": "Patent offices and professional practice",
+      "source_type": "practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Patent offices and professional practice — Patent prior-art search (19th-21st century)",
+      "what_to_borrow": "Prior art determines novelty and freedom to operate.",
+      "hive_mind_application": "Search patents/prior art before adopting mechanisms; record findings and caveats."
+    },
+    {
+      "id": "intellectual_property-02",
+      "domain": "intellectual_property",
+      "title": "Creative Commons licences",
+      "year": 2001,
+      "creator": "Creative Commons",
+      "source_type": "standard/framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "Creative Commons — Creative Commons licences (2001)",
+      "what_to_borrow": "Explicit licence metadata clarifies reuse permissions.",
+      "hive_mind_application": "Attach SPDX/licence metadata to assets/third-party material; never copy without permission."
+    },
+    {
+      "id": "intellectual_property-03",
+      "domain": "intellectual_property",
+      "title": "SPDX licence identifiers",
+      "year": "2010s",
+      "creator": "Linux Foundation / SPDX",
+      "source_type": "standard",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "Linux Foundation / SPDX — SPDX licence identifiers (2010s)",
+      "what_to_borrow": "Machine-readable licence identifiers reduce ambiguity.",
+      "hive_mind_application": "Use SPDX identifiers in repo metadata and third-party notices."
+    },
+    {
+      "id": "intellectual_property-04",
+      "domain": "intellectual_property",
+      "title": "Trade secret management",
+      "year": "20th-21st century",
+      "creator": "IP practice",
+      "source_type": "practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "IP practice — Trade secret management (20th-21st century)",
+      "what_to_borrow": "Confidential information needs access control and lifecycle handling.",
+      "hive_mind_application": "Keep secrets in env/vault references; scan repos and logs; never commit credentials."
     }
   ],
   "meta": {
-    "entry_count": 57,
-    "domain_count": 17,
-    "content_sha256": "f94dd9aef64f705b30f3ec0d76f119a4b533f56ef2b8990d9279d4ee63ae560c"
+    "entry_count": 132,
+    "domain_count": 42,
+    "content_sha256": "25b36508dc672aa1db173f60e4cae9ef5a55981e99409e9485a7add2a6397f6e"
   }
 }
