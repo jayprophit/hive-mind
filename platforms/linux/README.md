@@ -14,7 +14,7 @@ sudo apt-get install -y git python3 python3-pip nodejs npm curl
 curl -fsSL https://ollama.com/install.sh | sh
 
 # Clone and inspect
-git clone https://github.com/jayprophit/hive-mind-rea-template.git ~/hive
+git clone https://github.com/jayprophit/hive-mind.git ~/hive
 cd ~/hive
 python3 scripts/doctor.py
 
