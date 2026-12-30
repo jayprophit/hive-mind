@@ -13,7 +13,9 @@ authority and Agent-Bridge Comm remains the communication authority.
 from __future__ import annotations
 
 import copy
+import math
 import time
+from collections import Counter
 
 COLLECTIVE_LAYERS = {
     "collective_memory": "Shared knowledge and persistent context",
@@ -114,7 +116,29 @@ class TaskBoard:
             ordered.append(chosen["task_id"])
             done.add(chosen["task_id"])
             remaining.pop(chosen["task_id"])
-        return {"ordered": ordered, "blocked": blocked, "load": load, "workers": list(capacity)}
+        return {"ordered": ordered, "blocked": blocked, "load": load, "workers": list(capacity),
+                "cycles": self.cycles()}
+
+    def cycles(self) -> list:
+        """Return task IDs participating in dependency cycles (HM-F007)."""
+        state, found = {}, set()
+        def visit(node, stack):
+            if node not in self.tasks:
+                return
+            if state.get(node) == 1:
+                found.update(stack[stack.index(node):] if node in stack else [node])
+                return
+            if state.get(node) == 2:
+                return
+            state[node] = 1
+            stack.append(node)
+            for dep in self.tasks[node].get("depends_on", []):
+                visit(dep, stack)
+            stack.pop()
+            state[node] = 2
+        for tid in self.tasks:
+            visit(tid, [])
+        return sorted(found)
 
 
 class MemoryStore:
@@ -126,51 +150,59 @@ class MemoryStore:
         self.max_entries = max(1, int(max_entries))
         self.entries: dict = {}
 
+    @staticmethod
+    def _key(tenant: str, mem_id: str) -> str:
+        return str(tenant) + "::" + str(mem_id)
+
     def put(self, mem_id: str, memory_type: str, content, source: str, confidence: float = 0.5,
-            permission: str = "shared") -> dict:
+            permission: str = "shared", tenant: str = "default") -> dict:
         if memory_type not in self.ALLOWED_TYPES:
             raise ValueError("invalid memory type")
+        legacy_id = str(mem_id)
+        mem_id = self._key(tenant, mem_id)
         prev = self.entries.get(mem_id)
         version = (prev["version"] + 1) if prev else 1
-        rec = {"id": str(mem_id), "type": memory_type, "content": content, "source": source,
+        rec = {"id": legacy_id, "tenant": str(tenant), "type": memory_type, "content": content, "source": source,
                "confidence": max(0.0, min(float(confidence), 1.0)), "permission": permission,
                "version": version, "supersedes": prev["content"] if prev else None,
                "created_at": prev["created_at"] if prev else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                "modification_kind": "memory_update", "model_finetune_performed": False}
-        self.entries[rec["id"]] = rec
+        self.entries[mem_id] = rec
         self._enforce_retention()
         return copy.deepcopy(rec)
 
-    def correct(self, mem_id: str, corrected_content, reason: str, source: str) -> dict:
-        if mem_id not in self.entries:
+    def correct(self, mem_id: str, corrected_content, reason: str, source: str, tenant: str = "default") -> dict:
+        key = self._key(tenant, mem_id)
+        if key not in self.entries:
             raise KeyError(mem_id)
-        rec = self.put(mem_id, self.entries[mem_id]["type"], corrected_content, source,
-                       confidence=self.entries[mem_id]["confidence"], permission=self.entries[mem_id]["permission"])
+        rec = self.put(mem_id, self.entries[key]["type"], corrected_content, source,
+                       confidence=self.entries[key]["confidence"], permission=self.entries[key]["permission"], tenant=tenant)
         rec["correction_reason"] = reason
-        self.entries[mem_id] = rec
+        self.entries[key] = rec
         return copy.deepcopy(rec)
 
-    def delete(self, mem_id: str) -> bool:
-        return self.entries.pop(mem_id, None) is not None
+    def delete(self, mem_id: str, tenant: str = "default") -> bool:
+        return self.entries.pop(self._key(tenant, mem_id), None) is not None
 
-    def get(self, mem_id: str) -> dict | None:
-        rec = self.entries.get(mem_id)
+    def get(self, mem_id: str, tenant: str = "default") -> dict | None:
+        rec = self.entries.get(self._key(tenant, mem_id))
         return copy.deepcopy(rec) if rec else None
 
-    def query(self, memory_type: str = "", permission: str = "") -> list:
+    def query(self, memory_type: str = "", permission: str = "", tenant: str | None = "default") -> list:
         out = [e for e in self.entries.values()
                if (not memory_type or e["type"] == memory_type)
-               and (not permission or e["permission"] == permission)]
-        return [copy.deepcopy(e) for e in sorted(out, key=lambda x: x["id"])]
+               and (not permission or e["permission"] == permission)
+               and (tenant is None or e.get("tenant") == tenant)]
+        return [copy.deepcopy(e) for e in sorted(out, key=lambda x: (x["tenant"], x["id"]))]
 
     def _enforce_retention(self):
         if len(self.entries) > self.max_entries:
             for k in sorted(self.entries, key=lambda k: self.entries[k]["updated_at"])[:len(self.entries) - self.max_entries]:
                 self.entries.pop(k, None)
 
-    def export(self) -> dict:
-        return {"schema": "hive.memory/v1", "entries": self.query(),
+    def export(self, tenant: str | None = "default") -> dict:
+        return {"schema": "hive.memory/v1", "tenant_scope": tenant, "entries": self.query(tenant=tenant),
                 "note": "Memory updates are not model fine-tuning."}
 
 
@@ -204,24 +236,32 @@ def detect_contradictions(proposals: list) -> list:
     return out
 
 
-def collective_reason(proposals: list, weights: dict | None = None, quorum: float = 0.6) -> dict:
-    """Weighted-evidence synthesis; consensus is never treated as proof."""
+def collective_reason(proposals: list, weights: dict | None = None, quorum: float = 0.6,
+                     correlations: dict | None = None) -> dict:
+    """Weighted-evidence synthesis; correlated voters are discounted (HM-F002); consensus is not proof."""
     if not proposals:
         return {"consensus": None, "confidence": 0.0, "disagreement_preserved": [], "consensus_is_proof": False,
                 "quorum_met": False, "synthesis": "no proposals"}
     weights = weights or {}
-    votes: dict = {}
-    total = 0.0
+    correlations = correlations or {}
+    raw_votes: dict = {}
     for p in proposals:
         claim = p.get("claim")
         w = float(weights.get(p.get("proposal_id"), p.get("weight", 1.0)))
         ev = float(p.get("evidence_score", 0.5))
         power = max(0.0, w * (0.5 + ev))
-        votes.setdefault(claim, {"weight": 0.0, "supporters": [], "evidence": []})
-        votes[claim]["weight"] += power
-        votes[claim]["supporters"].append(p.get("proposal_id"))
-        votes[claim]["evidence"].append(p.get("evidence_ref", ""))
-        total += power
+        group = correlations.get(p.get("proposal_id"), p.get("correlation_group") or p.get("model") or p.get("proposal_id"))
+        raw_votes.setdefault(claim, {"items": [], "supporters": [], "evidence": []})
+        raw_votes[claim]["items"].append((power, group))
+        raw_votes[claim]["supporters"].append(p.get("proposal_id"))
+        raw_votes[claim]["evidence"].append(p.get("evidence_ref", ""))
+    votes: dict = {}
+    total = 0.0
+    for claim, d in raw_votes.items():
+        counts = Counter(g for _pw, g in d["items"])
+        weight = sum(power / (counts[g] ** 0.5) for power, g in d["items"])
+        votes[claim] = {"weight": weight, "supporters": d["supporters"], "evidence": d["evidence"]}
+        total += weight
     ranked = sorted(votes.items(), key=lambda kv: (-kv[1]["weight"], str(kv[0])))
     consensus_claim, consensus_data = ranked[0]
     share = consensus_data["weight"] / total if total else 0.0
@@ -235,6 +275,7 @@ def collective_reason(proposals: list, weights: dict | None = None, quorum: floa
         "votes": {str(k): {"weight": round(v["weight"], 4), "supporters": v["supporters"]}
                   for k, v in votes.items()},
         "disagreement_preserved": disagreement, "contested_preserved": contested,
+        "correlation_discount_applied": bool(correlations) or any(p.get("correlation_group") or p.get("model") for p in proposals),
         "consensus_is_proof": False, "requires_independent_review": True,
         "synthesis": "consensus=%s (share=%.2f); minority views preserved=%d" % (consensus_claim, share, len(disagreement)),
     }
@@ -264,6 +305,7 @@ def reasoning_benchmark() -> dict:
             "individual_accuracy": round(ind_correct / total_votes, 4) if total_votes else 0.0,
             "collective_accuracy": round(coll_correct / len(questions), 4),
             "method": "deterministic fixture (majority-style weighted synthesis)",
+            "fixture_only": True, "external_validation_required": True,
             "boundary": "mechanism check only; not evidence of general collective superiority",
             "consensus_is_proof": False}
 
