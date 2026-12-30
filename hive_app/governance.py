@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import hmac
+import sqlite3
 import threading
 import time
 
@@ -200,6 +201,98 @@ class PolicyEngine:
         return {"roles": copy.deepcopy(self.roles), "grants": copy.deepcopy(self.grants),
                 "revocations": sorted(self.revocations), "budgets": dict(self.budgets),
                 "spent": dict(self.spent), "audit_tail": self.audit_log[-20:]}
+
+
+class DurableBudgetLedger:
+    """SQLite-backed atomic budget reservations safe across processes (HM-F006/F017)."""
+
+    def __init__(self, db_path: str):
+        self.db_path = str(db_path)
+        self._init()
+
+    def _connect(self):
+        con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA synchronous=FULL")
+        return con
+
+    def _init(self):
+        con = self._connect()
+        try:
+            con.execute("CREATE TABLE IF NOT EXISTS budgets(actor TEXT PRIMARY KEY, limit_amount REAL NOT NULL, spent REAL NOT NULL DEFAULT 0)")
+            con.execute("CREATE TABLE IF NOT EXISTS reservations(id TEXT PRIMARY KEY, actor TEXT NOT NULL, amount REAL NOT NULL, state TEXT NOT NULL)")
+        finally:
+            con.close()
+
+    def set_budget(self, actor: str, limit: float) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("INSERT INTO budgets(actor, limit_amount, spent) VALUES(?,?,0) "
+                        "ON CONFLICT(actor) DO UPDATE SET limit_amount=excluded.limit_amount", (actor, float(limit)))
+            con.execute("COMMIT")
+        finally:
+            con.close()
+        return {"actor": actor, "limit": float(limit)}
+
+    def reserve(self, actor: str, amount: float) -> dict:
+        rid = "dres-" + hashlib.sha256(("%s:%s:%s" % (actor, amount, time.time_ns())).encode()).hexdigest()[:16]
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT limit_amount, spent FROM budgets WHERE actor=?", (actor,)).fetchone()
+            if not row:
+                con.execute("ROLLBACK")
+                return {"allowed": False, "error": "no_budget"}
+            reserved = con.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE actor=? AND state='reserved'", (actor,)).fetchone()[0]
+            available = float(row[0]) - float(row[1]) - float(reserved)
+            if float(amount) < 0:
+                con.execute("ROLLBACK")
+                return {"allowed": False, "error": "invalid_amount"}
+            if float(amount) > available:
+                con.execute("ROLLBACK")
+                return {"allowed": False, "error": "budget_exceeded", "available": round(available, 4)}
+            con.execute("INSERT INTO reservations(id, actor, amount, state) VALUES(?,?,?,'reserved')", (rid, actor, float(amount)))
+            con.execute("COMMIT")
+            return {"allowed": True, "reservation_id": rid, "available_before": round(available, 4)}
+        finally:
+            con.close()
+
+    def commit(self, reservation_id: str, actual: float | None = None) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT actor, amount, state FROM reservations WHERE id=?", (reservation_id,)).fetchone()
+            if not row or row[2] != "reserved":
+                con.execute("ROLLBACK")
+                return {"ok": False, "error": "invalid_or_finalized_reservation"}
+            amount = float(row[1] if actual is None else actual)
+            con.execute("UPDATE reservations SET state='committed', amount=? WHERE id=?", (amount, reservation_id))
+            con.execute("UPDATE budgets SET spent=spent+? WHERE actor=?", (amount, row[0]))
+            con.execute("COMMIT")
+            return {"ok": True, "amount": amount}
+        finally:
+            con.close()
+
+    def release(self, reservation_id: str) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            cur = con.execute("UPDATE reservations SET state='released' WHERE id=? AND state='reserved'", (reservation_id,))
+            con.execute("COMMIT")
+            return {"ok": cur.rowcount == 1}
+        finally:
+            con.close()
+
+    def status(self, actor: str) -> dict:
+        con = self._connect()
+        try:
+            row = con.execute("SELECT limit_amount, spent FROM budgets WHERE actor=?", (actor,)).fetchone()
+            reserved = con.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE actor=? AND state='reserved'", (actor,)).fetchone()[0]
+            return {"actor": actor, "limit": row[0] if row else None, "spent": row[1] if row else 0.0,
+                    "reserved": round(float(reserved), 4)}
+        finally:
+            con.close()
 
 
 SENSITIVE_KEYS = {"secret", "token", "auth_token", "password", "credential", "private_key"}
