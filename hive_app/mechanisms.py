@@ -145,6 +145,51 @@ def bayesian_update(prior: float, sensitivity: float, false_positive: float, obs
     return round(num / den, 6)
 
 
+def model_diversity(models: list) -> dict:
+    """Distinguish declared distinct model names from likely-independent lineages (HM-F025)."""
+    groups = {}
+    for m in models:
+        key = str(m.get("weights_hash") or m.get("family") or m.get("provider") or m.get("id") or "unknown")
+        groups.setdefault(key, []).append(m.get("id"))
+    shared = [{"lineage_key": k, "models": ids} for k, ids in groups.items() if len(ids) > 1]
+    return {"declared_models": len(models), "independent_lineages": len(groups),
+            "shared_lineage_groups": shared, "genuine_diversity_warning": bool(shared),
+            "note": "declared names/providers are not proof of independent training or error distributions"}
+
+
+def expected_calibration_error(predictions: list, bins: int = 10) -> dict:
+    """Expected Calibration Error from (confidence, correct_bool) pairs (HM-F026)."""
+    if not predictions:
+        return {"ece": None, "bins": []}
+    n = len(predictions)
+    buckets = [[] for _ in range(max(1, int(bins)))]
+    for conf, correct in predictions:
+        c = max(0.0, min(1.0, float(conf)))
+        idx = min(len(buckets) - 1, int(c * len(buckets)))
+        buckets[idx].append((c, 1.0 if correct else 0.0))
+    rows, ece = [], 0.0
+    for i, b in enumerate(buckets):
+        if not b:
+            continue
+        avg_conf = sum(x[0] for x in b) / len(b)
+        avg_acc = sum(x[1] for x in b) / len(b)
+        weight = len(b) / n
+        ece += weight * abs(avg_acc - avg_conf)
+        rows.append({"bin": i, "count": len(b), "avg_confidence": round(avg_conf, 4),
+                     "accuracy": round(avg_acc, 4)})
+    return {"ece": round(ece, 4), "n": n, "bins": rows}
+
+
+def provider_failover(providers: list, unhealthy=None) -> dict:
+    """Ordered provider failover preserving provider independence metadata (HM-F033)."""
+    unhealthy = {str(x) for x in (unhealthy or [])}
+    ordered = [p for p in providers if str(p.get("id")) not in unhealthy and p.get("healthy", True)]
+    ordered.sort(key=lambda p: (-float(p.get("quality", 0.5)), float(p.get("cost", 0.0)), str(p.get("id"))))
+    return {"selected": ordered[0].get("id") if ordered else None,
+            "failover_chain": [p.get("id") for p in ordered],
+            "unavailable": sorted(unhealthy), "all_unavailable": not ordered}
+
+
 def mechanism_catalog() -> dict:
     return {
         "schema": "hive.mechanisms/v1",
