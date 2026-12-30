@@ -11,7 +11,7 @@ winget install --id OpenJS.NodeJS.LTS -e
 winget install --id Ollama.Ollama -e
 
 # 2. Clone (never copy a working tree)
-git clone https://github.com/jayprophit/hive-mind-rea-template.git C:\hive
+git clone https://github.com/jayprophit/hive-mind.git C:\hive
 cd C:\hive
 
 # 3. Inspect then apply
