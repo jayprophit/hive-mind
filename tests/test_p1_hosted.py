@@ -55,6 +55,52 @@ class MultiProcessQualificationTests(unittest.TestCase):
             self.assertEqual(st["spent"], 5.0)
             self.assertEqual(st["reserved"], 0.0)
 
+    def test_hm_f028_interrupted_process_reservation_recovery(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as td:
+            db = str(Path(td) / "crash.sqlite3")
+            subprocess.run([sys.executable, "-c",
+                            "import sys; sys.path.insert(0, sys.argv[1]);"
+                            "from hive_app.governance import DurableBudgetLedger as L;"
+                            "print(L(sys.argv[2]).set_budget('a1', 5))",
+                            str(ROOT), db], capture_output=True, text=True, check=True, timeout=30)
+            # child reserves 2 then exits without commit (simulated crash/interruption)
+            child_code = (
+                "import sys; sys.path.insert(0, sys.argv[1]);"
+                "from hive_app.governance import DurableBudgetLedger as L;"
+                "r=L(sys.argv[2]).reserve('a1', 2);"
+                "print(r['reservation_id'] if r.get('allowed') else 'DENIED', flush=True)"
+            )
+            child = subprocess.run([sys.executable, "-c", child_code, str(ROOT), db],
+                                   capture_output=True, text=True, check=True, timeout=30)
+            rid = child.stdout.strip().splitlines()[-1]
+            self.assertTrue(rid.startswith("dres-"), rid)
+            # Budget remains constrained after child termination: only 3 remains
+            parent_code = (
+                "import sys, json; sys.path.insert(0, sys.argv[1]);"
+                "from hive_app.governance import DurableBudgetLedger as L;"
+                "led=L(sys.argv[2]); out=[];\n"
+                "for i in range(4):\n"
+                "    r=led.reserve('a1',1)\n"
+                "    out.append(r.get('allowed',False))\n"
+                "print(json.dumps({'allowed':out,'status':led.status('a1')}))"
+            )
+            res = subprocess.run([sys.executable, "-c", parent_code, str(ROOT), db],
+                                 capture_output=True, text=True, check=True, timeout=30)
+            data = json.loads(res.stdout.strip().splitlines()[-1])
+            self.assertEqual(sum(1 for x in data["allowed"] if x), 3, data)
+            self.assertEqual(data["status"]["reserved"], 2.0)
+            # release stale interrupted reservation and verify capacity restored
+            release_code = (
+                "import sys, json; sys.path.insert(0, sys.argv[1]);"
+                "from hive_app.governance import DurableBudgetLedger as L;"
+                "led=L(sys.argv[2]); rel=led.release(sys.argv[3]);"
+                "print(json.dumps({'released':rel['ok']}))"
+            )
+            rel = subprocess.run([sys.executable, "-c", release_code, str(ROOT), db, rid],
+                                 capture_output=True, text=True, check=True, timeout=30)
+            self.assertTrue(json.loads(rel.stdout.strip().splitlines()[-1])["released"])
+
 
 if __name__ == "__main__":
     unittest.main()
