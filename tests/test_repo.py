@@ -40,7 +40,8 @@ class RepoIntegrityTests(unittest.TestCase):
             "README.md", "LICENSE", "AI_ASSISTANCE.md", "DECENTRALISED_DATA_POLICY.md",
             "GOVERNANCE_AND_COMPLIANCE.md", "ONBOARDING_AND_NETWORK_ID.md",
             "docs/TROUBLESHOOTING.md", "docs/BENCHMARK-REPORT.md", "docs/TEAM-BRIEF.md",
-            "docs/FULL-STACK-APP.md", "TODO_AI_HANDOFF.md", "AGENTS.md",
+            "docs/FULL-STACK-APP.md", "docs/INSPIRATION-ATLAS.md", "docs/FUTURE-PROOFING.md",
+            "TODO_AI_HANDOFF.md", "AGENTS.md",
         ]
         for name in required:
             p = ROOT / name
