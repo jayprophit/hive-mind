@@ -1,0 +1,795 @@
+{
+  "schema": "hive.atlas/v1",
+  "title": "x",
+  "version": "1.0.0",
+  "updated": "2026-12-30",
+  "description": "d",
+  "epistemic_legend": {
+    "fiction": "Invented narrative; use as design provocation, never as evidence.",
+    "documented_history": "Documented historical record; verify claims against primary sources.",
+    "patent_public_record": "Published patent record; legal status and scope require professional review.",
+    "peer_reviewed_science": "Scientific literature/framework; applicability must be tested locally.",
+    "research_paper": "Published research; implementation claims require reproduction.",
+    "engineering_practice": "Practitioner/professional literature; validate in this repository.",
+    "standard_or_framework": "Published standard/framework; cite edition/version when applied.",
+    "contested_or_debunked": "Contested/debunked claim recorded only for epistemic-hygiene lessons; never assert as fact."
+  },
+  "domains": [
+    {
+      "id": "film",
+      "label": "Film",
+      "description": "Cinematic futures, interfaces, AI risk and human-authority stories."
+    },
+    {
+      "id": "tv",
+      "label": "TV series",
+      "description": "Long-form systems, oversight and memory/consent narratives."
+    },
+    {
+      "id": "books",
+      "label": "Books",
+      "description": "Novels and non-fiction about knowledge, governance and complex systems."
+    },
+    {
+      "id": "comics",
+      "label": "Comics",
+      "description": "Graphic narratives on power, surveillance, information and accountability."
+    },
+    {
+      "id": "games",
+      "label": "Games",
+      "description": "Interaction, testing, observability and emergent-system design."
+    },
+    {
+      "id": "anime",
+      "label": "Anime",
+      "description": "Identity, networks, causality and post-human questions."
+    },
+    {
+      "id": "animation",
+      "label": "Animation",
+      "description": "Memory, emotion, AI safety and human override in animated works."
+    },
+    {
+      "id": "art",
+      "label": "Art",
+      "description": "Generative and conceptual art: rules, seeds, provenance and attribution."
+    },
+    {
+      "id": "history",
+      "label": "History",
+      "description": "Archives, registries, industrial instruction and incident response."
+    },
+    {
+      "id": "patents",
+      "label": "Patents",
+      "description": "Public patent record as a design and freedom-to-operate signal."
+    },
+    {
+      "id": "science",
+      "label": "Science",
+      "description": "Cybernetics, systems, bounded rationality and safety science."
+    },
+    {
+      "id": "technology",
+      "label": "Technology",
+      "description": "Local-first, durable and human-computer symbiosis precedents."
+    },
+    {
+      "id": "theory",
+      "label": "Theories & frameworks",
+      "description": "Preservation, uncertainty, constraints and decision theory."
+    },
+    {
+      "id": "conspiracy_studies",
+      "label": "Conspiracy studies",
+      "description": "Epistemic hygiene, disinformation provenance and archive caution."
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "description": "Foundational computing, HCI and distributed-systems papers."
+    },
+    {
+      "id": "development",
+      "label": "Development",
+      "description": "Engineering practice, delivery metrics and secure SDLC."
+    },
+    {
+      "id": "futures",
+      "label": "Futures",
+      "description": "Horizon-scanning principles for defensive, verifiable, portable systems."
+    }
+  ],
+  "entries": [
+    {
+      "id": "film-01",
+      "domain": "film",
+      "title": "Minority Report",
+      "year": 2002,
+      "creator": "Steven Spielberg / Philip K. Dick",
+      "source_type": "film",
+      "epistemic_status": "fiction",
+      "source_ref": "Steven Spielberg / Philip K. Dick — Minority Report (2002)",
+      "what_to_borrow": "Pre-crime dashboards make predictions look like verdicts.",
+      "hive_mind_application": "Any predictive risk score is advisory: require human approval and label uncertainty before consequential actions."
+    },
+    {
+      "id": "film-02",
+      "domain": "film",
+      "title": "WarGames",
+      "year": 1983,
+      "creator": "John Badham",
+      "source_type": "film",
+      "epistemic_status": "fiction",
+      "source_ref": "John Badham — WarGames (1983)",
+      "what_to_borrow": "Automation was connected before anyone simulated the catastrophic path.",
+      "hive_mind_application": "Red-team and simulate permission gates offline before enabling autonomy; fail closed on ambiguous signals."
+    },
+    {
+      "id": "film-03",
+      "domain": "film",
+      "title": "Her",
+      "year": 2013,
+      "creator": "Spike Jonze",
+      "source_type": "film",
+      "epistemic_status": "fiction",
+      "source_ref": "Spike Jonze — Her (2013)",
+      "what_to_borrow": "A personal agent becomes deeply entangled with identity and memory.",
+      "hive_mind_application": "Give agent memory explicit ownership, retention and export limits; avoid dependency by design."
+    },
+    {
+      "id": "film-04",
+      "domain": "film",
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "creator": "Stanley Kubrick / Arthur C. Clarke",
+      "source_type": "film",
+      "epistemic_status": "fiction",
+      "source_ref": "Stanley Kubrick / Arthur C. Clarke — 2001: A Space Odyssey (1968)",
+      "what_to_borrow": "A system with conflicting directives hides its reasoning from operators.",
+      "hive_mind_application": "Make authority boundaries and audit logs explicit; an agent must never silently override a human gate."
+    },
+    {
+      "id": "tv-01",
+      "domain": "tv",
+      "title": "Star Trek: The Next Generation",
+      "year": "1987-1994",
+      "creator": "Gene Roddenberry",
+      "source_type": "tv series",
+      "epistemic_status": "fiction",
+      "source_ref": "Gene Roddenberry — Star Trek: The Next Generation (1987-1994)",
+      "what_to_borrow": "Holodeck stories show simulation safety, exits and containment failures.",
+      "hive_mind_application": "Treat agent workspaces as capability-scoped sandboxes with explicit stop/rollback controls."
+    },
+    {
+      "id": "tv-02",
+      "domain": "tv",
+      "title": "Person of Interest",
+      "year": "2011-2016",
+      "creator": "Jonathan Nolan",
+      "source_type": "tv series",
+      "epistemic_status": "fiction",
+      "source_ref": "Jonathan Nolan — Person of Interest (2011-2016)",
+      "what_to_borrow": "A machine with great power is paired with independent oversight and human judgment.",
+      "hive_mind_application": "Separate execution authority (Agent-Bridge) from planning and keep request/approval/audit records."
+    },
+    {
+      "id": "tv-03",
+      "domain": "tv",
+      "title": "Black Mirror: The Entire History of You",
+      "year": 2011,
+      "creator": "Charlie Brooker",
+      "source_type": "tv series",
+      "epistemic_status": "fiction",
+      "source_ref": "Charlie Brooker — Black Mirror: The Entire History of You (2011)",
+      "what_to_borrow": "Perfect recall turns memory into surveillance and social weapon.",
+      "hive_mind_application": "Default to data minimisation: retention limits, deletion controls and consent for personal memory."
+    },
+    {
+      "id": "books-01",
+      "domain": "books",
+      "title": "The Library of Babel",
+      "year": 1941,
+      "creator": "Jorge Luis Borges",
+      "source_type": "short story",
+      "epistemic_status": "fiction",
+      "source_ref": "Jorge Luis Borges — The Library of Babel (1941)",
+      "what_to_borrow": "A total library is useless without relevance and provenance.",
+      "hive_mind_application": "Curate small indexes with source references and confidence instead of storing everything unranked."
+    },
+    {
+      "id": "books-02",
+      "domain": "books",
+      "title": "Foundation",
+      "year": 1951,
+      "creator": "Isaac Asimov",
+      "source_type": "novel",
+      "epistemic_status": "fiction",
+      "source_ref": "Isaac Asimov — Foundation (1951)",
+      "what_to_borrow": "Long-horizon statistical prediction is powerful but fragile to individual action.",
+      "hive_mind_application": "Simulation outputs are advisory scenarios with assumptions and uncertainty, never prophecy."
+    },
+    {
+      "id": "books-03",
+      "domain": "books",
+      "title": "Neuromancer",
+      "year": 1984,
+      "creator": "William Gibson",
+      "source_type": "novel",
+      "epistemic_status": "fiction",
+      "source_ref": "William Gibson — Neuromancer (1984)",
+      "what_to_borrow": "Shared cyberspace blurs consensus reality and intrusion.",
+      "hive_mind_application": "Federated shared state needs signatures, duplicate prevention and explicit reconciliation."
+    },
+    {
+      "id": "books-04",
+      "domain": "books",
+      "title": "The Dispossessed",
+      "year": 1974,
+      "creator": "Ursula K. Le Guin",
+      "source_type": "novel",
+      "epistemic_status": "fiction",
+      "source_ref": "Ursula K. Le Guin — The Dispossessed (1974)",
+      "what_to_borrow": "Decentralised communities coordinate through consent, not coercion.",
+      "hive_mind_application": "Use revocable trust tokens, explicit peer grants and owner-held authority in federation."
+    },
+    {
+      "id": "comics-01",
+      "domain": "comics",
+      "title": "Watchmen",
+      "year": "1986-1987",
+      "creator": "Alan Moore / Dave Gibbons",
+      "source_type": "graphic novel",
+      "epistemic_status": "fiction",
+      "source_ref": "Alan Moore / Dave Gibbons — Watchmen (1986-1987)",
+      "what_to_borrow": "Surveillance capability without accountability concentrates power.",
+      "hive_mind_application": "Keep authorization decisions human-reviewable; log who approved what and why."
+    },
+    {
+      "id": "comics-02",
+      "domain": "comics",
+      "title": "Transmetropolitan",
+      "year": "1997-2002",
+      "creator": "Warren Ellis / Darick Robertson",
+      "source_type": "comic series",
+      "epistemic_status": "fiction",
+      "source_ref": "Warren Ellis / Darick Robertson — Transmetropolitan (1997-2002)",
+      "what_to_borrow": "Information abundance plus distortion makes provenance the scarce resource.",
+      "hive_mind_application": "Attach epistemic status and source references to every claim in the atlas and knowledge base."
+    },
+    {
+      "id": "games-01",
+      "domain": "games",
+      "title": "Portal",
+      "year": 2007,
+      "creator": "Valve",
+      "source_type": "video game",
+      "epistemic_status": "fiction",
+      "source_ref": "Valve — Portal (2007)",
+      "what_to_borrow": "Test chambers scaffold understanding and expose system behaviour safely.",
+      "hive_mind_application": "Use staged onboarding, deterministic fixtures and explicit test gates for agent capabilities."
+    },
+    {
+      "id": "games-02",
+      "domain": "games",
+      "title": "Factorio",
+      "year": 2020,
+      "creator": "Wube Software",
+      "source_type": "video game",
+      "epistemic_status": "fiction",
+      "source_ref": "Wube Software — Factorio (2020)",
+      "what_to_borrow": "Throughput work rewards observability, bottlenecks and repeatable layouts.",
+      "hive_mind_application": "Keep measured build benchmarks, timing budgets and reproducible check harnesses."
+    },
+    {
+      "id": "games-03",
+      "domain": "games",
+      "title": "Outer Wilds",
+      "year": 2019,
+      "creator": "Mobius Digital",
+      "source_type": "video game",
+      "epistemic_status": "fiction",
+      "source_ref": "Mobius Digital — Outer Wilds (2019)",
+      "what_to_borrow": "Progress comes from persistent knowledge, not grinding stats.",
+      "hive_mind_application": "Persist evidence and lessons across sessions so agents resume from knowledge, not re-execution."
+    },
+    {
+      "id": "games-04",
+      "domain": "games",
+      "title": "Civilization",
+      "year": 1991,
+      "creator": "MicroProse",
+      "source_type": "video game",
+      "epistemic_status": "fiction",
+      "source_ref": "MicroProse — Civilization (1991)",
+      "what_to_borrow": "Every model is an abstraction with hidden assumptions.",
+      "hive_mind_application": "State assumptions and non-goals in docs and scorecards; never present a model as reality."
+    },
+    {
+      "id": "anime-01",
+      "domain": "anime",
+      "title": "Ghost in the Shell",
+      "year": 1995,
+      "creator": "Mamoru Oshii / Masamune Shirow",
+      "source_type": "anime film",
+      "epistemic_status": "fiction",
+      "source_ref": "Mamoru Oshii / Masamune Shirow — Ghost in the Shell (1995)",
+      "what_to_borrow": "Identity persists across prosthetic bodies and networks.",
+      "hive_mind_application": "Treat identity and state as signed, portable records that survive device or runtime changes."
+    },
+    {
+      "id": "anime-02",
+      "domain": "anime",
+      "title": "Serial Experiments Lain",
+      "year": 1998,
+      "creator": "Ryutaro Nakamura / Chiaki J. Konaka",
+      "source_type": "anime series",
+      "epistemic_status": "fiction",
+      "source_ref": "Ryutaro Nakamura / Chiaki J. Konaka — Serial Experiments Lain (1998)",
+      "what_to_borrow": "Network selves split, merge and exceed individual boundaries.",
+      "hive_mind_application": "Model identity layers and consent boundaries explicitly; never claim more certainty than data supports."
+    },
+    {
+      "id": "anime-03",
+      "domain": "anime",
+      "title": "Steins;Gate",
+      "year": 2011,
+      "creator": "5pb. / Nitroplus",
+      "source_type": "anime series",
+      "epistemic_status": "fiction",
+      "source_ref": "5pb. / Nitroplus — Steins;Gate (2011)",
+      "what_to_borrow": "Interventions have side effects across causal loops.",
+      "hive_mind_application": "Record experiment intent, side-effect review and rollback steps before state changes."
+    },
+    {
+      "id": "animation-01",
+      "domain": "animation",
+      "title": "Inside Out",
+      "year": 2015,
+      "creator": "Pixar / Pete Docter",
+      "source_type": "animated film",
+      "epistemic_status": "fiction",
+      "source_ref": "Pixar / Pete Docter — Inside Out (2015)",
+      "what_to_borrow": "Memory and emotion are multi-dimensional, not one scalar score.",
+      "hive_mind_application": "Store structured metadata and multiple signals; avoid flattening knowledge quality into one number."
+    },
+    {
+      "id": "animation-02",
+      "domain": "animation",
+      "title": "The Mitchells vs. the Machines",
+      "year": 2021,
+      "creator": "Sony Pictures Animation",
+      "source_type": "animated film",
+      "epistemic_status": "fiction",
+      "source_ref": "Sony Pictures Animation — The Mitchells vs. the Machines (2021)",
+      "what_to_borrow": "A centralised AI can be fooled and taken offline by its own scale.",
+      "hive_mind_application": "Provide offline fallback, kill switch and human override paths; do not depend on one provider."
+    },
+    {
+      "id": "art-01",
+      "domain": "art",
+      "title": "Harold Cohen — AARON",
+      "year": "1973-2016",
+      "creator": "Harold Cohen",
+      "source_type": "procedural/generative art",
+      "epistemic_status": "documented_history",
+      "source_ref": "Harold Cohen — Harold Cohen — AARON (1973-2016)",
+      "what_to_borrow": "Generative systems encode artist-defined rules, not ungrounded autonomy.",
+      "hive_mind_application": "Record algorithm+seed+version so generated outputs are reproducible and attributed."
+    },
+    {
+      "id": "art-02",
+      "domain": "art",
+      "title": "Vera Molnár — algorithmic works",
+      "year": "1960s-1970s",
+      "creator": "Vera Molnár",
+      "source_type": "algorithmic art",
+      "epistemic_status": "documented_history",
+      "source_ref": "Vera Molnár — Vera Molnár — algorithmic works (1960s-1970s)",
+      "what_to_borrow": "Rule systems generate controlled variation and discovery.",
+      "hive_mind_application": "Use deterministic seeds and small reproducible experiments in benchmarks and visual tests."
+    },
+    {
+      "id": "art-03",
+      "domain": "art",
+      "title": "Sol LeWitt — Paragraphs on Conceptual Art",
+      "year": 1967,
+      "creator": "Sol LeWitt",
+      "source_type": "essay/art work",
+      "epistemic_status": "documented_history",
+      "source_ref": "Sol LeWitt — Sol LeWitt — Paragraphs on Conceptual Art (1967)",
+      "what_to_borrow": "The score/instruction is the portable artifact; execution can vary.",
+      "hive_mind_application": "Keep declarative config (`core/stack.yaml`) as the portable source of truth; runtime state stays local."
+    },
+    {
+      "id": "history-01",
+      "domain": "history",
+      "title": "Library of Alexandria",
+      "year": "3rd c. BCE",
+      "creator": "Ptolemaic Egypt",
+      "source_type": "historical institution",
+      "epistemic_status": "documented_history",
+      "source_ref": "Ptolemaic Egypt — Library of Alexandria (3rd c. BCE)",
+      "what_to_borrow": "Single-site archives are vulnerable to catastrophic loss.",
+      "hive_mind_application": "Keep mirrors, checksums and exportable repositories; commit portable data, not only runtime state."
+    },
+    {
+      "id": "history-02",
+      "domain": "history",
+      "title": "Domesday Book",
+      "year": 1086,
+      "creator": "Norman England",
+      "source_type": "historical registry",
+      "epistemic_status": "documented_history",
+      "source_ref": "Norman England — Domesday Book (1086)",
+      "what_to_borrow": "A durable asset/requirement registry enables governance.",
+      "hive_mind_application": "Maintain provenance-bearing registries and manifests; reconcile inventory against actual files."
+    },
+    {
+      "id": "history-03",
+      "domain": "history",
+      "title": "Jacquard loom",
+      "year": 1804,
+      "creator": "Joseph Marie Jacquard",
+      "source_type": "industrial machine",
+      "epistemic_status": "documented_history",
+      "source_ref": "Joseph Marie Jacquard — Jacquard loom (1804)",
+      "what_to_borrow": "Punched cards turn declarative instructions into deterministic execution.",
+      "hive_mind_application": "Prefer declarative config and deterministic scripts over hidden environment state."
+    },
+    {
+      "id": "history-04",
+      "domain": "history",
+      "title": "Apollo 13 mission",
+      "year": 1970,
+      "creator": "NASA",
+      "source_type": "mission record",
+      "epistemic_status": "documented_history",
+      "source_ref": "NASA — Apollo 13 mission (1970)",
+      "what_to_borrow": "Incident response works through checklists, evidence and graceful degradation.",
+      "hive_mind_application": "Keep doctor/bootstrap runbooks, failure isolation and explicit evidence logs."
+    },
+    {
+      "id": "patents-01",
+      "domain": "patents",
+      "title": "US5960411 — one-step purchase (1-Click)",
+      "year": 1999,
+      "creator": "Amazon",
+      "source_type": "US patent",
+      "epistemic_status": "patent_public_record",
+      "source_ref": "Amazon — US5960411 — one-step purchase (1-Click) (1999)",
+      "what_to_borrow": "One-step actions reduce friction but must keep confirmation/audit semantics.",
+      "hive_mind_application": "For irreversible actions use explicit confirmation, idempotency keys and audit records; review FTO before copying."
+    },
+    {
+      "id": "patents-02",
+      "domain": "patents",
+      "title": "US6285999 — node ranking in a linked database (PageRank)",
+      "year": 2001,
+      "creator": "Larry Page / Stanford",
+      "source_type": "US patent",
+      "epistemic_status": "patent_public_record",
+      "source_ref": "Larry Page / Stanford — US6285999 — node ranking in a linked database (PageRank) (2001)",
+      "what_to_borrow": "Graph ranking turns links into relevance and provenance signals.",
+      "hive_mind_application": "Ranking in retrieval should combine link/provenance evidence with text relevance; cite evidence."
+    },
+    {
+      "id": "patents-03",
+      "domain": "patents",
+      "title": "Patent-landscape watchlist (RAG, agent orchestration, federated learning, secure enclaves)",
+      "year": "2026",
+      "creator": "Public patent offices",
+      "source_type": "watchlist",
+      "epistemic_status": "patent_public_record",
+      "source_ref": "Public patent offices — Patent-landscape watchlist (RAG, agent orchestration, federated learning, secure enclaves) (2026)",
+      "what_to_borrow": "Fast-moving software patents need periodic freedom-to-operate scanning.",
+      "hive_mind_application": "Track patent themes in roadmap docs; no conformance claims from patents without legal review."
+    },
+    {
+      "id": "science-01",
+      "domain": "science",
+      "title": "Cybernetics (feedback and control)",
+      "year": 1948,
+      "creator": "Norbert Wiener",
+      "source_type": "scientific framework",
+      "epistemic_status": "peer_reviewed_science",
+      "source_ref": "Norbert Wiener — Cybernetics (feedback and control) (1948)",
+      "what_to_borrow": "Control loops need measurement, correction and stability analysis.",
+      "hive_mind_application": "Benchmark and doctor checks form observable feedback loops; document thresholds and failure modes."
+    },
+    {
+      "id": "science-02",
+      "domain": "science",
+      "title": "Thinking in Systems",
+      "year": 2008,
+      "creator": "Donella Meadows",
+      "source_type": "systems science book",
+      "epistemic_status": "peer_reviewed_science",
+      "source_ref": "Donella Meadows — Thinking in Systems (2008)",
+      "what_to_borrow": "Stocks, flows and leverage points explain surprising system behaviour.",
+      "hive_mind_application": "Model governance, budgets and evidence as flows; target leverage points like information and constraints."
+    },
+    {
+      "id": "science-03",
+      "domain": "science",
+      "title": "Normal Accidents",
+      "year": 1984,
+      "creator": "Charles Perrow",
+      "source_type": "safety science",
+      "epistemic_status": "peer_reviewed_science",
+      "source_ref": "Charles Perrow — Normal Accidents (1984)",
+      "what_to_borrow": "Tight coupling plus opacity creates catastrophic surprise.",
+      "hive_mind_application": "Use isolation, offline fallback, read-only data access and fail-closed permission checks."
+    },
+    {
+      "id": "science-04",
+      "domain": "science",
+      "title": "A Behavioral Model of Rational Choice",
+      "year": 1955,
+      "creator": "Herbert A. Simon",
+      "source_type": "scientific paper",
+      "epistemic_status": "peer_reviewed_science",
+      "source_ref": "Herbert A. Simon — A Behavioral Model of Rational Choice (1955)",
+      "what_to_borrow": "Bounded rationality needs interfaces that limit complexity.",
+      "hive_mind_application": "Keep human approval gates small and structured; surface concise evidence instead of raw logs."
+    },
+    {
+      "id": "technology-01",
+      "domain": "technology",
+      "title": "Memex — As We May Think",
+      "year": 1945,
+      "creator": "Vannevar Bush",
+      "source_type": "essay/design concept",
+      "epistemic_status": "research_paper",
+      "source_ref": "Vannevar Bush — Memex — As We May Think (1945)",
+      "what_to_borrow": "Associative trails make knowledge navigable and reusable.",
+      "hive_mind_application": "Support backlinks, provenance trails and source references in the knowledge base and atlas."
+    },
+    {
+      "id": "technology-02",
+      "domain": "technology",
+      "title": "Man-Computer Symbiosis",
+      "year": 1960,
+      "creator": "J.C.R. Licklider",
+      "source_type": "research paper",
+      "epistemic_status": "research_paper",
+      "source_ref": "J.C.R. Licklider — Man-Computer Symbiosis (1960)",
+      "what_to_borrow": "Machines handle calculable work while humans make judgments.",
+      "hive_mind_application": "Automate routine checks/benchmarks; require human confirmation for irreversible or novel decisions."
+    },
+    {
+      "id": "technology-03",
+      "domain": "technology",
+      "title": "Local-first software",
+      "year": 2019,
+      "creator": "Kleppmann et al.",
+      "source_type": "research paper",
+      "epistemic_status": "research_paper",
+      "source_ref": "Kleppmann et al. — Local-first software (2019)",
+      "what_to_borrow": "Offline-first data with multi-device sync preserves user ownership.",
+      "hive_mind_application": "Keep config portable, state local and documented; design sync/export contracts explicitly."
+    },
+    {
+      "id": "technology-04",
+      "domain": "technology",
+      "title": "SQLite",
+      "year": 2000,
+      "creator": "D. Richard Hipp",
+      "source_type": "software",
+      "epistemic_status": "documented_history",
+      "source_ref": "D. Richard Hipp — SQLite (2000)",
+      "what_to_borrow": "A single-file relational database is durable, inspectable and portable.",
+      "hive_mind_application": "Use SQLite knowledge.db with integrity checks and read-only service access."
+    },
+    {
+      "id": "theory-01",
+      "domain": "theory",
+      "title": "OAIS reference model (ISO 14721)",
+      "year": 2003,
+      "creator": "CCSDS / ISO",
+      "source_type": "standard/framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "CCSDS / ISO — OAIS reference model (ISO 14721) (2003)",
+      "what_to_borrow": "Digital preservation needs manifests, provenance, fixity and designated communities.",
+      "hive_mind_application": "Keep checksums, manifests, release notes and exportable evidence for long-term recoverability."
+    },
+    {
+      "id": "theory-02",
+      "domain": "theory",
+      "title": "Bayesian decision theory",
+      "year": 1763,
+      "creator": "Bayes / Laplace / decision theory",
+      "source_type": "mathematical framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "Bayes / Laplace / decision theory — Bayesian decision theory (1763)",
+      "what_to_borrow": "Beliefs are probabilities updated by evidence, not certainties.",
+      "hive_mind_application": "Store confidence and evidence with claims; label predictions and avoid deterministic overclaims."
+    },
+    {
+      "id": "theory-03",
+      "domain": "theory",
+      "title": "Theory of Constraints",
+      "year": 1984,
+      "creator": "Eliyahu M. Goldratt",
+      "source_type": "management theory",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Eliyahu M. Goldratt — Theory of Constraints (1984)",
+      "what_to_borrow": "Every system has a bottleneck; improving elsewhere rarely helps throughput.",
+      "hive_mind_application": "Use benchmark timings to find the slowest gate and optimise that step first."
+    },
+    {
+      "id": "conspiracy_studies-01",
+      "domain": "conspiracy_studies",
+      "title": "Epistemic hygiene for contested claims (case study: flat-earth communities)",
+      "year": "2015-2026",
+      "creator": "Public science communication research",
+      "source_type": "case study",
+      "epistemic_status": "contested_or_debunked",
+      "source_ref": "Public science communication research — Epistemic hygiene for contested claims (case study: flat-earth communities) (2015-2026)",
+      "what_to_borrow": "Claims detached from evidence spread through identity and repetition.",
+      "hive_mind_application": "Label epistemic status, link primary evidence and never amplify unverified claims; debunked entries are study cases only."
+    },
+    {
+      "id": "conspiracy_studies-02",
+      "domain": "conspiracy_studies",
+      "title": "MKUltra (declassified program records)",
+      "year": "1953-1973",
+      "creator": "US government records",
+      "source_type": "declassified archive",
+      "epistemic_status": "documented_history",
+      "source_ref": "US government records — MKUltra (declassified program records) (1953-1973)",
+      "what_to_borrow": "Archives can be incomplete, redacted or hard to interpret.",
+      "hive_mind_application": "Preserve provenance and uncertainty labels; never rewrite historical records or imply completeness."
+    },
+    {
+      "id": "conspiracy_studies-03",
+      "domain": "conspiracy_studies",
+      "title": "QAnon (studied conspiracy movement)",
+      "year": "2017-2026",
+      "creator": "Public disinformation research",
+      "source_type": "case study",
+      "epistemic_status": "contested_or_debunked",
+      "source_ref": "Public disinformation research — QAnon (studied conspiracy movement) (2017-2026)",
+      "what_to_borrow": "Decentralised narrative manipulation exploits engagement and lack of provenance.",
+      "hive_mind_application": "Use claim-level source labels, rate limits and anti-manipulation design; never present as fact."
+    },
+    {
+      "id": "research-01",
+      "domain": "research",
+      "title": "As We May Think",
+      "year": 1945,
+      "creator": "Vannevar Bush",
+      "source_type": "research essay",
+      "epistemic_status": "research_paper",
+      "source_ref": "Vannevar Bush — As We May Think (1945)",
+      "what_to_borrow": "The Memex prefigured linked knowledge and personal research trails.",
+      "hive_mind_application": "Keep associative links and exportable research trails in the knowledge base."
+    },
+    {
+      "id": "research-02",
+      "domain": "research",
+      "title": "Augmenting Human Intellect",
+      "year": 1962,
+      "creator": "Douglas Engelbart",
+      "source_type": "research framework",
+      "epistemic_status": "research_paper",
+      "source_ref": "Douglas Engelbart — Augmenting Human Intellect (1962)",
+      "what_to_borrow": "Tools should co-evolve with human practice and bootstrap capability.",
+      "hive_mind_application": "Pair agent tooling with evidence capture and human review; measure outcome quality, not just speed."
+    },
+    {
+      "id": "research-03",
+      "domain": "research",
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "year": 1978,
+      "creator": "Leslie Lamport",
+      "source_type": "research paper",
+      "epistemic_status": "research_paper",
+      "source_ref": "Leslie Lamport — Time, Clocks, and the Ordering of Events in a Distributed System (1978)",
+      "what_to_borrow": "Distributed systems need causal ordering rather than wall-clock assumptions.",
+      "hive_mind_application": "Use task IDs, sequence checks, idempotency and durable state in federation; never assume one clock."
+    },
+    {
+      "id": "research-04",
+      "domain": "research",
+      "title": "Information Management: A Proposal",
+      "year": 1989,
+      "creator": "Tim Berners-Lee",
+      "source_type": "technical proposal",
+      "epistemic_status": "research_paper",
+      "source_ref": "Tim Berners-Lee — Information Management: A Proposal (1989)",
+      "what_to_borrow": "Stable identifiers and hyperlinks turn documents into one information space.",
+      "hive_mind_application": "Keep docs linked, versioned and cross-referenced; use explicit source links in all repos."
+    },
+    {
+      "id": "development-01",
+      "domain": "development",
+      "title": "Extreme Programming Explained",
+      "year": 1999,
+      "creator": "Kent Beck",
+      "source_type": "engineering practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Kent Beck — Extreme Programming Explained (1999)",
+      "what_to_borrow": "Short feedback loops, tests and small releases reduce risk.",
+      "hive_mind_application": "Run unit tests and benchmark checks in CI on every push; keep changes small and reversible."
+    },
+    {
+      "id": "development-02",
+      "domain": "development",
+      "title": "Accelerate",
+      "year": 2018,
+      "creator": "Forsgren, Humble & Kim",
+      "source_type": "engineering research",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Forsgren, Humble & Kim — Accelerate (2018)",
+      "what_to_borrow": "Delivery performance is measured by lead time and change failure rate.",
+      "hive_mind_application": "Track CI run duration, failure rate and rollback readiness as the repository's delivery signals."
+    },
+    {
+      "id": "development-03",
+      "domain": "development",
+      "title": "NIST SSDF (SP 800-218)",
+      "year": 2022,
+      "creator": "NIST",
+      "source_type": "security framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "NIST — NIST SSDF (SP 800-218) (2022)",
+      "what_to_borrow": "Secure software development requires provenance, scanning and protected builds.",
+      "hive_mind_application": "Run secret scans, JSON/evidence validation, least-privilege CI and pinned actions."
+    },
+    {
+      "id": "development-04",
+      "domain": "development",
+      "title": "Architecture Decision Records",
+      "year": 2011,
+      "creator": "Michael Nygard",
+      "source_type": "practice",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Michael Nygard — Architecture Decision Records (2011)",
+      "what_to_borrow": "Recording decisions and trade-offs preserves context for future maintainers.",
+      "hive_mind_application": "Keep decisions in docs with explicit status, evidence and supersession notes."
+    },
+    {
+      "id": "futures-01",
+      "domain": "futures",
+      "title": "Defensive/verifiable acceleration (d/acc)",
+      "year": 2023,
+      "creator": "Vitalik Buterin",
+      "source_type": "essay/framework",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Vitalik Buterin — Defensive/verifiable acceleration (d/acc) (2023)",
+      "what_to_borrow": "Prefer technologies that are defensive, verifiable and locally controllable.",
+      "hive_mind_application": "Keep approvals capability-scoped, local-first and evidence-backed; prefer reversible over opaque autonomy."
+    },
+    {
+      "id": "futures-02",
+      "domain": "futures",
+      "title": "Graded autonomy levels (SAE-inspired)",
+      "year": 2014,
+      "creator": "SAE International",
+      "source_type": "standard/framework",
+      "epistemic_status": "standard_or_framework",
+      "source_ref": "SAE International — Graded autonomy levels (SAE-inspired) (2014)",
+      "what_to_borrow": "Autonomy is not binary; levels must be explicit and auditable.",
+      "hive_mind_application": "Define per-capability autonomy gates (observe/advise/act-with-approval/act) and test each level."
+    },
+    {
+      "id": "futures-03",
+      "domain": "futures",
+      "title": "Sovereign, portable data stacks",
+      "year": "2020s",
+      "creator": "Digital-sovereignty practice",
+      "source_type": "framework",
+      "epistemic_status": "engineering_practice",
+      "source_ref": "Digital-sovereignty practice — Sovereign, portable data stacks (2020s)",
+      "what_to_borrow": "Exportable open formats avoid vendor lock-in and single points of failure.",
+      "hive_mind_application": "Keep data in open JSON/SQLite + standard formats; expose exportable APIs and offline operation."
+    }
+  ],
+  "meta": {
+    "entry_count": 57,
+    "domain_count": 17,
+    "content_sha256": "f94dd9aef64f705b30f3ec0d76f119a4b533f56ef2b8990d9279d4ee63ae560c"
+  }
+}
