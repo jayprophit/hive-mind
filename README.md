@@ -136,6 +136,30 @@ studies and are never presented as fact.
 
 ---
 
+## Collective intelligence & research
+
+Coordination and collective-intelligence mechanisms live in `hive_app/`:
+
+- **Research workflow** (`hive_app/research.py`): 10-stage pipeline from atlas
+  signal to traceable unverified proposal → experiment plan → verification → learning.
+  API: `/api/research`, `/api/export`; docs: [`docs/RESEARCH-WORKFLOW.md`](docs/RESEARCH-WORKFLOW.md).
+- **Collective intelligence** (`hive_app/collective.py`): agent registry/roles/teams,
+  task board (dependencies/priority/workload), collective reasoning (critique,
+  contradiction detection, weighted consensus with preserved disagreement),
+  versioned collective memory, deterministic reasoning benchmark.
+  API: `/api/collective`; docs: [`docs/COLLECTIVE-INTELLIGENCE.md`](docs/COLLECTIVE-INTELLIGENCE.md).
+- **Governance** (`hive_app/governance.py`): capability grants, approval gates,
+  budgets, revocable trust, audit trail and untrusted-content rules. API: `/api/governance`.
+- **Agent-Bridge federation** (`hive_app/bridge_integration.py`): permanent Hive
+  Mind service identity + Agent-Bridge HTTP workspace adapter (`agent-bridge.v1`);
+  Agent-Bridge remains execution authority. API: `/api/bridge`.
+- `/api/v1/...` aliases are supported for future schema transitions.
+
+Coordination does not duplicate Agent-Bridge execution, Agent-Bridge Comm
+communication or Genesis native model architecture.
+
+---
+
 ### The one rule that makes this portable
 
 > **Config lives in the repo. State lives on the machine.**
