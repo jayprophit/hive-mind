@@ -58,5 +58,17 @@ See `docs/HOSTED-QUALIFICATION.md`: hosted verify-repo runs `52795166499` (3c083
 opt-in skipped). Hosted regression success is **not** independent defect closure;
 all defects remain without independent acceptance (0/24 closed).
 
+## P1g coordination hardening (HM-P1F-001..010 investigations)
+
+| ID | Evidence / status |
+|---|---|
+| HM-P1F-001 | Budget reconciliation now requires authenticated IdentityStore actor token + authorised decision (`approve_commit`/`approve_release`); unauthenticated/mismatched rejected (test_p1f) |
+| HM-P1F-002 | Reconciliation binds tenant/task/worker/provider_operation/currency/policy_version and evidence SHA-256 digest; partial expenditure supported; evidence-gated settle only |
+| HM-P1F-003 | `lease.guarded_execute` enforces active lease + exact worker/fence immediately before local callback; stale worker blocked before side effect; downstream external providers still need idempotency/fence propagation |
+| HM-P1F-004 | `trust.IdempotencyStore` durably records operation_id+request_digest; interrupted in-progress is not re-executed, digest conflict rejected, restart-safe completed result reuse |
+| HM-P1F-006 | `hive_app/backup.py` SQLite online backup + integrity verify + restore; budget/lease restore test |
+| HM-P1F-005/007/008/009/010 | Shared issuer lifecycle, full legacy removal, live federation, held-out multi-model evaluation, functional 19-view UI remain open |
+
 ## Closure criteria
+
 Each item requires: bounded mechanism + regression test + hosted CI pass + independent reviewer acceptance for closure to `closed`. Current statuses remain `remediated-in-code` until independent review.
