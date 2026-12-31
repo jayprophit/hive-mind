@@ -125,3 +125,70 @@ class DurableNonceStore:
             return con.execute("SELECT count(*) FROM used_nonces").fetchone()[0]
         finally:
             con.close()
+
+
+class IdempotencyStore:
+    """Durable operation-id idempotency: interrupted operations are not silently re-executed."""
+
+    def __init__(self, db_path: str):
+        self.db_path = str(db_path)
+        con = self._connect()
+        try:
+            con.execute("CREATE TABLE IF NOT EXISTS operations(operation_id TEXT PRIMARY KEY, "
+                        "request_digest TEXT NOT NULL, status TEXT NOT NULL, result TEXT)")
+            con.commit()
+        finally:
+            con.close()
+
+    def _connect(self):
+        con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA synchronous=FULL")
+        return con
+
+    def _row(self, con, op_id):
+        return con.execute("SELECT request_digest, status, result FROM operations WHERE operation_id=?",
+                           (str(op_id),)).fetchone()
+
+    def begin(self, operation_id: str, request_digest: str) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = self._row(con, operation_id)
+            if row:
+                if row[0] != str(request_digest):
+                    con.execute("ROLLBACK")
+                    return {"ok": False, "error": "operation_digest_conflict"}
+                con.execute("ROLLBACK")
+                return {"ok": row[1] == "completed", "status": row[1],
+                        "result": json.loads(row[2]) if row[2] else None,
+                        "re_execute_allowed": False,
+                        "requires_reconciliation": row[1] == "in_progress"}
+            con.execute("INSERT INTO operations(operation_id, request_digest, status, result) VALUES(?,?, 'in_progress', NULL)",
+                        (str(operation_id), str(request_digest)))
+            con.execute("COMMIT")
+            return {"ok": True, "status": "in_progress", "started": True, "re_execute_allowed": False}
+        finally:
+            con.close()
+
+    def complete(self, operation_id: str, result) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            cur = con.execute("UPDATE operations SET status='completed', result=? WHERE operation_id=? AND status='in_progress'",
+                              (json.dumps(result, sort_keys=True), str(operation_id)))
+            con.execute("COMMIT")
+            return {"ok": cur.rowcount == 1, "status": "completed" if cur.rowcount else "unchanged"}
+        finally:
+            con.close()
+
+    def get(self, operation_id: str) -> dict | None:
+        con = self._connect()
+        try:
+            row = self._row(con, operation_id)
+            if not row:
+                return None
+            return {"operation_id": str(operation_id), "request_digest": row[0], "status": row[1],
+                    "result": json.loads(row[2]) if row[2] else None}
+        finally:
+            con.close()
