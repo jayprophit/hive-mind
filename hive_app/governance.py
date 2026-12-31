@@ -220,9 +220,13 @@ class DurableBudgetLedger:
         con = self._connect()
         try:
             con.execute("CREATE TABLE IF NOT EXISTS budgets(actor TEXT PRIMARY KEY, limit_amount REAL NOT NULL, spent REAL NOT NULL DEFAULT 0)")
-            con.execute("CREATE TABLE IF NOT EXISTS reservations(id TEXT PRIMARY KEY, actor TEXT NOT NULL, amount REAL NOT NULL, state TEXT NOT NULL, note TEXT NOT NULL DEFAULT '')")
+            con.execute("CREATE TABLE IF NOT EXISTS reservations(id TEXT PRIMARY KEY, actor TEXT NOT NULL, amount REAL NOT NULL, state TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', meta TEXT NOT NULL DEFAULT '{}')")
             try:
                 con.execute("ALTER TABLE reservations ADD COLUMN note TEXT NOT NULL DEFAULT ''")
+            except sqlite3.OperationalError:
+                pass
+            try:
+                con.execute("ALTER TABLE reservations ADD COLUMN meta TEXT NOT NULL DEFAULT '{}'")
             except sqlite3.OperationalError:
                 pass
         finally:
@@ -239,7 +243,9 @@ class DurableBudgetLedger:
             con.close()
         return {"actor": actor, "limit": float(limit)}
 
-    def reserve(self, actor: str, amount: float) -> dict:
+    def reserve(self, actor: str, amount: float, *, tenant: str = "", task_id: str = "",
+                worker_id: str = "", provider_operation: str = "", currency: str = "units") -> dict:
+        import json as _json
         rid = "dres-" + hashlib.sha256(("%s:%s:%s" % (actor, amount, time.time_ns())).encode()).hexdigest()[:16]
         con = self._connect()
         try:
@@ -256,7 +262,11 @@ class DurableBudgetLedger:
             if float(amount) > available:
                 con.execute("ROLLBACK")
                 return {"allowed": False, "error": "budget_exceeded", "available": round(available, 4)}
-            con.execute("INSERT INTO reservations(id, actor, amount, state) VALUES(?,?,?,'reserved')", (rid, actor, float(amount)))
+            meta = _json.dumps({"tenant": str(tenant), "task_id": str(task_id), "worker_id": str(worker_id),
+                                "provider_operation": str(provider_operation), "currency": str(currency)},
+                               sort_keys=True)
+            con.execute("INSERT INTO reservations(id, actor, amount, state, meta) VALUES(?,?,?,'reserved',?)",
+                        (rid, actor, float(amount), meta))
             con.execute("COMMIT")
             return {"allowed": True, "reservation_id": rid, "available_before": round(available, 4)}
         finally:
@@ -311,28 +321,65 @@ class DurableBudgetLedger:
         finally:
             con.close()
 
-    def reconcile(self, reservation_id: str, outcome: str, evidence: str, actor: str) -> dict:
-        """Evidence-gated settlement requiring actor + non-empty evidence; capacity never released silently."""
+    def reconcile(self, reservation_id: str, outcome: str, evidence: str, actor: str, *,
+                  auth_token: str | None = None, identities=None, tenant: str = "", task_id: str = "",
+                  worker_id: str = "", provider_operation: str = "", currency: str = "units",
+                  policy_version: str = "", decision: str = "", actual_amount: float | None = None) -> dict:
+        """Authenticated, evidence-digest-bound settlement with partial expenditure support."""
+        import hashlib as _hashlib
+        import json as _json
         if outcome not in ("committed", "released"):
             return {"ok": False, "error": "invalid_outcome"}
-        if not str(evidence or "").strip() or not str(actor or "").strip():
-            return {"ok": False, "error": "reconciliation_evidence_and_actor_required"}
+        if identities is None or not identities.verify(actor, auth_token):
+            return {"ok": False, "error": "unauthenticated_reconciliation_authority"}
+        required = {"tenant": tenant, "task_id": task_id, "worker_id": worker_id,
+                    "provider_operation": provider_operation, "currency": currency,
+                    "policy_version": policy_version, "decision": decision}
+        missing = [k for k, v in required.items() if not str(v).strip()]
+        if missing:
+            return {"ok": False, "error": "missing_binding_fields", "fields": missing}
+        if decision not in ("approve_commit", "approve_release"):
+            return {"ok": False, "error": "invalid_authorised_decision"}
+        if (outcome == "committed" and decision != "approve_commit") or (
+                outcome == "released" and decision != "approve_release"):
+            return {"ok": False, "error": "decision_outcome_conflict"}
+        if not str(evidence or "").strip():
+            return {"ok": False, "error": "reconciliation_evidence_required"}
+        evidence_digest = _hashlib.sha256(str(evidence).encode()).hexdigest()
         con = self._connect()
         try:
             con.execute("BEGIN IMMEDIATE")
-            row = con.execute("SELECT actor, amount, state FROM reservations WHERE id=?", (reservation_id,)).fetchone()
+            row = con.execute("SELECT actor, amount, state, meta FROM reservations WHERE id=?", (reservation_id,)).fetchone()
             if not row or row[2] not in ("reserved", "uncertain"):
                 con.execute("ROLLBACK")
                 return {"ok": False, "error": "invalid_or_finalized_reservation"}
-            note = "reconciled:%s:%s" % (actor, str(evidence)[:120])
+            meta = _json.loads(row[3] or "{}")
+            mismatches = [k for k in ("tenant", "task_id", "worker_id", "provider_operation", "currency")
+                          if str(meta.get(k, "")) != str(required[k])]
+            if mismatches:
+                con.execute("ROLLBACK")
+                return {"ok": False, "error": "reconciliation_binding_mismatch", "fields": mismatches}
+            reserved = float(row[1])
+            amount = reserved if actual_amount is None else float(actual_amount)
+            if amount < 0 or amount > reserved:
+                con.execute("ROLLBACK")
+                return {"ok": False, "error": "invalid_actual_amount"}
+            note = _json.dumps({"actor": actor, "decision": decision, "policy_version": policy_version,
+                                "evidence_digest": evidence_digest, "outcome": outcome,
+                                "actual_amount": amount, "reserved_amount": reserved,
+                                "partial_release": max(0.0, reserved - amount) if outcome == "committed" else reserved},
+                               sort_keys=True)
             if outcome == "committed":
-                con.execute("UPDATE reservations SET state='committed', note=? WHERE id=?", (note, reservation_id))
-                con.execute("UPDATE budgets SET spent=spent+? WHERE actor=?", (float(row[1]), row[0]))
+                con.execute("UPDATE reservations SET state='committed', amount=?, note=? WHERE id=?",
+                            (amount, note, reservation_id))
+                con.execute("UPDATE budgets SET spent=spent+? WHERE actor=?", (amount, row[0]))
             else:
                 con.execute("UPDATE reservations SET state='released', note=? WHERE id=?", (note, reservation_id))
             con.execute("COMMIT")
             return {"ok": True, "reservation_id": reservation_id, "outcome": outcome,
-                    "amount": float(row[1]), "actor": actor, "evidence": str(evidence)[:200]}
+                    "actual_amount": amount, "reserved_amount": reserved,
+                    "partial_release": max(0.0, reserved - amount) if outcome == "committed" else reserved,
+                    "actor": actor, "evidence_digest": evidence_digest, "decision": decision}
         finally:
             con.close()
 
