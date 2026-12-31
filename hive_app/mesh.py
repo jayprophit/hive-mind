@@ -23,14 +23,17 @@ DOMAINS = [
 
 
 class WorkerRegistry:
-    def __init__(self, state_db: str | None = None, strict_crypto: bool = False):
+    def __init__(self, state_db: str | None = None, strict_crypto: bool = False,
+                 require_enrollment_proof: bool = False):
         self.workers: dict = {}
         self._tokens: dict = {}
         self._challenges: dict = {}
         self._public_keys: dict = {}
         self._revoked: set = set()
+        self._enrollment_challenges: dict = {}
         self.fence_counter: int = 0
         self.strict_crypto = bool(strict_crypto)
+        self.require_enrollment_proof = bool(require_enrollment_proof or strict_crypto)
         self.state_db = str(state_db) if state_db else None
         if self.state_db:
             con = sqlite3.connect(self.state_db, timeout=30)
@@ -41,12 +44,43 @@ class WorkerRegistry:
             finally:
                 con.close()
 
+    def issue_enrollment_challenge(self, worker_id: str, ttl_seconds: float = 60.0) -> dict:
+        """Single-use proof-of-private-key-possession challenge for enrolment (HM-AUTH-F001)."""
+        import secrets
+        nonce = secrets.token_hex(16)
+        self._enrollment_challenges[nonce] = {"worker_id": str(worker_id), "expires_at": time.time() + float(ttl_seconds), "used": False}
+        return {"ok": True, "worker_id": str(worker_id), "nonce": nonce,
+                "message": "hive-worker-enroll/v1:" + str(worker_id) + ":" + nonce}
+
+    def _verify_enrollment(self, worker_id: str, public_key: str, signature: dict | None, nonce: str | None) -> dict:
+        if not signature or not nonce:
+            return {"ok": False, "error": "enrollment_proof_required"}
+        rec = self._enrollment_challenges.get(str(nonce))
+        if not rec:
+            return {"ok": False, "error": "unknown_enrollment_nonce"}
+        if rec["used"]:
+            return {"ok": False, "error": "replayed_enrollment_nonce"}
+        if rec["worker_id"] != str(worker_id):
+            return {"ok": False, "error": "enrollment_worker_mismatch"}
+        if rec["expires_at"] < time.time():
+            return {"ok": False, "error": "expired_enrollment_nonce"}
+        message = "hive-worker-enroll/v1:" + str(worker_id) + ":" + str(nonce)
+        if not crypto.verify(public_key, message, signature):
+            return {"ok": False, "error": "invalid_enrollment_signature"}
+        rec["used"] = True
+        return {"ok": True}
+
     def register(self, worker_id: str, token: str, capabilities, *, domains=None,
                  resources: dict | None = None, authorization_scope: str = "local",
-                 physical_hardware: bool = False, public_key: str | None = None) -> dict:
+                 physical_hardware: bool = False, public_key: str | None = None,
+                 enrollment_nonce: str | None = None, enrollment_signature: dict | None = None) -> dict:
         wid = str(worker_id)
         if self.strict_crypto and not public_key:
             raise ValueError("strict_crypto requires a public_key (legacy token identity rejected)")
+        if public_key and self.require_enrollment_proof:
+            proof = self._verify_enrollment(wid, public_key, enrollment_signature, enrollment_nonce)
+            if not proof.get("ok"):
+                raise ValueError("enrollment proof failed: " + str(proof.get("error")))
         if not wid or not token or not capabilities:
             raise ValueError("worker_id, token and capabilities required")
         self._tokens[wid] = hashlib.sha256(str(token).encode()).hexdigest()
