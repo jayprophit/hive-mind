@@ -23,13 +23,14 @@ DOMAINS = [
 
 
 class WorkerRegistry:
-    def __init__(self, state_db: str | None = None):
+    def __init__(self, state_db: str | None = None, strict_crypto: bool = False):
         self.workers: dict = {}
         self._tokens: dict = {}
         self._challenges: dict = {}
         self._public_keys: dict = {}
         self._revoked: set = set()
         self.fence_counter: int = 0
+        self.strict_crypto = bool(strict_crypto)
         self.state_db = str(state_db) if state_db else None
         if self.state_db:
             con = sqlite3.connect(self.state_db, timeout=30)
@@ -44,6 +45,8 @@ class WorkerRegistry:
                  resources: dict | None = None, authorization_scope: str = "local",
                  physical_hardware: bool = False, public_key: str | None = None) -> dict:
         wid = str(worker_id)
+        if self.strict_crypto and not public_key:
+            raise ValueError("strict_crypto requires a public_key (legacy token identity rejected)")
         if not wid or not token or not capabilities:
             raise ValueError("worker_id, token and capabilities required")
         self._tokens[wid] = hashlib.sha256(str(token).encode()).hexdigest()
