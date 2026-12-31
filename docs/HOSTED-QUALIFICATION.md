@@ -1,5 +1,10 @@
 # Hosted qualification evidence (reported by Kai verification)
 
+## P1f hosted success (Kai verified)
+
+- Commit `cc248e71daea7d6cb8053e8fcca44df3b6325cc2`: verify-repo workflow run **52901243626** completed success. Individual job logs not re-inspected by Pi at this revision; new P1g commit requires fresh hosted run.
+
+
 ## P1e hosted success (Kai verified)
 
 - Commit `87c319cb52ae9df7efd40ea9d94dee80a6f8fe1c`: verify-repo workflow run **52854850225 (#159)** completed success. Job step-level logs were not individually retrieved by Pi at this revision; new commit adds further tests requiring fresh hosted run.
