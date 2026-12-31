@@ -162,6 +162,18 @@ class DurableBudgetReconciliationTests(unittest.TestCase):
             rejected = backup.restore_sqlite(stale, str(Path(td) / "stale_restore.sqlite3"),
                                              max_age_seconds=60, now=1000.0)
             self.assertEqual(rejected["error"], "stale_backup_rejected")
+            # rollback protection: older security epoch cannot be restored over newer state
+            backup.set_security_epoch(db, 1)
+            old_backup = str(Path(td) / "epoch1.sqlite3")
+            backup.backup_sqlite(db, old_backup)
+            backup.set_security_epoch(db, 2)
+            rollback = backup.restore_sqlite(old_backup, str(Path(td) / "rb.sqlite3"),
+                                             current_state_path=db)
+            self.assertEqual(rollback["error"], "rollback_resurrection_rejected")
+            fresh = str(Path(td) / "epoch2.sqlite3")
+            backup.backup_sqlite(db, fresh)
+            self.assertTrue(backup.restore_sqlite(fresh, str(Path(td) / "ok.sqlite3"),
+                                                  current_state_path=db)["ok"])
 
 
 class FencingGuardAndIdempotencyTests(unittest.TestCase):
@@ -219,12 +231,22 @@ class FencingGuardAndIdempotencyTests(unittest.TestCase):
             self.assertGreater(b["fence"], a["fence"])
 
     def test_strict_crypto_registry_rejects_legacy_identity(self):
-        from hive_app import mesh
+        from hive_app import crypto, mesh
         reg = mesh.WorkerRegistry(strict_crypto=True)
         with self.assertRaises(ValueError):
             reg.register("legacy", "token", ["job"])
-        reg.register("crypto", "unused", ["job"], public_key="00" * 64)
-        self.assertEqual(reg.workers["crypto"]["public_key"], "00" * 64)
+        keys = crypto.generate_keypair()
+        with self.assertRaises(ValueError):
+            reg.register("crypto", "unused", ["job"], public_key=keys["public_key"])
+        ch = reg.issue_enrollment_challenge("crypto")
+        sig = crypto.sign(keys["private_key"], ch["message"])
+        reg.register("crypto", "unused", ["job"], public_key=keys["public_key"],
+                     enrollment_nonce=ch["nonce"], enrollment_signature=sig)
+        self.assertEqual(reg.workers["crypto"]["public_key"], keys["public_key"])
+        # replay of enrollment nonce rejected
+        with self.assertRaises(ValueError):
+            reg.register("crypto2", "unused", ["job"], public_key=keys["public_key"],
+                         enrollment_nonce=ch["nonce"], enrollment_signature=sig)
 
     def test_idempotency_tenant_scope_and_evidence_gated_reconciliation(self):
         with tempfile.TemporaryDirectory() as td:
