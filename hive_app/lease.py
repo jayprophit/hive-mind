@@ -6,6 +6,7 @@ superseded workers are rejected on renewal/checkpoint/completion.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import time
@@ -20,8 +21,14 @@ class DurableLeaseManager:
                 "CREATE TABLE IF NOT EXISTS leases("
                 "task_id TEXT PRIMARY KEY, worker_id TEXT, capability TEXT, fence INTEGER NOT NULL DEFAULT 0, "
                 "expires_at REAL NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'none', "
-                "checkpoint TEXT, result TEXT, updated_at REAL NOT NULL DEFAULT 0)"
+                "checkpoint TEXT, result TEXT, updated_at REAL NOT NULL DEFAULT 0, "
+                "executing INTEGER NOT NULL DEFAULT 0, execution_id TEXT, execution_started_at REAL)"
             )
+            for col in ("executing INTEGER NOT NULL DEFAULT 0", "execution_id TEXT", "execution_started_at REAL"):
+                try:
+                    con.execute("ALTER TABLE leases ADD COLUMN " + col)
+                except sqlite3.OperationalError:
+                    pass
             con.commit()
         finally:
             con.close()
@@ -38,14 +45,15 @@ class DurableLeaseManager:
 
     def _row(self, con, task_id):
         r = con.execute(
-            "SELECT task_id, worker_id, capability, fence, expires_at, state, checkpoint, result, updated_at "
+            "SELECT task_id, worker_id, capability, fence, expires_at, state, checkpoint, result, updated_at, executing, execution_id, execution_started_at "
             "FROM leases WHERE task_id=?", (str(task_id),)).fetchone()
         if not r:
             return None
         return {"task_id": r[0], "worker_id": r[1], "capability": r[2], "fence": r[3],
                 "expires_at": r[4], "state": r[5],
                 "checkpoint": json.loads(r[6]) if r[6] else None,
-                "result": json.loads(r[7]) if r[7] else None, "updated_at": r[8]}
+                "result": json.loads(r[7]) if r[7] else None, "updated_at": r[8],
+                "executing": bool(r[9]), "execution_id": r[10], "execution_started_at": r[11]}
 
     def acquire(self, task_id: str, worker_id: str, capability: str = "", ttl: float = 30.0,
                 now: float | None = None) -> dict:
@@ -59,6 +67,10 @@ class DurableLeaseManager:
                 con.execute("ROLLBACK")
                 return {"ok": False, "error": "task_already_completed", "duplicate_suppressed": True,
                         "result": row["result"]}
+            if row and row["state"] == "active" and row.get("executing"):
+                con.execute("ROLLBACK")
+                return {"ok": False, "error": "lease_executing_reconciliation_required",
+                        "holder": row["worker_id"], "fence": row["fence"]}
             if row and row["state"] == "active" and float(row["expires_at"]) >= now:
                 con.execute("ROLLBACK")
                 return {"ok": False, "error": "lease_held_by_other", "holder": row["worker_id"],
@@ -173,6 +185,9 @@ class DurableLeaseManager:
             if row["state"] == "completed":
                 con.execute("ROLLBACK"); return {"ok": False, "error": "task_already_completed",
                                                  "duplicate_suppressed": True, "result": row["result"]}
+            if row.get("executing"):
+                con.execute("ROLLBACK"); return {"ok": False,
+                        "error": "execution_in_progress_reconciliation_required"}
             if row["state"] != "active" or float(row["expires_at"]) >= now:
                 con.execute("ROLLBACK"); return {"ok": False, "error": "lease_not_expired"}
             fence = int(row["fence"]) + 1
@@ -182,6 +197,65 @@ class DurableLeaseManager:
             return {"ok": True, "task_id": str(task_id), "worker_id": str(new_worker_id),
                     "fence": fence, "expires_at": now + float(ttl),
                     "checkpoint": row["checkpoint"], "previous_worker": row["worker_id"]}
+        finally:
+            con.close()
+
+    def begin_execution(self, task_id: str, worker_id: str, fence: int,
+                        extend_ttl: float = 30.0, now: float | None = None) -> dict:
+        """Lock lease under exact fence; blocks reclaim while callback executes."""
+        now = time.time() if now is None else float(now)
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = self._row(con, task_id)
+            if not row or row["state"] != "active":
+                con.execute("ROLLBACK"); return {"ok": False, "error": "no_active_lease"}
+            if row["worker_id"] != str(worker_id) or int(row["fence"]) != int(fence):
+                con.execute("ROLLBACK"); return {"ok": False, "error": "stale_worker_or_fence"}
+            if float(row["expires_at"]) < now:
+                con.execute("ROLLBACK"); return {"ok": False, "error": "lease_expired"}
+            if row.get("executing"):
+                con.execute("ROLLBACK")
+                return {"ok": True, "execution_id": row.get("execution_id"), "already_executing": True}
+            import uuid
+            exec_id = "exe-" + hashlib.sha256((str(task_id) + str(worker_id) + str(fence) + str(now)).encode()).hexdigest()[:16]
+            expires = now + float(extend_ttl)
+            con.execute("UPDATE leases SET executing=1, execution_id=?, execution_started_at=?, expires_at=?, updated_at=? WHERE task_id=?",
+                        (exec_id, now, expires, now, str(task_id)))
+            con.execute("COMMIT")
+            return {"ok": True, "execution_id": exec_id, "fence": int(fence), "expires_at": expires}
+        finally:
+            con.close()
+
+    def end_execution(self, task_id: str, worker_id: str, fence: int, execution_id: str) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = self._row(con, task_id)
+            if not row or not row.get("executing") or row.get("execution_id") != str(execution_id):
+                con.execute("ROLLBACK"); return {"ok": False, "error": "execution_identity_mismatch"}
+            con.execute("UPDATE leases SET executing=0, execution_id=NULL, execution_started_at=NULL WHERE task_id=?",
+                        (str(task_id),))
+            con.execute("COMMIT")
+            return {"ok": True, "execution_id": str(execution_id)}
+        finally:
+            con.close()
+
+    def reconcile_execution(self, task_id: str, worker_id: str, fence: int, evidence: str) -> dict:
+        if not str(evidence or "").strip():
+            return {"ok": False, "error": "reconciliation_evidence_required"}
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = self._row(con, task_id)
+            if not row or not row.get("executing"):
+                con.execute("ROLLBACK"); return {"ok": False, "error": "no_execution_to_reconcile"}
+            if row["worker_id"] != str(worker_id) or int(row["fence"]) != int(fence):
+                con.execute("ROLLBACK"); return {"ok": False, "error": "stale_worker_or_fence"}
+            con.execute("UPDATE leases SET executing=0, execution_id=NULL, execution_started_at=NULL, state='released' WHERE task_id=?",
+                        (str(task_id),))
+            con.execute("COMMIT")
+            return {"ok": True, "reconciled": True, "task_id": str(task_id), "evidence": str(evidence)[:120]}
         finally:
             con.close()
 
@@ -195,22 +269,29 @@ class DurableLeaseManager:
 
 def guarded_execute(manager: DurableLeaseManager, task_id: str, worker_id: str, fence: int,
                     fn, now: float | None = None) -> dict:
-    """Enforce fencing immediately before a local side-effecting callback.
+    """Lock lease execution under fence; reclaim blocked during callback.
 
-    External providers must also receive an idempotency key + fence/epoch for full
-    downstream enforcement; this guard prevents stale local callbacks.
+    Crash during callback leaves executing=1 requiring explicit reconciliation;
+    external providers must also enforce an idempotency key + fence where possible.
     """
     now = time.time() if now is None else float(now)
-    st = manager.state(task_id)
-    if not st or st["state"] != "active":
-        return {"executed": False, "error": "no_active_lease"}
-    if st["worker_id"] != str(worker_id) or int(st["fence"]) != int(fence):
-        return {"executed": False, "error": "stale_worker_or_fence"}
-    if float(st["expires_at"]) < now:
-        return {"executed": False, "error": "lease_expired"}
-    result = fn(st)
-    return {"executed": True, "result": result, "fence": int(fence),
-            "task_id": str(task_id), "worker_id": str(worker_id)}
+    try:
+        started = manager.begin_execution(task_id, worker_id, fence, now=now)
+    except Exception as exc:
+        # begin_execution expects a kwarg; fallback call signature compatibility
+        started = manager.begin_execution(task_id, worker_id, fence, now=now)
+    if not started.get("ok"):
+        return {"executed": False, "error": started.get("error")}
+    if started.get("already_executing"):
+        return {"executed": False, "error": "execution_requires_reconciliation",
+                "execution_id": started.get("execution_id")}
+    try:
+        result = fn(manager.state(task_id))
+        return {"executed": True, "result": result, "fence": int(fence),
+                "execution_id": started["execution_id"],
+                "task_id": str(task_id), "worker_id": str(worker_id)}
+    finally:
+        manager.end_execution(task_id, worker_id, fence, started["execution_id"])
 
 
 def lease_status() -> dict:
