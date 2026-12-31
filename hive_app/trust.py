@@ -135,7 +135,15 @@ class IdempotencyStore:
         con = self._connect()
         try:
             con.execute("CREATE TABLE IF NOT EXISTS operations(operation_id TEXT PRIMARY KEY, "
-                        "request_digest TEXT NOT NULL, status TEXT NOT NULL, result TEXT)")
+                        "request_digest TEXT NOT NULL, status TEXT NOT NULL, result TEXT, "
+                        "tenant TEXT NOT NULL DEFAULT 'default', external_operation_id TEXT NOT NULL DEFAULT '', "
+                        "evidence TEXT NOT NULL DEFAULT '', actor TEXT NOT NULL DEFAULT '')")
+            for col in ("tenant TEXT NOT NULL DEFAULT 'default'", "external_operation_id TEXT NOT NULL DEFAULT ''",
+                        "evidence TEXT NOT NULL DEFAULT ''", "actor TEXT NOT NULL DEFAULT ''"):
+                try:
+                    con.execute("ALTER TABLE operations ADD COLUMN " + col)
+                except sqlite3.OperationalError:
+                    pass
             con.commit()
         finally:
             con.close()
@@ -147,10 +155,11 @@ class IdempotencyStore:
         return con
 
     def _row(self, con, op_id):
-        return con.execute("SELECT request_digest, status, result FROM operations WHERE operation_id=?",
+        return con.execute("SELECT request_digest, status, result, tenant, external_operation_id FROM operations WHERE operation_id=?",
                            (str(op_id),)).fetchone()
 
-    def begin(self, operation_id: str, request_digest: str) -> dict:
+    def begin(self, operation_id: str, request_digest: str, tenant: str = "default",
+              external_operation_id: str = "") -> dict:
         con = self._connect()
         try:
             con.execute("BEGIN IMMEDIATE")
@@ -159,13 +168,18 @@ class IdempotencyStore:
                 if row[0] != str(request_digest):
                     con.execute("ROLLBACK")
                     return {"ok": False, "error": "operation_digest_conflict"}
+                if str(row[3]) != str(tenant):
+                    con.execute("ROLLBACK")
+                    return {"ok": False, "error": "tenant_scope_conflict"}
                 con.execute("ROLLBACK")
                 return {"ok": row[1] == "completed", "status": row[1],
                         "result": json.loads(row[2]) if row[2] else None,
+                        "external_operation_id": row[4],
                         "re_execute_allowed": False,
-                        "requires_reconciliation": row[1] == "in_progress"}
-            con.execute("INSERT INTO operations(operation_id, request_digest, status, result) VALUES(?,?, 'in_progress', NULL)",
-                        (str(operation_id), str(request_digest)))
+                        "requires_reconciliation": row[1] in ("in_progress", "uncertain")}
+            con.execute("INSERT INTO operations(operation_id, request_digest, status, result, tenant, external_operation_id) "
+                        "VALUES(?,?, 'in_progress', NULL, ?, ?)",
+                        (str(operation_id), str(request_digest), str(tenant), str(external_operation_id or "")))
             con.execute("COMMIT")
             return {"ok": True, "status": "in_progress", "started": True, "re_execute_allowed": False}
         finally:
@@ -189,6 +203,29 @@ class IdempotencyStore:
             if not row:
                 return None
             return {"operation_id": str(operation_id), "request_digest": row[0], "status": row[1],
-                    "result": json.loads(row[2]) if row[2] else None}
+                    "result": json.loads(row[2]) if row[2] else None, "tenant": row[3],
+                    "external_operation_id": row[4]}
+        finally:
+            con.close()
+
+    def reconcile(self, operation_id: str, outcome: str, evidence: str, actor: str,) -> dict:
+        """Resolve interrupted/uncertain operation only with evidence + actor."""
+        if outcome not in ("completed", "cancelled"):
+            return {"ok": False, "error": "invalid_outcome"}
+        if not str(evidence or "").strip() or not str(actor or "").strip():
+            return {"ok": False, "error": "reconciliation_evidence_and_actor_required"}
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = self._row(con, operation_id)
+            if not row:
+                con.execute("ROLLBACK"); return {"ok": False, "error": "unknown_operation"}
+            if row[1] not in ("in_progress", "uncertain"):
+                con.execute("ROLLBACK"); return {"ok": False, "error": "operation_not_reconcilable"}
+            con.execute("UPDATE operations SET status=?, evidence=?, actor=? WHERE operation_id=?",
+                        (outcome, str(evidence)[:300], str(actor), str(operation_id)))
+            con.execute("COMMIT")
+            return {"ok": True, "operation_id": str(operation_id), "status": outcome,
+                    "actor": actor, "evidence": str(evidence)[:200]}
         finally:
             con.close()
