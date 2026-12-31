@@ -69,6 +69,7 @@ class DurableBudgetReconciliationTests(unittest.TestCase):
             ledger.set_budget("a1", 5)
             ids = governance.IdentityStore()
             ids.register("owner", "owner-token")
+            ledger.authorize_settler("owner", "tenant-a")
             res = ledger.reserve("a1", 2, **{k: self.BIND[k] for k in ("tenant", "task_id", "worker_id", "provider_operation", "currency")})
             self.assertTrue(res["allowed"])
             rid = res["reservation_id"]
@@ -107,6 +108,7 @@ class DurableBudgetReconciliationTests(unittest.TestCase):
             ledger.set_budget("a1", 4)
             ids = governance.IdentityStore()
             ids.register("owner", "owner-token")
+            ledger.authorize_settler("owner", "tenant-a")
             rid = ledger.reserve("a1", 2, **{k: self.BIND[k] for k in ("tenant", "task_id", "worker_id", "provider_operation", "currency")})["reservation_id"]
             ledger.mark_uncertain(rid, "outcome unknown")
             r = ledger.reconcile(rid, "committed", "provider-invoice:42", "owner", auth_token="owner-token",
@@ -116,6 +118,30 @@ class DurableBudgetReconciliationTests(unittest.TestCase):
             st = ledger.status("a1")
             self.assertEqual(st["spent"], 1.25)
             self.assertEqual(st["reserved"], 0.0)
+
+    def test_settlement_requires_tenant_role_and_finite_amount(self):
+        with tempfile.TemporaryDirectory() as td:
+            ledger = governance.DurableBudgetLedger(str(Path(td) / "auth.sqlite3"))
+            ledger.set_budget("a1", 5)
+            ids = governance.IdentityStore()
+            ids.register("owner", "t")
+            ids.register("other", "o")
+            ledger.authorize_settler("owner", "tenant-a")
+            rid = ledger.reserve("a1", 2, tenant="tenant-a", task_id="task-1", worker_id="w1",
+                                 provider_operation="op-1", currency="GBP")["reservation_id"]
+            base = dict(auth_token="t", identities=ids, tenant="tenant-a", task_id="task-1",
+                        worker_id="w1", provider_operation="op-1", currency="GBP",
+                        policy_version="pol/v1", decision="approve_release")
+            # authenticated but not authorized settler for tenant
+            unauth = ledger.reconcile(rid, "released", "receipt", "other", **dict(base, auth_token="o"))
+            self.assertEqual(unauth["error"], "unauthorised_settlement_authority_for_tenant")
+            self.assertEqual(ledger.status("a1")["reserved"], 2.0)
+            # invalid / non-finite partial amounts rejected
+            inf = ledger.reconcile(rid, "committed", "receipt", "owner",
+                                   **dict(base, decision="approve_commit", actual_amount=float("inf")))
+            self.assertEqual(inf["error"], "invalid_actual_amount")
+            ok = ledger.reconcile(rid, "released", "receipt", "owner", **base)
+            self.assertTrue(ok["ok"], ok)
 
     def test_backup_and_restore_budget_and_lease_databases(self):
         from hive_app import backup
@@ -131,6 +157,11 @@ class DurableBudgetReconciliationTests(unittest.TestCase):
             restored = str(Path(td) / "restored.sqlite3")
             self.assertTrue(backup.restore_sqlite(bpath, restored)["ok"])
             self.assertEqual(governance.DurableBudgetLedger(restored).status("a1")["reserved"], 2.0)
+            stale = str(Path(td) / "stale.sqlite3")
+            backup.backup_sqlite(db, stale, created_at=100.0)
+            rejected = backup.restore_sqlite(stale, str(Path(td) / "stale_restore.sqlite3"),
+                                             max_age_seconds=60, now=1000.0)
+            self.assertEqual(rejected["error"], "stale_backup_rejected")
 
 
 class FencingGuardAndIdempotencyTests(unittest.TestCase):
@@ -166,6 +197,45 @@ class FencingGuardAndIdempotencyTests(unittest.TestCase):
             self.assertEqual(again["status"], "completed")
             self.assertEqual(again["result"], {"result": 42})
             self.assertFalse(again["re_execute_allowed"])
+
+    def test_lease_execution_lock_blocks_reclaim_during_callback_and_crash_needs_reconcile(self):
+        with tempfile.TemporaryDirectory() as td:
+            mgr = lease.DurableLeaseManager(str(Path(td) / "exec.sqlite3"))
+            a = mgr.acquire("t", "w1", ttl=5, now=100)
+            started = mgr.begin_execution("t", "w1", a["fence"], extend_ttl=30, now=101)
+            self.assertTrue(started["ok"])
+            blocked = mgr.reclaim_expired("t", "w2", ttl=5, now=999)
+            self.assertFalse(blocked["ok"])
+            self.assertEqual(blocked["error"], "execution_in_progress_reconciliation_required")
+            self.assertFalse(mgr.acquire("t", "w2", ttl=5, now=999)["ok"])
+            # simulate crash: execution lock remains; explicit evidence reconciliation required
+            self.assertFalse(mgr.reclaim_expired("t", "w2", ttl=5, now=999)["ok"])
+            self.assertFalse(mgr.reconcile_execution("t", "w1", a["fence"], "")["ok"])
+            rec = mgr.reconcile_execution("t", "w1", a["fence"], "checkpoint:external-op-unknown")
+            self.assertTrue(rec["ok"])
+            # after reconciliation lease released; new worker can acquire with higher fence
+            b = mgr.acquire("t", "w2", ttl=5, now=1000)
+            self.assertTrue(b["ok"])
+            self.assertGreater(b["fence"], a["fence"])
+
+    def test_strict_crypto_registry_rejects_legacy_identity(self):
+        from hive_app import mesh
+        reg = mesh.WorkerRegistry(strict_crypto=True)
+        with self.assertRaises(ValueError):
+            reg.register("legacy", "token", ["job"])
+        reg.register("crypto", "unused", ["job"], public_key="00" * 64)
+        self.assertEqual(reg.workers["crypto"]["public_key"], "00" * 64)
+
+    def test_idempotency_tenant_scope_and_evidence_gated_reconciliation(self):
+        with tempfile.TemporaryDirectory() as td:
+            st2 = trust.IdempotencyStore(str(Path(td) / "ops2.sqlite3"))
+            self.assertTrue(st2.begin("op-2", "d", tenant="tenant-a", external_operation_id="ext-9")["ok"])
+            self.assertEqual(st2.begin("op-2", "d", tenant="tenant-b")["error"], "tenant_scope_conflict")
+            self.assertFalse(st2.reconcile("op-2", "cancelled", "", "owner")["ok"])
+            self.assertTrue(st2.reconcile("op-2", "cancelled", "provider-confirmed-cancelled", "owner")["ok"])
+            after = st2.begin("op-2", "d", tenant="tenant-a")
+            self.assertEqual(after["status"], "cancelled")
+            self.assertFalse(after["re_execute_allowed"])
 
 
 class DurableLeaseTests(unittest.TestCase):
