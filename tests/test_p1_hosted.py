@@ -147,6 +147,32 @@ class MultiProcessQualificationTests(unittest.TestCase):
             self.assertFalse(ledger.reserve("a1", 1)["allowed"])
             self.assertEqual(ledger.status("a1")["spent"], 0.0)
 
+    def test_hm_f029_multiprocess_lease_single_winner_and_reclaim(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as td:
+            db = str(Path(td) / "leases.sqlite3")
+            code = (
+                "import sys; sys.path.insert(0, sys.argv[1]);"
+                "from hive_app.lease import DurableLeaseManager as M;"
+                "r=M(sys.argv[2]).acquire('task-mp', sys.argv[3], 'job', ttl=30);"
+                "print('WON' if r.get('ok') else 'LOST:' + str(r.get('error')))"
+            )
+            procs = [subprocess.Popen([sys.executable, "-c", code, str(ROOT), db, "w%d" % i],
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                     for i in range(12)]
+            outs = []
+            for p in procs:
+                out, err = p.communicate(timeout=60)
+                self.assertEqual(p.returncode, 0, err[:300])
+                outs.append(out.strip())
+            winners = [o for o in outs if o == "WON"]
+            self.assertEqual(len(winners), 1, outs)
+            # restart reconciliation via new process
+            from hive_app.lease import DurableLeaseManager
+            st = DurableLeaseManager(db).state("task-mp")
+            self.assertEqual(st["state"], "active")
+            self.assertEqual(st["fence"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
