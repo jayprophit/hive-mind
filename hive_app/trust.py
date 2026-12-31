@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
 import time
 
 from . import crypto_provider
@@ -45,7 +46,7 @@ def create_signed_request(keypair: dict, *, actor: str, worker_id: str, tenant: 
 
 
 def verify_request(envelope: dict, public_key: str, expected: dict | None = None,
-                   now: float | None = None, use_nonces=None) -> dict:
+                   now: float | None = None, use_nonces=None, require_durable_nonce: bool = False) -> dict:
     now = time.time() if now is None else float(now)
     if not isinstance(envelope, dict) or envelope.get("schema") != SCHEMA:
         return {"ok": False, "reason": "invalid_schema"}
@@ -64,14 +65,63 @@ def verify_request(envelope: dict, public_key: str, expected: dict | None = None
     for k, v in (expected or {}).items():
         if envelope.get(k) != v:
             return {"ok": False, "reason": "binding_mismatch_" + k}
-    if use_nonces is not None and envelope["nonce"] in use_nonces:
+    nonce = envelope["nonce"]
+    if require_durable_nonce and not isinstance(use_nonces, DurableNonceStore):
+        return {"ok": False, "reason": "durable_nonce_store_required"}
+    if isinstance(use_nonces, DurableNonceStore):
+        claimed = use_nonces.use(nonce, envelope["expires_at"])
+        if not claimed:
+            return {"ok": False, "reason": "replayed_nonce"}
+    elif use_nonces is not None and nonce in use_nonces:
         return {"ok": False, "reason": "replayed_nonce"}
     sig = envelope.get("signature")
     if not isinstance(sig, dict) or not crypto_provider.verify(public_key, _signing_bytes(envelope), sig):
         return {"ok": False, "reason": "invalid_signature"}
-    if use_nonces is not None:
-        use_nonces.add(envelope["nonce"])
+    if use_nonces is not None and not isinstance(use_nonces, DurableNonceStore):
+        use_nonces.add(nonce)
     return {"ok": True, "algorithm": envelope.get("algorithm"),
             "provider": crypto_provider.provider_info()["provider"],
+            "nonce_storage": "durable_sqlite" if isinstance(use_nonces, DurableNonceStore) else "memory_or_none",
             "binding": {k: envelope.get(k) for k in ("actor", "worker_id", "tenant", "operation",
                                                      "task_id", "request_digest", "policy_version")}}
+
+
+class DurableNonceStore:
+    """Atomic single-use nonce register in SQLite (restart/concurrency safe)."""
+
+    def __init__(self, db_path: str):
+        self.db_path = str(db_path)
+        con = self._connect()
+        try:
+            con.execute("CREATE TABLE IF NOT EXISTS used_nonces(nonce TEXT PRIMARY KEY, expires_at REAL NOT NULL)")
+            con.commit()
+        finally:
+            con.close()
+
+    def _connect(self):
+        con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA synchronous=FULL")
+        return con
+
+    def use(self, nonce: str, expires_at: float) -> bool:
+        """Atomically claim a nonce; False if already used. Never reuses expired nonces."""
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT 1 FROM used_nonces WHERE nonce=?", (str(nonce),)).fetchone()
+            if row:
+                con.execute("ROLLBACK")
+                return False
+            con.execute("INSERT INTO used_nonces(nonce, expires_at) VALUES(?,?)", (str(nonce), float(expires_at)))
+            con.execute("COMMIT")
+            return True
+        finally:
+            con.close()
+
+    def count(self) -> int:
+        con = self._connect()
+        try:
+            return con.execute("SELECT count(*) FROM used_nonces").fetchone()[0]
+        finally:
+            con.close()
