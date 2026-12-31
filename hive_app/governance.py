@@ -220,7 +220,11 @@ class DurableBudgetLedger:
         con = self._connect()
         try:
             con.execute("CREATE TABLE IF NOT EXISTS budgets(actor TEXT PRIMARY KEY, limit_amount REAL NOT NULL, spent REAL NOT NULL DEFAULT 0)")
-            con.execute("CREATE TABLE IF NOT EXISTS reservations(id TEXT PRIMARY KEY, actor TEXT NOT NULL, amount REAL NOT NULL, state TEXT NOT NULL)")
+            con.execute("CREATE TABLE IF NOT EXISTS reservations(id TEXT PRIMARY KEY, actor TEXT NOT NULL, amount REAL NOT NULL, state TEXT NOT NULL, note TEXT NOT NULL DEFAULT '')")
+            try:
+                con.execute("ALTER TABLE reservations ADD COLUMN note TEXT NOT NULL DEFAULT ''")
+            except sqlite3.OperationalError:
+                pass
         finally:
             con.close()
 
@@ -244,7 +248,7 @@ class DurableBudgetLedger:
             if not row:
                 con.execute("ROLLBACK")
                 return {"allowed": False, "error": "no_budget"}
-            reserved = con.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE actor=? AND state='reserved'", (actor,)).fetchone()[0]
+            reserved = con.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE actor=? AND state IN ('reserved','uncertain')", (actor,)).fetchone()[0]
             available = float(row[0]) - float(row[1]) - float(reserved)
             if float(amount) < 0:
                 con.execute("ROLLBACK")
@@ -263,7 +267,7 @@ class DurableBudgetLedger:
         try:
             con.execute("BEGIN IMMEDIATE")
             row = con.execute("SELECT actor, amount, state FROM reservations WHERE id=?", (reservation_id,)).fetchone()
-            if not row or row[2] != "reserved":
+            if not row or row[2] not in ("reserved", "uncertain"):
                 con.execute("ROLLBACK")
                 return {"ok": False, "error": "invalid_or_finalized_reservation"}
             amount = float(row[1] if actual is None else actual)
@@ -278,7 +282,7 @@ class DurableBudgetLedger:
         con = self._connect()
         try:
             con.execute("BEGIN IMMEDIATE")
-            cur = con.execute("UPDATE reservations SET state='released' WHERE id=? AND state='reserved'", (reservation_id,))
+            cur = con.execute("UPDATE reservations SET state='released' WHERE id=? AND state IN ('reserved','uncertain')", (reservation_id,))
             con.execute("COMMIT")
             return {"ok": cur.rowcount == 1}
         finally:
@@ -288,9 +292,47 @@ class DurableBudgetLedger:
         con = self._connect()
         try:
             row = con.execute("SELECT limit_amount, spent FROM budgets WHERE actor=?", (actor,)).fetchone()
-            reserved = con.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE actor=? AND state='reserved'", (actor,)).fetchone()[0]
+            reserved = con.execute("SELECT COALESCE(SUM(amount),0) FROM reservations WHERE actor=? AND state IN ('reserved','uncertain')", (actor,)).fetchone()[0]
             return {"actor": actor, "limit": row[0] if row else None, "spent": row[1] if row else 0.0,
                     "reserved": round(float(reserved), 4)}
+        finally:
+            con.close()
+
+    def mark_uncertain(self, reservation_id: str, reason: str) -> dict:
+        """Hold capacity when external spend outcome is unknown; never auto-release."""
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            cur = con.execute("UPDATE reservations SET state='uncertain', note=? WHERE id=? AND state='reserved'",
+                              (str(reason or "uncertain_outcome"), reservation_id))
+            con.execute("COMMIT")
+            return {"ok": cur.rowcount == 1, "reservation_id": reservation_id,
+                    "state": "uncertain" if cur.rowcount else "unchanged"}
+        finally:
+            con.close()
+
+    def reconcile(self, reservation_id: str, outcome: str, evidence: str, actor: str) -> dict:
+        """Evidence-gated settlement requiring actor + non-empty evidence; capacity never released silently."""
+        if outcome not in ("committed", "released"):
+            return {"ok": False, "error": "invalid_outcome"}
+        if not str(evidence or "").strip() or not str(actor or "").strip():
+            return {"ok": False, "error": "reconciliation_evidence_and_actor_required"}
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT actor, amount, state FROM reservations WHERE id=?", (reservation_id,)).fetchone()
+            if not row or row[2] not in ("reserved", "uncertain"):
+                con.execute("ROLLBACK")
+                return {"ok": False, "error": "invalid_or_finalized_reservation"}
+            note = "reconciled:%s:%s" % (actor, str(evidence)[:120])
+            if outcome == "committed":
+                con.execute("UPDATE reservations SET state='committed', note=? WHERE id=?", (note, reservation_id))
+                con.execute("UPDATE budgets SET spent=spent+? WHERE actor=?", (float(row[1]), row[0]))
+            else:
+                con.execute("UPDATE reservations SET state='released', note=? WHERE id=?", (note, reservation_id))
+            con.execute("COMMIT")
+            return {"ok": True, "reservation_id": reservation_id, "outcome": outcome,
+                    "amount": float(row[1]), "actor": actor, "evidence": str(evidence)[:200]}
         finally:
             con.close()
 
