@@ -59,38 +59,113 @@ class DurableNonceAndTrustTests(unittest.TestCase):
 
 
 class DurableBudgetReconciliationTests(unittest.TestCase):
+    BIND = dict(tenant="tenant-a", task_id="task-1", worker_id="w1",
+                provider_operation="op-1", currency="GBP", policy_version="pol/v1")
+
     def test_uncertain_holds_capacity_and_evidence_gated_release(self):
         with tempfile.TemporaryDirectory() as td:
             db = str(Path(td) / "budget.sqlite3")
             ledger = governance.DurableBudgetLedger(db)
             ledger.set_budget("a1", 5)
-            res = ledger.reserve("a1", 2)
+            ids = governance.IdentityStore()
+            ids.register("owner", "owner-token")
+            res = ledger.reserve("a1", 2, **{k: self.BIND[k] for k in ("tenant", "task_id", "worker_id", "provider_operation", "currency")})
             self.assertTrue(res["allowed"])
             rid = res["reservation_id"]
             self.assertTrue(ledger.mark_uncertain(rid, "worker terminated during provider call")["ok"])
             self.assertEqual(ledger.status("a1")["reserved"], 2.0)
-            # no evidence -> refused; capacity remains held
-            bad = ledger.reconcile(rid, "released", "", "owner")
+            # unauthenticated / no evidence / mismatched binding -> refused
+            bad = ledger.reconcile(rid, "released", "", "owner", auth_token="owner-token", identities=ids,
+                                   decision="approve_release", **self.BIND)
             self.assertFalse(bad["ok"])
+            wrong_actor = ledger.reconcile(rid, "released", "receipt", "owner", auth_token="wrong",
+                                           identities=ids, decision="approve_release", **self.BIND)
+            self.assertEqual(wrong_actor["error"], "unauthenticated_reconciliation_authority")
+            mismatch = ledger.reconcile(rid, "released", "receipt", "owner", auth_token="owner-token",
+                                        identities=ids, decision="approve_release****",
+                                        tenant="tenant-a", task_id="task-1", worker_id="w1",
+                                        provider_operation="op-1", currency="GBP", policy_version="pol/v1")
+            self.assertFalse(mismatch["ok"])
+            conflict = ledger.reconcile(rid, "committed", "receipt", "owner", auth_token="owner-token",
+                                        identities=ids, decision="approve_release", **self.BIND)
+            self.assertEqual(conflict["error"], "decision_outcome_conflict")
             self.assertEqual(ledger.status("a1")["reserved"], 2.0)
             self.assertTrue(ledger.reserve("a1", 3)["allowed"])
             self.assertFalse(ledger.reserve("a1", 1)["allowed"])
-            good = ledger.reconcile(rid, "released", "provider-receipt:no-charge", "owner")
-            self.assertTrue(good["ok"])
+            good = ledger.reconcile(rid, "released", "provider-receipt:no-charge", "owner",
+                                    auth_token="owner-token", identities=ids, decision="approve_release", **self.BIND)
+            self.assertTrue(good["ok"], good)
             self.assertEqual(ledger.status("a1")["reserved"], 3.0)
             self.assertEqual(ledger.status("a1")["spent"], 0.0)
+            dup = ledger.reconcile(rid, "released", "provider-receipt:no-charge", "owner",
+                                   auth_token="owner-token", identities=ids, decision="approve_release", **self.BIND)
+            self.assertEqual(dup["error"], "invalid_or_finalized_reservation")
 
-    def test_committed_reconciliation_charges_spent(self):
+    def test_committed_reconciliation_and_partial_expenditure(self):
         with tempfile.TemporaryDirectory() as td:
             ledger = governance.DurableBudgetLedger(str(Path(td) / "b.sqlite3"))
             ledger.set_budget("a1", 4)
-            rid = ledger.reserve("a1", 2)["reservation_id"]
+            ids = governance.IdentityStore()
+            ids.register("owner", "owner-token")
+            rid = ledger.reserve("a1", 2, **{k: self.BIND[k] for k in ("tenant", "task_id", "worker_id", "provider_operation", "currency")})["reservation_id"]
             ledger.mark_uncertain(rid, "outcome unknown")
-            r = ledger.reconcile(rid, "committed", "provider-invoice:42", "owner")
-            self.assertTrue(r["ok"])
+            r = ledger.reconcile(rid, "committed", "provider-invoice:42", "owner", auth_token="owner-token",
+                                 identities=ids, decision="approve_commit", actual_amount=1.25, **self.BIND)
+            self.assertTrue(r["ok"], r)
+            self.assertEqual(r["partial_release"], 0.75)
             st = ledger.status("a1")
-            self.assertEqual(st["spent"], 2.0)
+            self.assertEqual(st["spent"], 1.25)
             self.assertEqual(st["reserved"], 0.0)
+
+    def test_backup_and_restore_budget_and_lease_databases(self):
+        from hive_app import backup
+        with tempfile.TemporaryDirectory() as td:
+            db = str(Path(td) / "budget.sqlite3")
+            ledger = governance.DurableBudgetLedger(db)
+            ledger.set_budget("a1", 5)
+            ledger.reserve("a1", 2)
+            bpath = str(Path(td) / "backup.sqlite3")
+            res = backup.backup_sqlite(db, bpath)
+            self.assertTrue(res["ok"], res)
+            self.assertTrue(backup.verify_sqlite(bpath)["ok"])
+            restored = str(Path(td) / "restored.sqlite3")
+            self.assertTrue(backup.restore_sqlite(bpath, restored)["ok"])
+            self.assertEqual(governance.DurableBudgetLedger(restored).status("a1")["reserved"], 2.0)
+
+
+class FencingGuardAndIdempotencyTests(unittest.TestCase):
+    def test_fencing_guard_blocks_stale_worker_before_side_effect(self):
+        with tempfile.TemporaryDirectory() as td:
+            mgr = lease.DurableLeaseManager(str(Path(td) / "l.sqlite3"))
+            a = mgr.acquire("t", "w1", ttl=5, now=100)
+            self.assertTrue(lease.guarded_execute(mgr, "t", "w1", a["fence"], lambda st: "ok", now=101)["executed"])
+            rec = mgr.reclaim_expired("t", "w2", ttl=5, now=999)
+            self.assertTrue(rec["ok"])
+            called = []
+            denied = lease.guarded_execute(mgr, "t", "w1", a["fence"], lambda st: called.append(1), now=999)
+            self.assertFalse(denied["executed"])
+            self.assertEqual(denied["error"], "stale_worker_or_fence")
+            self.assertEqual(called, [])
+            ok = lease.guarded_execute(mgr, "t", "w2", rec["fence"], lambda st: "done", now=999)
+            self.assertEqual(ok["result"], "done")
+
+    def test_idempotency_store_interrupted_operation_not_reexecuted(self):
+        with tempfile.TemporaryDirectory() as td:
+            st = trust.IdempotencyStore(str(Path(td) / "ops.sqlite3"))
+            first = st.begin("op-1", "digest-a")
+            self.assertTrue(first["ok"])
+            retry = st.begin("op-1", "digest-a")
+            self.assertFalse(retry["re_execute_allowed"])
+            self.assertEqual(retry["status"], "in_progress")
+            self.assertTrue(retry["requires_reconciliation"])
+            conflict = st.begin("op-1", "digest-b")
+            self.assertEqual(conflict["error"], "operation_digest_conflict")
+            st2 = trust.IdempotencyStore(str(Path(td) / "ops.sqlite3"))
+            self.assertTrue(st2.complete("op-1", {"result": 42})["ok"])
+            again = trust.IdempotencyStore(str(Path(td) / "ops.sqlite3")).begin("op-1", "digest-a")
+            self.assertEqual(again["status"], "completed")
+            self.assertEqual(again["result"], {"result": 42})
+            self.assertFalse(again["re_execute_allowed"])
 
 
 class DurableLeaseTests(unittest.TestCase):
