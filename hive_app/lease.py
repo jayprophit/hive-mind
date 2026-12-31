@@ -28,7 +28,11 @@ class DurableLeaseManager:
 
     def _connect(self):
         con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA busy_timeout=30000")
+        try:
+            con.execute("PRAGMA journal_mode=WAL")
+        except sqlite3.OperationalError:
+            pass
         con.execute("PRAGMA synchronous=FULL")
         return con
 
@@ -187,6 +191,26 @@ class DurableLeaseManager:
             return self._row(con, task_id)
         finally:
             con.close()
+
+
+def guarded_execute(manager: DurableLeaseManager, task_id: str, worker_id: str, fence: int,
+                    fn, now: float | None = None) -> dict:
+    """Enforce fencing immediately before a local side-effecting callback.
+
+    External providers must also receive an idempotency key + fence/epoch for full
+    downstream enforcement; this guard prevents stale local callbacks.
+    """
+    now = time.time() if now is None else float(now)
+    st = manager.state(task_id)
+    if not st or st["state"] != "active":
+        return {"executed": False, "error": "no_active_lease"}
+    if st["worker_id"] != str(worker_id) or int(st["fence"]) != int(fence):
+        return {"executed": False, "error": "stale_worker_or_fence"}
+    if float(st["expires_at"]) < now:
+        return {"executed": False, "error": "lease_expired"}
+    result = fn(st)
+    return {"executed": True, "result": result, "fence": int(fence),
+            "task_id": str(task_id), "worker_id": str(worker_id)}
 
 
 def lease_status() -> dict:
