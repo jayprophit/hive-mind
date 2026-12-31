@@ -1,5 +1,14 @@
 # Hosted qualification evidence (reported by Kai verification)
 
+## P1e hosted success (Kai verified)
+
+- Commit `87c319cb52ae9df7efd40ea9d94dee80a6f8fe1c`: verify-repo workflow run **52854850225 (#159)** completed success. Job step-level logs were not individually retrieved by Pi at this revision; new commit adds further tests requiring fresh hosted run.
+
+## P1f additional tests (pending hosted)
+
+- Durable nonce-store concurrency/restart, evidence-gated budget reconciliation, durable lease fencing and a hosted independent-process single-winner lease claim test.
+
+
 ## P1d failure and remediation lineage
 
 - `8384ff95…` workflow **52850515129 failed** on `test_hm_f028_interrupted_process_reservation_recovery` (`5.0 != 2.0`) in primary, Ubuntu and Windows jobs. Root cause: incorrect test expectation (outstanding reservations correctly summed to 5 after 2 + 3 allocations).
