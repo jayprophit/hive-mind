@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import hmac
+import math
 import sqlite3
 import threading
 import time
@@ -225,6 +226,7 @@ class DurableBudgetLedger:
                 con.execute("ALTER TABLE reservations ADD COLUMN note TEXT NOT NULL DEFAULT ''")
             except sqlite3.OperationalError:
                 pass
+            con.execute("CREATE TABLE IF NOT EXISTS settlers(actor TEXT NOT NULL, tenant TEXT NOT NULL, PRIMARY KEY(actor, tenant))")
             try:
                 con.execute("ALTER TABLE reservations ADD COLUMN meta TEXT NOT NULL DEFAULT '{}'")
             except sqlite3.OperationalError:
@@ -321,6 +323,23 @@ class DurableBudgetLedger:
         finally:
             con.close()
 
+    def authorize_settler(self, actor: str, tenant: str) -> dict:
+        con = self._connect()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("INSERT OR IGNORE INTO settlers(actor, tenant) VALUES(?,?)", (str(actor), str(tenant)))
+            con.execute("COMMIT")
+            return {"ok": True, "actor": str(actor), "tenant": str(tenant)}
+        finally:
+            con.close()
+
+    def is_settler(self, actor: str, tenant: str) -> bool:
+        con = self._connect()
+        try:
+            return con.execute("SELECT 1 FROM settlers WHERE actor=? AND tenant=?", (str(actor), str(tenant))).fetchone() is not None
+        finally:
+            con.close()
+
     def reconcile(self, reservation_id: str, outcome: str, evidence: str, actor: str, *,
                   auth_token: str | None = None, identities=None, tenant: str = "", task_id: str = "",
                   worker_id: str = "", provider_operation: str = "", currency: str = "units",
@@ -332,6 +351,8 @@ class DurableBudgetLedger:
             return {"ok": False, "error": "invalid_outcome"}
         if identities is None or not identities.verify(actor, auth_token):
             return {"ok": False, "error": "unauthenticated_reconciliation_authority"}
+        if not str(tenant or "").strip() or not self.is_settler(actor, tenant):
+            return {"ok": False, "error": "unauthorised_settlement_authority_for_tenant"}
         required = {"tenant": tenant, "task_id": task_id, "worker_id": worker_id,
                     "provider_operation": provider_operation, "currency": currency,
                     "policy_version": policy_version, "decision": decision}
@@ -361,7 +382,7 @@ class DurableBudgetLedger:
                 return {"ok": False, "error": "reconciliation_binding_mismatch", "fields": mismatches}
             reserved = float(row[1])
             amount = reserved if actual_amount is None else float(actual_amount)
-            if amount < 0 or amount > reserved:
+            if not math.isfinite(amount) or amount < 0 or amount > reserved:
                 con.execute("ROLLBACK")
                 return {"ok": False, "error": "invalid_actual_amount"}
             note = _json.dumps({"actor": actor, "decision": decision, "policy_version": policy_version,
