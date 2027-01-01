@@ -14,3 +14,7 @@ Atomic semantic reconciliation, broader history and candidate integration remain
 ## Structural qualification
 
 Local candidate: `python3 scripts/validate_portfolio_source_map.py` passed; `python3 -m unittest discover -s tests -p 'test_portfolio_source_map.py' -v` ran **12/12 passing, zero skipped**, including rejection of invalid dependency graphs, source references, duplicates and unsupported acceptance claims. Hosted qualification of this new revision remains pending at publication.
+
+## Hosted evidence (exact snapshot revision)
+
+[verify-repo run 53112198053](https://github.com/jayprophit/hive-mind/actions/runs/53112198053) completed **success** at `49b3488bb5a11d08b2e48a94cf6dbaa10bf763dd`. Job 164468422515 logs show 21/21 portfolio audit tests (zero skipped), 129 repository tests (including all 12 new source-map regression cases) and 4 federation tests; each suite reported OK. Linux and Windows cross-OS smoke passed. macOS opt-in job was skipped; not qualified. GitGuardian Secrets check passed. No independent acceptance or operational deployment is claimed. This follow-up is a documentation-only evidence record of the tested snapshot, not proof of qualification of a newer revision.
