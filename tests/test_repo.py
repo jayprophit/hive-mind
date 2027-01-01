@@ -81,7 +81,7 @@ class RepoIntegrityTests(unittest.TestCase):
         wf = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
         for marker in (
             "ubuntu-latest", "ubuntu-24.04-arm", "windows-latest",
-            "macos-15-intel", "macos-14", "loader.discover",
+            "runner: macos-15-intel", "runner: macos-15", "loader.discover",
             "benchmark_build.py", "QUALIFICATION_SUMMARY",
         ):
             self.assertIn(marker, wf)
