@@ -76,22 +76,27 @@ jobs:
             runner: ubuntu-latest
             expected_os: Linux
             expected_arch: x86_64
+            shell: bash
           - label: linux-arm64
             runner: ubuntu-24.04-arm
             expected_os: Linux
             expected_arch: aarch64
+            shell: bash
           - label: windows-x64
             runner: windows-latest
             expected_os: Windows
             expected_arch: AMD64
+            shell: bash
           - label: macos-intel-x64
             runner: macos-15-intel
             expected_os: Darwin
             expected_arch: x86_64
+            shell: bash
           - label: macos-apple-silicon-arm64
-            runner: macos-14
+            runner: macos-15
             expected_os: Darwin
             expected_arch: arm64
+            shell: bash
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
