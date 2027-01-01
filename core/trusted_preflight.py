@@ -55,7 +55,7 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                                          units=int(request.get("units", 1)),
                                          expires_at=request["reservation_expires_at"],
                                          capacity=int(request.get("capacity", 1)), now=now)
-        expect (AuthorityError, KeyError, TypeError, ValueError) as exc:
+        except (AuthorityError, KeyError, TypeError, ValueError) as exc:
             result["allowed"] = False
             result["execute_allowed"] = False
             result["reasons"] = list(result.get("reasons", [])) + ["reservation error: %s" % exc]
