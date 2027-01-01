@@ -56,7 +56,7 @@ class AuthorityLifecycleTests(unittest.TestCase):
 
     def test_purge_expired_removes_only_terminal_old_rows(self):
         a = self._auth(); self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
-                                                 operation="build", worker_id="fishstick", now=20)
+                                             operation="build", worker_id="fishstick", now=20)
         b = self._auth(expires=999)
         self.store.consume(b, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
                            operation="build", worker_id="fishstick", now=20)
@@ -79,6 +79,30 @@ class AuthorityLifecycleTests(unittest.TestCase):
                                       authority_store=self.store, workers=workers, now=21)
         self.assertFalse(second["allowed"]); self.assertFalse(second["execute_allowed"])
         self.assertIn("replay", " ".join(second["reasons"]))
+
+    def test_revoked_before_use_survives_retention_and_blocks_consumption(self):
+        a = self._auth()
+        self.store.revoke(a["payload"]["nonce"], "pre-use block", now=15)
+        self.assertEqual(self.store.purge_expired(500), 0)
+        s = self.store.status(a["payload"]["nonce"])
+        self.assertEqual(s["status"], "revoked")
+        self.assertEqual(s["revoked_at"], 15)
+        with self.assertRaises(AuthorityStoreError):
+            self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind",
+                               task_id="T1", operation="build", worker_id="fishstick", now=20)
+
+    def test_purge_rejects_future_cutoff(self):
+        with self.assertRaises(AuthorityStoreError):
+            self.store.purge_expired(10**12, now=500)
+
+    def test_repeated_revocation_is_idempotent(self):
+        a = self._auth()
+        self.store.revoke(a["payload"]["nonce"], "first", now=15)
+        r = self.store.revoke(a["payload"]["nonce"], "second", now=50)
+        self.assertEqual(r["revoked_at"], 15)
+        s = self.store.status(a["payload"]["nonce"])
+        self.assertEqual(s["reason"], "first")
+        self.assertEqual(s["revoked_at"], 15)
 
     def test_init_failure_does_not_leak_connection(self):
         bad = "/nonexistent-directory-xyz/authority.sqlite3"
