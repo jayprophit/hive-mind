@@ -1,9 +1,6 @@
 name: Hive platform tests
 on:
   pull_request:
-    paths:
-      - '.github/workflows/platforms.yml'
-      - 'qualification/platforms/**'
   workflow_dispatch:
 permissions:
   contents: read
