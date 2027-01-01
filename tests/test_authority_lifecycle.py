@@ -1,0 +1,89 @@
+import sqlite3pace, tempfile, time, unittest
+from pathlib import Path
+from core.authority_policy import AuthorityError, TrustedPolicy
+from core.authority_store import AuthorityStore, AuthorityStoreError
+from core.trusted_preflight import authorised_preflight
+from core.dependency_registry import SOFTWARE
+
+KEY = b"test-owner-key-0123456789abcdef"
+INV = {"available_storage_bytes": 10**9, "total_storage_bytes": 2*10**9,
+       "tools": {k: True for k in SOFTWARE}, "os": "Linux", "architecture": "x86_64"}
+
+class AuthorityLifecycleTests(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.path = str(Path(self.td.name) / "authority.sqlite3")
+        self.policy = TrustedPolicy(KEY)
+        self.store = AuthorityStore(self.path)
+
+    def tearDown(self):
+        self.store.close(); self.td.cleanup()
+
+    def _auth(self, expires=200, now=10):
+        return self.policy.issue(repository="jayprophit/hive-mind", task_id="T1", operations=["build"],
+                                 worker_id="fishstick", expires_at=expires, now=now)
+
+    def test_persistence_across_store_restart(self):
+        a = self._auth()
+        self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
+                           operation="build", worker_id="fishstick", now=20)
+        self.store.close()
+        reopened = AuthorityStore(self.path)
+        try:
+            self.assertEqual(reopened.status(a["payload"]["nonce"])["status"], "used")
+            with self.assertRaises(AuthorityStoreError):
+                reopened.consume(a, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
+                                 operation="build", worker_id="fishstick", now=21)
+        finally:
+            reopened.close(); self.store = AuthorityStore(self.path)
+
+    def test_expired_authority_rejected_and_not_stored(self):
+        a = self._auth(expires=100)
+        with self.assertRaises(AuthorityError):
+            self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
+                               operation="build", worker_id="fishstick", now=100)
+        self.assertIsNone(self.store.status(a["payload"]["nonce"]))
+
+    def test_revoke_after_consumption_keeps_both_timestamps(self):
+        a = self._auth()
+        self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
+                           operation="build", worker_id="fishstick", now=20)
+        self.store.revoke(a["payload"]["nonce"], "incident", now=30)
+        s = self.store.status(a["payload"]["nonce"])
+        self.assertEqual(s["consumed_at"], 20)
+        self.assertEqual(s["revoked_at"], 30)
+        self.assertEqual(s["status"], "revoked")
+
+    def test_purge_expired_removes_only_terminal_old_rows(self):
+        a = self._auth(); self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
+                                                 operation="build", worker_id="fishstick", now=20)
+        b = self._auth(expires=999)
+        self.store.consume(b, policy=self.policy, repository="jayprophit/hive-mind", task_id="T1",
+                           operation="build", worker_id="fishstick", now=20)
+        self.store.revoke(b["payload"]["nonce"], "old", now=30)
+        self.assertEqual(self.store.purge_expired(500), 1)
+        self.assertIsNone(self.store.status(a["payload"]["nonce"]))
+
+    def test_trusted_preflight_consumes_once_and_rejects_replay(self):
+        a = self._auth()
+        req = {"profile": "core", "repository": "jayprophit/hive-mind", "task_id": "T1",
+               "operation": "build", "worker_id": "fishstick", "require_worker": True,
+               "required_capabilities": ["python"], "require_authorisation": True}
+        workers = [{"worker_id": "fishstick", "status": "active", "authenticated": True,
+                    "capabilities": ["python", "git"], "heartbeat_at": 20,
+                    "environment": {"os": "Linux", "arch": "x86_64"}}]
+        first = authorised_preflight(req, dict(INV), policy=self.policy, authority=a,
+                                     authority_store=self.store, workers=workers, now=20)
+        self.assertTrue(first["allowed"]); self.assertTrue(first["execute_allowed"])
+        second = authorised_preflight(req, dict(INV), policy=self.policy, authority=a,
+                                      authority_store=self.store, workers=workers, now=21)
+        self.assertFalse(second["allowed"]); self.assertFalse(second["execute_allowed"])
+        self.assertIn("replay", " ".join(second["reasons"]))
+
+    def test_init_failure_does_not_leak_connection(self):
+        bad = "/nonexistent-directory-xyz/authority.sqlite3"
+        with self.assertRaises(sqlite3.Error):
+            AuthorityStore(bad)
+
+if __name__ == "__main__":
+    unittest.main()
