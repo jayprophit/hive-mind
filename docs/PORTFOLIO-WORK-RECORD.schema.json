@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hive:portfolio-work-record:v1",
+  "title": "Portable Hive Mind portfolio work record",
+  "description": "Interchange contract only. Validation does not prove external evidence, authorisation, work ownership, or independent acceptance. No executable instructions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "synthetic",
+    "work_id",
+    "repository",
+    "requirement_id",
+    "scope_id",
+    "base_revision",
+    "work_state",
+    "dependencies",
+    "attempts",
+    "review_state",
+    "owner_approval",
+    "remaining"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "hive.portfolio-work-record/v1"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "work_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "scope_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "base_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "candidate_branch": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "result_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "work_state": {
+      "enum": [
+        "proposed",
+        "in_progress",
+        "blocked",
+        "candidate",
+        "closed"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "attempts": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "mode",
+          "revision",
+          "environment",
+          "evidence_refs",
+          "reason",
+          "model"
+        ],
+        "properties": {
+          "outcome": {
+            "enum": [
+              "not_run",
+              "pass",
+              "fail",
+              "blocked",
+              "skipped",
+              "cancelled"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "native",
+              "cross_compiled",
+              "emulated",
+              "mocked",
+              "static_analysis",
+              "synthetic",
+              "not_run"
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "evidence_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supersedes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "pass",
+                    "fail"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence_refs": {
+                  "minItems": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+                },
+                "mode": {
+                  "not": {
+                    "const": "not_run"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "fail",
+                    "blocked",
+                    "skipped",
+                    "cancelled",
+                    "not_run"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "review_state": {
+      "enum": [
+        "not_reviewed",
+        "pending",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "owner_approval": {
+      "enum": [
+        "not_requested",
+        "pending",
+        "approved",
+        "denied"
+      ]
+    },
+    "remaining": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "synthetic": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review_state": {
+            "enum": [
+              "not_reviewed",
+              "pending",
+              "rejected"
+            ]
+          },
+          "owner_approval": {
+            "enum": [
+              "not_requested",
+              "pending",
+              "denied"
+            ]
+          },
+          "work_state": {
+            "not": {
+              "const": "closed"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

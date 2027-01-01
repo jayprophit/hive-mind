@@ -1,0 +1,43 @@
+{
+  "schema_version": "hive.portfolio-work-record/v1",
+  "synthetic": true,
+  "work_id": "EXAMPLE-WORK-001",
+  "repository": "example/demo",
+  "requirement_id": "EXAMPLE-R1",
+  "scope_id": "example-fixture",
+  "base_revision": "0000000000000000000000000000000000000000",
+  "candidate_branch": "example/demo",
+  "result_revision": null,
+  "work_state": "candidate",
+  "dependencies": [],
+  "attempts": {
+    "example-001": {
+      "outcome": "fail",
+      "mode": "synthetic",
+      "revision": "0000000000000000000000000000000000000000",
+      "environment": "Synthetic sample only",
+      "evidence_refs": [
+        "fixture:example-001"
+      ],
+      "reason": "Illustrative test failure, not a real run",
+      "model": null
+    },
+    "example-002": {
+      "outcome": "pass",
+      "mode": "synthetic",
+      "revision": "1111111111111111111111111111111111111111",
+      "environment": "Synthetic sample only",
+      "evidence_refs": [
+        "fixture:example-002"
+      ],
+      "reason": "Illustrative retry, not a real run",
+      "model": null,
+      "supersedes": "example-001"
+    }
+  },
+  "review_state": "not_reviewed",
+  "owner_approval": "not_requested",
+  "remaining": [
+    "Demonstrate real integration with independent review"
+  ]
+}
