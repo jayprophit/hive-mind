@@ -8,8 +8,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from core.evidence_sync import Outbox, IngestionService, make_event
 from core.results_registry import _redact
+from core.portfolio_registry import canonical_repository, PortfolioIdentityError
 CONCLUSION = {"success":"PASS","failure":"FAIL","cancelled":"CANCELLED","skipped":"SKIPPED",
               "timed_out":"ERROR","action_required":"BLOCKED","neutral":"SKIPPED","stale":"INCONCLUSIVE"}
+def _project_id(repo):
+    try: return canonical_repository(repo)
+    except PortfolioIdentityError: return repo.split("/")[-1].lower()
 def fetch(url, token=None):
     req = urllib.request.Request(url, headers={"Accept":"application/vnd.github+json","User-Agent":"hive-mind-collector"})
     if token: req.add_header("Authorization", "Bearer " + token)
@@ -29,7 +33,7 @@ def run_event(repo, run):
     observation = "%s-%s-%s-%s" % (attempt, status, conclusion or "none", ts or "unknown")
     payload["experiment_id"] = "workflow:%s:%s:attempt:%s" % (repo, rid, attempt)
     return make_event(event_id="gha-obs-%s-%s-%s" % (repo.replace("/","_"), rid, observation),
-        project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=ts)
+        project_id=_project_id(repo), source="github_actions_api", payload=payload, created_at=ts)
 def error_event(repo, exc, now=None):
     ts = now or datetime.now(timezone.utc).isoformat(timespec="microseconds")
     safe = _redact(str(exc))
@@ -38,7 +42,7 @@ def error_event(repo, exc, now=None):
         evidence={"error_type":type(exc).__name__}, verification="reported", component_id="github_actions")
     digest = hashlib.sha256(("%s|%s|%s|%s" % (repo, type(exc).__name__, safe, ts)).encode()).hexdigest()[:20]
     return make_event(event_id="gha-collect-error-%s-%s" % (repo.replace("/","_"), digest),
-                      project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=ts)
+                      project_id=_project_id(repo), source="github_actions_api", payload=payload, created_at=ts)
 def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetcher=None):
     fetcher = fetcher or fetch
     if isinstance(max_runs, bool) or not isinstance(max_runs, int) or max_runs < 1 or max_runs > 100:
