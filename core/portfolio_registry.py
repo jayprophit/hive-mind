@@ -1,0 +1,49 @@
+"""Authoritative active-project and absorbed-project identity registry."""
+from __future__ import annotations
+ACTIVE_PROJECTS = {
+    "agent-bridge": "jayprophit/Agent-Bridge",
+    "agent-bridge-comm": "jayprophit/agent-bridge-comm",
+    "hive-mind": "jayprophit/hive-mind",
+    "aetherius-one": "jayprophit/Aetherius_One",
+    "ergynth": "jayprophit/Ergynth",
+    "genesis": "jayprophit/Genesis",
+    "aetherius-os": "jayprophit/Aetherius-OS",
+    "mat": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+    "financial-ai-system": "jayprophit/financial-system-build",
+    "ai-supply-chain": "jayprophit/ai-supply-chain",
+    "passive-incomes": "jayprophit/passive-incomes",
+    "3d-blockchain": "jayprophit/3D-Blockchain",
+}
+ABSORBED_PROJECTS = {
+    "genesis-model": {"parent": "genesis", "status": "absorbed", "aliases": ["genesis model", "genesis-model", "genesis_model"]},
+    "pi-agent": {"parent": "aetherius-one", "status": "absorbed", "aliases": ["pi-agent", "pi agent", "pi_agent", "ai-chat-conversation"]},
+    "ide-workspace": {"parent": "aetherius-one", "status": "predecessor", "aliases": ["ide-workspace", "ide workspace", "ide_workspace"]},
+}
+class PortfolioIdentityError(ValueError): pass
+def _norm(value):
+    if not isinstance(value, str) or not value.strip(): raise PortfolioIdentityError("project identifier required")
+    return value.strip().lower().replace("_", "-").replace(" ", "-")
+def canonical_project(value):
+    key = _norm(value)
+    if key in ACTIVE_PROJECTS: return key
+    for alias in ABSORBED_PROJECTS:
+        if key == alias or key in [_norm(x) for x in ABSORBED_PROJECTS[alias]["aliases"]]:
+            return ABSORBED_PROJECTS[alias]["parent"]
+    raise PortfolioIdentityError("unknown project: %s" % value)
+def reconcile_identity(value):
+    key = _norm(value)
+    if key in ACTIVE_PROJECTS:
+        return {"input": value, "project": key, "parent": key, "status": "active", "repository": ACTIVE_PROJECTS[key]}
+    for alias, info in ABSORBED_PROJECTS.items():
+        if key == alias or key in [_norm(x) for x in info["aliases"]]:
+            parent = info["parent"]
+            return {"input": value, "project": alias, "parent": parent,
+                    "status": info["status"], "repository": ACTIVE_PROJECTS[parent]}
+    raise PortfolioIdentityError("unknown project: %s" % value)
+def active_project_count(): return len(ACTIVE_PROJECTS)
+def initial_coverage(repositories):
+    present = {repo.lower() for repo in repositories}
+    covered = [name for name, repo in ACTIVE_PROJECTS.items() if repo.lower() in present]
+    return {"covered": covered, "count": len(covered), "total": len(ACTIVE_PROJECTS),
+            "percent": round(100.0 * len(covered) / len(ACTIVE_PROJECTS), 1),
+            "missing": sorted(set(ACTIVE_PROJECTS) - set(covered))}
