@@ -41,7 +41,7 @@ class TrustedCliTests(unittest.TestCase):
         self.authority.write_text(json.dumps(auth), encoding="utf-8")
         reg = WorkerRegistry(self.workers, admin_token=ADMIN)
         reg.register("fishstick", "Jubilant Fishstick", ["python", "git"],
-                             {"os": "Linux", "arch": "x86_64"}, WORKER_TOKEN, ADMIN, now=now)
+                      {"os": "Linux", "arch": "x86_64"}, WORKER_TOKEN, ADMIN, now=now)
         reg.heartbeat("fishstick", WORKER_TOKEN, now=now)
         if hasattr(reg, "close"):
             reg.close()
@@ -51,7 +51,7 @@ class TrustedCliTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def _args(self, *extra):
-        return ["preflight", "--repository", "jayprophit/hive-mind", "--task-id", "T5",
+        return ["preflight", "--repository", "jayprophit/hive-mind", "--task-id", "T1",
                 "--operation", "build", "--worker-id", "fishstick",
                 "--authority-file", str(self.authority), "--require-authorisation",
                 "--require-worker", "--required-capabilities", "python",
@@ -60,7 +60,7 @@ class TrustedCliTests(unittest.TestCase):
     def test_valid_signed_authority_with_worker_and_reservation(self):
         expiry = time.time() + 1200
         r = run_cli(self._args("--reservation-db", self.ledger, "--reserve",
-                               "--resource-key", "macos-intel", "--capacity", "1",
+                               "--resource-key", "macos-intel", "--capacity",  "1",
                                "--reservation-expires-at", str(expiry)), self.env)
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         data = json.loads(r.stdout)
