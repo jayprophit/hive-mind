@@ -58,7 +58,13 @@ def active_repositories(): return list(ACTIVE_PROJECTS.values())
 def coverage_from_results(results):
     present = []
     for row in results:
-        repo = row.get("repository") if isinstance(row, dict) else None
+        if not isinstance(row, dict): continue
+        # Collection failures are valid history but do not establish ingestion coverage.
+        if (row.get("component_id") == "github_actions" and row.get("outcome") == "ERROR"
+                and ("collection failed" in str(row.get("actual", "")).lower()
+                     or "error_type" in str(row.get("evidence_json", "")))):
+            continue
+        repo = row.get("repository")
         try: present.append(canonical_repository(repo))
         except PortfolioIdentityError: pass
     covered = sorted(set(present) & set(ACTIVE_PROJECTS))
