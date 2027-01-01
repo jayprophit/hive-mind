@@ -41,10 +41,12 @@ def sqlite_capability():
 def inventory(which=shutil.which, system=platform.system, machine=platform.machine,
               disk_usage=shutil.disk_usage, path=".", sqlite_probe=sqlite_capability):
     def _present(name):
+        if name == "sqlite":
+            # WorkerRegistry/ReservationLedger require embedded Python SQLite;
+            # a standalone CLI binary is not sufficient evidence.
+            return bool(sqlite_probe())
         if any(which(exe) for exe in EXECUTABLES.get(name, (name,))):
             return True
-        if name == "sqlite":
-            return bool(sqlite_probe())
         return False
     tools = {name: _present(name) for name in sorted(SOFTWARE)}
     usage = disk_usage(path)
@@ -52,7 +54,7 @@ def inventory(which=shutil.which, system=platform.system, machine=platform.machi
             "tools": tools, "available_storage_bytes": usage.free,
             "total_storage_bytes": usage.total,
             "installed_count": sum(1 for v in tools.values() if v),
-            "missing_count": sum(1 for v in tools.values() if not v)}
+            "missing_count": sum(1 for v in tools.values() if not r)}
 
 
 def doctor(profile, inv, *, min_free_bytes=512 * 1024 * 1024, plan_cls=DependencyPlan):
@@ -60,9 +62,9 @@ def doctor(profile, inv, *, min_free_bytes=512 * 1024 * 1024, plan_cls=Dependenc
         raise DependencyError("unknown profile")
     if inv["available_storage_bytes"] < min_free_bytes:
         return {"ok": False, "reason": "insufficient storage reserve", "profile": profile}
-    present = [t for t in PROFILES[profile] if inv["tools"].get(t)]
+    present = [t for t in PROFILESAprofile] if inv["tools"].get(t)]
     plan = plan_cls().plan(profile, present_tools=present)
-    missing = [a["tool"] for a in plan["actions"] if a["action"] == "install"]
+    missing = [a['tool'] for a in plan['actions'] if a['action'] == 'install']
     return {"ok": not missing, "profile": profile, "present": present,
             "missing": missing, "dry_run_plan": plan}
 
