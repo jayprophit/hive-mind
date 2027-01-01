@@ -31,7 +31,7 @@ def run_event(repo, run):
     return make_event(event_id="gha-obs-%s-%s-%s" % (repo.replace("/","_"), rid, observation),
         project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=ts)
 def error_event(repo, exc, now=None):
-    ts = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = now or datetime.now(timezone.utc).isoformat(timespec="microseconds")
     safe = _redact(str(exc))
     payload = dict(repository=repo, outcome="ERROR", expected="GitHub Actions evidence collection",
         actual="collection failed: %s" % safe, environment={"provider":"github_actions"},
@@ -39,7 +39,8 @@ def error_event(repo, exc, now=None):
     digest = hashlib.sha256(("%s|%s|%s|%s" % (repo, type(exc).__name__, safe, ts)).encode()).hexdigest()[:20]
     return make_event(event_id="gha-collect-error-%s-%s" % (repo.replace("/","_"), digest),
                       project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=ts)
-def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetcher=fetch):
+def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetcher=None):
+    fetcher = fetcher or fetch
     if isinstance(max_runs, bool) or not isinstance(max_runs, int) or max_runs < 1 or max_runs > 100:
         raise ValueError("max_runs must be integer between 1 and 100")
     out = None; ing = None; created = []; errors = []
@@ -60,11 +61,15 @@ def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetche
                     out.enqueue(error_event(repo, exc))
                     created.extend(ing.drain(out, limit=1000))
                 except Exception as persist_exc:
-                    errors.append({"repository": repo, "persistence_error": str(persist_exc)})
+                    errors.append({"repository": repo, "persistence_error": _redact(str(persist_exc))})
+        drained = ing.drain(out, limit=1000)
+        created.extend(drained)
         return {"schema":"hive.github-collector/v1","repos":list(repos),"ingested":created,"errors":errors}
     finally:
-        if ing is not None: ing.close()
-        if out is not None: out.close()
+        try:
+            if ing is not None: ing.close()
+        finally:
+            if out is not None: out.close()
 def main(argv=None):
     p = argparse.ArgumentParser(); p.add_argument("--repos", nargs="+", required=True)
     p.add_argument("--max-runs", type=int, default=2)
