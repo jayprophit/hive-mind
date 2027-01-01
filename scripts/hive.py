@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from core.authority_policy import AuthorityError, ReservationLedger, TrustedPolicy
+from core.authority_store import AuthorityStore
 from core.cloud_resources import CloudRegistryError
 from core.dependency_inventory import doctor as run_doctor, inventory, missing_dependencies
 from core.dependency_registry import DependencyError, DependencyPlan, PROFILES
@@ -82,9 +83,14 @@ def cmd_preflight(a):
             if not key: raise AuthorityError("HIVE_POLICY_KEY is required for trusted preflight")
             policy = TrustedPolicy(key.encode("utf-8"))
             ledger = ReservationLedger(a.reservation_db) if a.reservation_db else None
-            result = authorised_preflight(request, inv, policy=policy, authority=authority, ledger=ledger,
-                                          memory_bytes=resources["memory_bytes"], cpu_count=resources["cpu_count"],
-                                          cloud_entries=cloud, workers=workers)
+            store = AuthorityStore(a.authority_db) if a.authority_db else None
+            try:
+                result = authorised_preflight(request, inv, policy=policy, authority=authority,
+                                              authority_store=store, ledger=ledger,
+                                              memory_bytes=resources["memory_bytes"], cpu_count=resources["cpu_count"],
+                                              cloud_entries=cloud, workers=workers)
+            finally:
+                if store is not None: store.close()
         else:
             result = unified_preflight(request, inv, memory_bytes=resources["memory_bytes"],
                                        cpu_count=resources["cpu_count"], cloud_entries=cloud, workers=workers)
@@ -154,7 +160,7 @@ def parser():
     q.add_argument("--cloud-registry", default=""); q.add_argument("--workers-registry", default="")
     q.add_argument("--authorised", action="store_true"); q.add_argument("--require-authorisation", action="store_true"); q.add_argument("--require-worker", action="store_true")
     q.add_argument("--estimated-cost-gbp", type=float, default=0.0); q.add_argument("--max-cost-gbp", type=float, default=0.0)
-    q.add_argument("--authority-file", default=""); q.add_argument("--repository", default="")
+    q.add_argument("--authority-file", default=""); q.add_argument("--authority-db", default=""); q.add_argument("--repository", default="")
     q.add_argument("--task-id", default=""); q.add_argument("--operation", default=""); q.add_argument("--worker-id", default="")
     q.add_argument("--required-capabilities", default=""); q.add_argument("--required-os", default=""); q.add_argument("--required-arch", default="")
     q.add_argument("--reservation-db", default=""); q.add_argument("--reserve", action="store_true"); q.add_argument("--resource-key", default="")
