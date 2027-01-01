@@ -66,12 +66,19 @@ def audit(records):
         if key in scopes:
             raise AuditError("duplicate repository/requirement/scope under different IDs")
         _validate_links(record["attempts"])
+        if record["work_state"] == "closed" and not any(
+            attempt["outcome"] == "pass" and attempt["mode"] != "synthetic"
+            and attempt["revision"] == record["result_revision"]
+            for attempt in record["attempts"].values()
+        ):
+            raise AuditError("closed record requires a non-synthetic passing attempt at result revision")
         ids[work_id] = canonical
         scopes[key] = work_id
         synthetic += int(record["synthetic"])
         for attempt in record["attempts"].values():
             outcomes[attempt["outcome"]] += 1
-            category = synthetic_outcomes if record["synthetic"] else non_synthetic_outcomes
+            category = (synthetic_outcomes if record["synthetic"] or attempt["mode"] == "synthetic"
+                        else non_synthetic_outcomes)
             category[attempt["outcome"]] += 1
             modes[attempt["mode"]] += 1
     return {"records": len(ids), "identical_replays": replays,
