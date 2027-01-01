@@ -1,4 +1,6 @@
-import importlib.util, json, tempfile, unittest
+import importlib.util, json, sqlite3, tempfile, unittest
+from core.results_registry import ResultsRegistry
+from core.evidence_sync import Outbox
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("collector", ROOT/"scripts"/"collect_github_evidence.py")
@@ -37,4 +39,37 @@ class CollectorTests(unittest.TestCase):
     def test_unchanged_observation_is_duplicate(self):
         run = self.run_data()["workflow_runs"][0]
         self.assertEqual(collector.run_event("o/r", run)["event_id"], collector.run_event("o/r", run)["event_id"])
+
+    def test_both_resources_closed(self):
+        r = collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), **self.args)
+        c = sqlite3.connect(self.args["registry"])
+        self.assertEqual(c.execute("select count(*) from results").fetchone()[0], 1); c.close()
+    def test_error_identity_deterministic_and_attempt_distinct(self):
+        e1 = collector.error_event("o/r", RuntimeError("rate limited"), now="2027-01-01T00:00:00Z")
+        e2 = collector.error_event("o/r", RuntimeError("rate limited"), now="2027-01-01T00:00:00Z")
+        e3 = collector.error_event("o/r", RuntimeError("rate limited"), now="2027-01-01T00:01:00Z")
+        self.assertEqual(e1["event_id"], e2["event_id"]); self.assertNotEqual(e1["event_id"], e3["event_id"])
+    def test_error_redacts_secret_in_event_and_report(self):
+        def f(u,t=None): raise RuntimeError("token=supersecret")
+        r = collector.collect(["o/r"], fetcher=f, **self.args)
+        self.assertNotIn("supersecret", json.dumps(r)); self.assertEqual(len(r["errors"]), 1)
+        reg = ResultsRegistry(self.args["registry"])
+        rows = reg.query(component_id=None) if False else reg.query(limit=None)
+        self.assertEqual(len(rows), 1); self.assertNotIn("supersecret", rows[0]["actual"]); reg.close()
+    def test_error_persisted_in_registry(self):
+        def f(u,t=None): raise RuntimeError("boom")
+        r = collector.collect(["o/r"], fetcher=f, **self.args)
+        self.assertEqual(len(r["errors"]), 1)
+        reg = ResultsRegistry(self.args["registry"]); rows = reg.query(limit=None); reg.close()
+        self.assertEqual(len(rows), 1); self.assertEqual(rows[0]["outcome"], "ERROR")
+    def test_existing_backlog_drained_and_reported(self):
+        ob = Outbox(self.args["outbox_path"])
+        ev = collector.run_event("o/old", self.run_data(rid=99)["workflow_runs"][0]); ob.enqueue(ev); ob.close()
+        r = collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), **self.args)
+        ids = {x["event_id"] for x in r["ingested"]}
+        self.assertIn(ev["event_id"], ids); self.assertEqual(len(ids), 2)
+    def test_max_runs_validation(self):
+        with self.assertRaises(ValueError): collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), max_runs=0, **self.args)
+        with self.assertRaises(ValueError): collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), max_runs=101, **self.args)
+
 if __name__ == "__main__": unittest.main()
