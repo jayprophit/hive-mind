@@ -29,8 +29,8 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover("tests", pattern="test_portfolio_record_audit.py")
           expected = suite.countTestCases()
-          if expected < 13:
-              raise SystemExit(f"portfolio audit gate: expected at least 13 tests; discovered {expected}")
+          if expected < 21:
+              raise SystemExit(f"portfolio audit gate: expected at least 21 tests; discovered {expected}")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           if not result.wasSuccessful() or result.testsRun != expected or result.skipped:
               raise SystemExit("portfolio audit gate: failed, incomplete or skipped tests")
