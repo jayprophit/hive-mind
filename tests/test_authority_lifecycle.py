@@ -1,4 +1,4 @@
-import sqlite3pace, tempfile, time, unittest
+import sqlite3, tempfile, time, unittest
 from pathlib import Path
 from core.authority_policy import AuthorityError, TrustedPolicy
 from core.authority_store import AuthorityStore, AuthorityStoreError
