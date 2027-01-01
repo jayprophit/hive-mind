@@ -295,6 +295,38 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "work_state": {
+            "const": "closed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "result_revision"
+        ],
+        "properties": {
+          "review_state": {
+            "const": "accepted"
+          },
+          "owner_approval": {
+            "const": "approved"
+          },
+          "result_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+          },
+          "remaining": {
+            "maxItems": 0
+          },
+          "attempts": {
+            "minProperties": 1
+          }
+        }
+      }
     }
   ]
 }
