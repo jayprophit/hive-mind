@@ -16,8 +16,17 @@ EXECUTABLES = {
 
 def inventory(which=shutil.which, system=platform.system, machine=platform.machine,
               disk_usage=shutil.disk_usage, path="."):
-    tools = {name: any(which(exe) for exe in EXECUTABLES.get(name, (name,)))
-             for name in sorted(SOFTWARE)}
+    def _present(name):
+        if any(which(exe) for exe in EXECUTABLES.get(name, (name,))):
+            return True
+        if name == "sqlite":
+            try:
+                import sqlite3  # stdlib embedded SQLite is present without CLI binary
+                return True
+            except ImportError:
+                return False
+        return False
+    tools = {name: _present(name) for name in sorted(SOFTWARE)}
     usage = disk_usage(path)
     return {"os": system(), "architecture": machine(),
             "tools": tools, "available_storage_bytes": usage.free,
