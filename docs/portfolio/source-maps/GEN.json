@@ -1,0 +1,550 @@
+{
+  "schema": "hive.portfolio-source-map/v1",
+  "project_id": "GEN",
+  "repository": "jayprophit/Genesis",
+  "github_repository_id": "1353874301",
+  "source_revision": "b7377c0745f489186612573710ee1ead83aec9dd",
+  "default_branch": "main",
+  "reference_date": "2027-01-01",
+  "purpose": "Read-only reconciliation inventory; no runtime authority, completion or independent acceptance. Use source and locator to retrieve original requirement/evidence. Source state is an unverified source assertion.",
+  "milestone_ids": [
+    "HMP-GEN-01",
+    "HMP-GEN-02",
+    "HMP-GEN-03",
+    "HMP-GEN-04",
+    "HMP-GEN-05",
+    "HMP-GEN-06",
+    "HMP-GEN-07",
+    "HMP-GEN-08",
+    "HMP-GEN-09",
+    "HMP-GEN-10"
+  ],
+  "source_mapping": "Provisional broad source-level milestone groups only; atomic semantic equivalence and approval remain unassessed.",
+  "row_fields": [
+    "source_id",
+    "record_kind",
+    "source_index_zero_based",
+    "locator",
+    "reported_source_state",
+    "reported_owner"
+  ],
+  "counts": {
+    "source_files": 16,
+    "available_source_files": 16,
+    "observations": 258,
+    "distinct_kind_and_id": 258,
+    "repeated_kind_and_id": 0,
+    "by_kind": {
+      "blocker": 1,
+      "scope": 11,
+      "part": 12,
+      "engine": 17,
+      "stream": 10,
+      "batch": 8,
+      "model": 1,
+      "requirement": 198
+    }
+  },
+  "sources": [
+    {
+      "path": "registry/SCOPE_REGISTER.json",
+      "blob_sha": "848a147a87d8474632683a1baa33234648f6c799",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-01",
+        "HMP-GEN-09"
+      ],
+      "observations": 12
+    },
+    {
+      "path": "registry/CAPABILITY_REGISTRY.json",
+      "blob_sha": "a8e791fc4d940165394ecd7a178eea44d5b8aef7",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-01",
+        "HMP-GEN-02",
+        "HMP-GEN-07",
+        "HMP-GEN-09"
+      ],
+      "observations": 47
+    },
+    {
+      "path": "registry/models.json",
+      "blob_sha": "e2d586df949a5fa4f385a48d639a529b662d1e87",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-04",
+        "HMP-GEN-05",
+        "HMP-GEN-08"
+      ],
+      "observations": 1
+    },
+    {
+      "path": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "blob_sha": "a97790577704ba1da6f3248ca72c989ed0d3e1b4",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-01",
+        "HMP-GEN-09"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "TODO_AI_HANDOFF.md",
+      "blob_sha": "56d8704c88ddc8b460e9bb085c1b491fa79585c8",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-01",
+        "HMP-GEN-10"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "registry/requirements/manifest.json",
+      "blob_sha": "25190deec7e745dc9d7647d75bd00343fdbfd97d",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-01",
+        "HMP-GEN-09"
+      ],
+      "observations": 0,
+      "note": "Ten shards; manifest reports 198 requirements."
+    },
+    {
+      "path": "registry/requirements/shard-0001.json",
+      "blob_sha": "6a8cf27a60c01d0c41b10adb9ec0e2e48505e282",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 21
+    },
+    {
+      "path": "registry/requirements/shard-0002.json",
+      "blob_sha": "b684be6eaa7f3ec93616995d6e2846282b87d89d",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 9
+    },
+    {
+      "path": "registry/requirements/shard-0003.json",
+      "blob_sha": "60536a28779201ce8520b0da917b968cc5839551",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 22
+    },
+    {
+      "path": "registry/requirements/shard-0004.json",
+      "blob_sha": "f560e2e2de6efead9db46a1a430531c582f40c14",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 24
+    },
+    {
+      "path": "registry/requirements/shard-0005.json",
+      "blob_sha": "16bf38685c74c354d76a1049dc6f3c5b7755d0f9",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 20
+    },
+    {
+      "path": "registry/requirements/shard-0006.json",
+      "blob_sha": "6a93d9b9977afc814f45319a5c1a9ae1e4c3ef2a",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 18
+    },
+    {
+      "path": "registry/requirements/shard-0007.json",
+      "blob_sha": "4775c740a5c934e8e6b44b22f5e6ed1bb7ece915",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 9
+    },
+    {
+      "path": "registry/requirements/shard-0008.json",
+      "blob_sha": "606a1ad7abb0b7ef6ad71b7217b4488d2292801f",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 25
+    },
+    {
+      "path": "registry/requirements/shard-0009.json",
+      "blob_sha": "9e424f37b20fee5e7d18b607bf2026eee531b4e1",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 25
+    },
+    {
+      "path": "registry/requirements/shard-0010.json",
+      "blob_sha": "f4fb59ba3a6cd9b8fec5bfa513aeb024663b8e59",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-GEN-09"
+      ],
+      "observations": 25
+    }
+  ],
+  "records": [
+    ["SCOPE-REC-001","blocker",0,"/recovery_blockers/0","source_bytes_recovered_canonical_published_candidate_mapped",null],
+    ["GEN-SCOPE-001","scope",0,"/scope_items/0","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-002","scope",0,"/scope_items/1","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-003","scope",0,"/scope_items/2","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-004","scope",0,"/scope_items/3","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-005","scope",0,"/scope_items/4","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-006","scope",0,"/scope_items/5","PARTIALLY_IMPLEMENTED","Genesis"],
+    ["GEN-SCOPE-007","scope",0,"/scope_items/6","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-008","scope",0,"/scope_items/7","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-009","scope",0,"/scope_items/8","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-010","scope",0,"/scope_items/9","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["GEN-SCOPE-011","scope",0,"/scope_items/10","PRESERVED_TARGET_NOT_VERIFIED","Genesis"],
+    ["PART-I","part",1,"/parts/0","NOT_IMPLEMENTED",null],
+    ["PART-II","part",1,"/parts/1","NOT_IMPLEMENTED",null],
+    ["PART-III","part",1,"/parts/2","NOT_IMPLEMENTED",null],
+    ["PART-IV","part",1,"/parts/3","NOT_IMPLEMENTED",null],
+    ["PART-V","part",1,"/parts/4","NOT_IMPLEMENTED",null],
+    ["PART-VI","part",1,"/parts/5","NOT_IMPLEMENTED",null],
+    ["PART-VII","part",1,"/parts/6","NOT_IMPLEMENTED",null],
+    ["PART-VIII","part",1,"/parts/7","NOT_IMPLEMENTED",null],
+    ["PART-IX","part",1,"/parts/8","NOT_IMPLEMENTED",null],
+    ["PART-X","part",1,"/parts/9","NOT_IMPLEMENTED",null],
+    ["PART-XI","part",1,"/parts/10","NOT_IMPLEMENTED",null],
+    ["PART-XII","part",1,"/parts/11","NOT_IMPLEMENTED",null],
+    ["ENG-01","engine",1,"/engines/0","PROPOSED",null],
+    ["ENG-02","engine",1,"/engines/1","PROPOSED",null],
+    ["ENG-03","engine",1,"/engines/2","PROPOSED",null],
+    ["ENG-04","engine",1,"/engines/3","PROPOSED",null],
+    ["ENG-05","engine",1,"/engines/4","PROPOSED",null],
+    ["ENG-06","engine",1,"/engines/5","PROPOSED",null],
+    ["ENG-07","engine",1,"/engines/6","PROPOSED",null],
+    ["ENG-08","engine",1,"/engines/7","PROPOSED",null],
+    ["ENG-09","engine",1,"/engines/8","PROPOSED",null],
+    ["ENG-10","engine",1,"/engines/9","PROPOSED",null],
+    ["ENG-11","engine",1,"/engines/10","PROPOSED",null],
+    ["ENG-12","engine",1,"/engines/11","PROPOSED",null],
+    ["ENG-13","engine",1,"/engines/12","PROPOSED",null],
+    ["ENG-14","engine",1,"/engines/13","PROPOSED",null],
+    ["ENG-15","engine",1,"/engines/14","PROPOSED",null],
+    ["ENG-16","engine",1,"/engines/15","PROPOSED",null],
+    ["ENG-17","engine",1,"/engines/16","PROPOSED",null],
+    ["P0","stream",1,"/streams/0",null,null],
+    ["P1","stream",1,"/streams/1",null,null],
+    ["P2","stream",1,"/streams/2",null,null],
+    ["P3","stream",1,"/streams/3",null,null],
+    ["P4","stream",1,"/streams/4",null,null],
+    ["P5","stream",1,"/streams/5",null,null],
+    ["P6","stream",1,"/streams/6",null,null],
+    ["P7","stream",1,"/streams/7",null,null],
+    ["P8","stream",1,"/streams/8",null,null],
+    ["P9","stream",1,"/streams/9",null,null],
+    ["BATCH-01","batch",1,"/batches/0","PUBLISHED",null],
+    ["BATCH-02","batch",1,"/batches/1","PUBLISHED",null],
+    ["BATCH-03","batch",1,"/batches/2","READY",null],
+    ["BATCH-04","batch",1,"/batches/3","PENDING",null],
+    ["BATCH-05","batch",1,"/batches/4","PENDING",null],
+    ["BATCH-06","batch",1,"/batches/5","PENDING",null],
+    ["BATCH-07","batch",1,"/batches/6","PENDING",null],
+    ["BATCH-08","batch",1,"/batches/7","PENDING",null],
+    ["MODEL-NONE","model",2,"/models/0","UNAVAILABLE",null],
+    ["GEN-REQ-0045-01","requirement",6,"/requirements/0","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-02","requirement",6,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-03","requirement",6,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-04","requirement",6,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-05","requirement",6,"/requirements/4","UNMAPPED","Genesis"],
+    ["GEN-REQ-0045-06","requirement",6,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-07","requirement",6,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-08","requirement",6,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-09","requirement",6,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-10","requirement",6,"/requirements/9","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-11","requirement",6,"/requirements/10","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-12","requirement",6,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-13","requirement",6,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-14","requirement",6,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-15","requirement",6,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-16","requirement",6,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-17","requirement",6,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-18","requirement",6,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-19","requirement",6,"/requirements/18","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-20","requirement",6,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0045-21","requirement",6,"/requirements/20","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0046-01","requirement",7,"/requirements/0","PARTIAL","Genesis"],
+    ["GEN-REQ-0046-02","requirement",7,"/requirements/1","PARTIAL","Genesis"],
+    ["GEN-REQ-0046-03","requirement",7,"/requirements/2","PARTIAL","Genesis"],
+    ["GEN-REQ-0046-04","requirement",7,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0046-05","requirement",7,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0046-06","requirement",7,"/requirements/5","PARTIAL","Genesis"],
+    ["GEN-REQ-0046-07","requirement",7,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0046-08","requirement",7,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0046-09","requirement",7,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-01","requirement",8,"/requirements/0","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-02","requirement",8,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-03","requirement",8,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-04","requirement",8,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-05","requirement",8,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-06","requirement",8,"/requirements/5","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-07","requirement",8,"/requirements/6","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-08","requirement",8,"/requirements/7","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-09","requirement",8,"/requirements/8","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-10","requirement",8,"/requirements/9","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-11","requirement",8,"/requirements/10","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-12","requirement",8,"/requirements/11","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-13","requirement",8,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-14","requirement",8,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-15","requirement",8,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-16","requirement",8,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-17","requirement",8,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-18","requirement",8,"/requirements/17","PARTIAL","Genesis"],
+    ["GEN-REQ-0051-19","requirement",8,"/requirements/18","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-20","requirement",8,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-21","requirement",8,"/requirements/20","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0051-22","requirement",8,"/requirements/21","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-01","requirement",9,"/requirements/0","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-02","requirement",9,"/requirements/1","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-03","requirement",9,"/requirements/2","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-04","requirement",9,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-05","requirement",9,"/requirements/4","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-06","requirement",9,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-07","requirement",9,"/requirements/6","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-08","requirement",9,"/requirements/7","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-09","requirement",9,"/requirements/8","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-10","requirement",9,"/requirements/9","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-11","requirement",9,"/requirements/10","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-12","requirement",9,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-13","requirement",9,"/requirements/12","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-14","requirement",9,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-15","requirement",9,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-16","requirement",9,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-17","requirement",9,"/requirements/16","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-18","requirement",9,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-19","requirement",9,"/requirements/18","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-20","requirement",9,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-21","requirement",9,"/requirements/20","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-22","requirement",9,"/requirements/21","PARTIAL","Genesis"],
+    ["GEN-REQ-0052-23","requirement",9,"/requirements/22","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0052-24","requirement",9,"/requirements/23","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-01","requirement",10,"/requirements/0","PARTIAL","Genesis"],
+    ["GEN-REQ-0053-02","requirement",10,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-03","requirement",10,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-04","requirement",10,"/requirements/3","PARTIAL","Genesis"],
+    ["GEN-REQ-0053-05","requirement",10,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-06","requirement",10,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-07","requirement",10,"/requirements/6","PARTIAL","Genesis"],
+    ["GEN-REQ-0053-08","requirement",10,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-09","requirement",10,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-10","requirement",10,"/requirements/9","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-11","requirement",10,"/requirements/10","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-12","requirement",10,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-13","requirement",10,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-14","requirement",10,"/requirements/13","PARTIAL","Genesis"],
+    ["GEN-REQ-0053-15","requirement",10,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-16","requirement",10,"/requirements/15","PARTIAL","Genesis"],
+    ["GEN-REQ-0053-17","requirement",10,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-18","requirement",10,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0053-19","requirement",10,"/requirements/18","PARTIAL","Genesis"],
+    ["GEN-REQ-0053-20","requirement",10,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-01","requirement",11,"/requirements/0","PARTIAL","Genesis"],
+    ["GEN-REQ-0058-02","requirement",11,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-03","requirement",11,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-04","requirement",11,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-05","requirement",11,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-06","requirement",11,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-07","requirement",11,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-08","requirement",11,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-09","requirement",11,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-10","requirement",11,"/requirements/9","PARTIAL","Genesis"],
+    ["GEN-REQ-0058-11","requirement",11,"/requirements/10","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-12","requirement",11,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-13","requirement",11,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-14","requirement",11,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-15","requirement",11,"/requirements/14","PARTIAL","Genesis"],
+    ["GEN-REQ-0058-16","requirement",11,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-17","requirement",11,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0058-18","requirement",11,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0062-01","requirement",12,"/requirements/0","PARTIAL","Genesis"],
+    ["GEN-REQ-0062-02","requirement",12,"/requirements/1","PARTIAL","Genesis"],
+    ["GEN-REQ-0062-03","requirement",12,"/requirements/2","PARTIAL","Genesis"],
+    ["GEN-REQ-0062-04","requirement",12,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0062-05","requirement",12,"/requirements/4","PARTIAL","Genesis"],
+    ["GEN-REQ-0062-06","requirement",12,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0062-07","requirement",12,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0062-08","requirement",12,"/requirements/7","PARTIAL","Genesis"],
+    ["GEN-REQ-0062-09","requirement",12,"/requirements/8","PARTIAL","Genesis"],
+    ["GEN-REQ-0047-01","requirement",13,"/requirements/0","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-02","requirement",13,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-03","requirement",13,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-04","requirement",13,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-05","requirement",13,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-06","requirement",13,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-07","requirement",13,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-08","requirement",13,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-09","requirement",13,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-10","requirement",13,"/requirements/9","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-11","requirement",13,"/requirements/10","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-12","requirement",13,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-13","requirement",13,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-14","requirement",13,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-15","requirement",13,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-16","requirement",13,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-17","requirement",13,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-18","requirement",13,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-19","requirement",13,"/requirements/18","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-20","requirement",13,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-21","requirement",13,"/requirements/20","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-22","requirement",13,"/requirements/21","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-23","requirement",13,"/requirements/22","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0047-24","requirement",13,"/requirements/23","UNMAPPED","Genesis"],
+    ["GEN-REQ-0047-25","requirement",13,"/requirements/24","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-01","requirement",14,"/requirements/0","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-02","requirement",14,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-03","requirement",14,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-04","requirement",14,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-05","requirement",14,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-06","requirement",14,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-07","requirement",14,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-08","requirement",14,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-09","requirement",14,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-10","requirement",14,"/requirements/9","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-11","requirement",14,"/requirements/10","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-12","requirement",14,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-13","requirement",14,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-14","requirement",14,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-15","requirement",14,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-16","requirement",14,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-17","requirement",14,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-18","requirement",14,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-19","requirement",14,"/requirements/18","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-20","requirement",14,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-21","requirement",14,"/requirements/20","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-22","requirement",14,"/requirements/21","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-23","requirement",14,"/requirements/22","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-24","requirement",14,"/requirements/23","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0048-25","requirement",14,"/requirements/24","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-01","requirement",15,"/requirements/0","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-02","requirement",15,"/requirements/1","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-03","requirement",15,"/requirements/2","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-04","requirement",15,"/requirements/3","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-05","requirement",15,"/requirements/4","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-06","requirement",15,"/requirements/5","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-07","requirement",15,"/requirements/6","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-08","requirement",15,"/requirements/7","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-09","requirement",15,"/requirements/8","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-10","requirement",15,"/requirements/9","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-11","requirement",15,"/requirements/10","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-12","requirement",15,"/requirements/11","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-13","requirement",15,"/requirements/12","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-14","requirement",15,"/requirements/13","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-15","requirement",15,"/requirements/14","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-16","requirement",15,"/requirements/15","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-17","requirement",15,"/requirements/16","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-18","requirement",15,"/requirements/17","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-19","requirement",15,"/requirements/18","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-20","requirement",15,"/requirements/19","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-21","requirement",15,"/requirements/20","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-22","requirement",15,"/requirements/21","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-23","requirement",15,"/requirements/22","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-24","requirement",15,"/requirements/23","UNKNOWN_UNAUDITED","Genesis"],
+    ["GEN-REQ-0049-25","requirement",15,"/requirements/24","UNKNOWN_UNAUDITED","Genesis"]
+  ],
+  "directory_inventory": [
+    {
+      "path": "registry/requirements",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "registry/requirements/manifest.json",
+          "kind": "file",
+          "blob_or_tree_sha": "25190deec7e745dc9d7647d75bd00343fdbfd97d",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0001.json",
+          "kind": "file",
+          "blob_or_tree_sha": "6a8cf27a60c01d0c41b10adb9ec0e2e48505e282",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0002.json",
+          "kind": "file",
+          "blob_or_tree_sha": "b684be6eaa7f3ec93616995d6e2846282b87d89d",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0003.json",
+          "kind": "file",
+          "blob_or_tree_sha": "60536a28779201ce8520b0da917b968cc5839551",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0004.json",
+          "kind": "file",
+          "blob_or_tree_sha": "f560e2e2de6efead9db46a1a430531c582f40c14",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0005.json",
+          "kind": "file",
+          "blob_or_tree_sha": "16bf38685c74c354d76a1049dc6f3c5b7755d0f9",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0006.json",
+          "kind": "file",
+          "blob_or_tree_sha": "6a93d9b9977afc814f45319a5c1a9ae1e4c3ef2a",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0007.json",
+          "kind": "file",
+          "blob_or_tree_sha": "4775c740a5c934e8e6b44b22f5e6ed1bb7ece915",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0008.json",
+          "kind": "file",
+          "blob_or_tree_sha": "606a1ad7abb0b7ef6ad71b7217b4488d2292801f",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0009.json",
+          "kind": "file",
+          "blob_or_tree_sha": "9e424f37b20fee5e7d18b607bf2026eee531b4e1",
+          "size_bytes": null
+        },
+        {
+          "path": "registry/requirements/shard-0010.json",
+          "kind": "file",
+          "blob_or_tree_sha": "f4fb59ba3a6cd9b8fec5bfa513aeb024663b8e59",
+          "size_bytes": null
+        }
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "path": "registry/requirements/",
+      "status": "not fully read; directory or other candidate source"
+    }
+  ],
+  "continuation": [
+    "Consult original record and its current revision before implementation; source assertions are not current acceptance.",
+    "Use repo identity plus record kind plus original ID; retain each source observation and reconcile equivalent IDs or conflicts with a reviewer.",
+    "Select existing HMP milestone and exact canonical source ID; check open PRs, claims and owner gates before working.",
+    "Record actual attempts, test results, failures, skips, and exact revision separately in the reviewed evidence history."
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "hive.portfolio-source-map/v1",
+  "project_id": "BC",
+  "repository": "jayprophit/3D-Blockchain",
+  "github_repository_id": "1517557486",
+  "source_revision": "7e66ab0d285d52df65ba88dcaac80176ea1d71bf",
+  "default_branch": "main",
+  "reference_date": "2027-01-01",
+  "purpose": "Read-only reconciliation inventory; no runtime authority, completion or independent acceptance. Use source and locator to retrieve original requirement/evidence. Source state is an unverified source assertion.",
+  "milestone_ids": [
+    "HMP-BC-01",
+    "HMP-BC-02",
+    "HMP-BC-03",
+    "HMP-BC-04",
+    "HMP-BC-05",
+    "HMP-BC-06",
+    "HMP-BC-07",
+    "HMP-BC-08",
+    "HMP-BC-09"
+  ],
+  "source_mapping": "Provisional broad source-level milestone groups only; atomic semantic equivalence and approval remain unassessed.",
+  "row_fields": [
+    "source_id",
+    "record_kind",
+    "source_index_zero_based",
+    "locator",
+    "reported_source_state",
+    "reported_owner"
+  ],
+  "counts": {
+    "source_files": 5,
+    "available_source_files": 5,
+    "observations": 19,
+    "distinct_kind_and_id": 19,
+    "repeated_kind_and_id": 0,
+    "by_kind": {
+      "roadmap-phase": 19
+    }
+  },
+  "sources": [
+    {
+      "path": "docs/ROADMAP.md",
+      "blob_sha": "d68a217dda2355c98c696daaee9016e6282f5da6",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-BC-01",
+        "HMP-BC-02",
+        "HMP-BC-03",
+        "HMP-BC-04",
+        "HMP-BC-05",
+        "HMP-BC-06",
+        "HMP-BC-07",
+        "HMP-BC-08",
+        "HMP-BC-09"
+      ],
+      "observations": 19
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "a3f4f2a3719c3ff6d8fbc9a9cd21c3917290ba39",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-BC-01",
+        "HMP-BC-08",
+        "HMP-BC-09"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "docs/specifications/GENESIS_MASTER_SPEC.md",
+      "blob_sha": "e55ed496e7d800195e94379289d43fcc86473430",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-BC-01",
+        "HMP-BC-08"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "docs/architecture/3DPLUS_MYCELIUM_SPEC.md",
+      "blob_sha": "a93eadf1ecacd546a2ef2988735aaca89d1d53d7",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-BC-01",
+        "HMP-BC-02",
+        "HMP-BC-04",
+        "HMP-BC-05"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "evidence/ci-report.json",
+      "blob_sha": "2d9072f48542119219f57ede55ae8df0308dd357",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-BC-08",
+        "HMP-BC-09"
+      ],
+      "observations": 0,
+      "note": "Source CI report is historical evidence; no tests rerun in this import."
+    }
+  ],
+  "records": [
+    ["0","roadmap-phase",0,"line:7","reported prototype or done",null],
+    ["1","roadmap-phase",0,"line:8","reported prototype or done",null],
+    ["2","roadmap-phase",0,"line:9","reported partial",null],
+    ["3","roadmap-phase",0,"line:10","reported partial",null],
+    ["4","roadmap-phase",0,"line:11","reported pending",null],
+    ["5","roadmap-phase",0,"line:12","reported partial",null],
+    ["6","roadmap-phase",0,"line:13","reported prototype or done",null],
+    ["7","roadmap-phase",0,"line:14","reported prototype or done",null],
+    ["8","roadmap-phase",0,"line:15","reported pending",null],
+    ["9","roadmap-phase",0,"line:16","reported prototype or done",null],
+    ["10","roadmap-phase",0,"line:17","reported prototype or done",null],
+    ["11","roadmap-phase",0,"line:18","reported pending",null],
+    ["12","roadmap-phase",0,"line:19","reported pending",null],
+    ["13","roadmap-phase",0,"line:20","reported prototype or done",null],
+    ["14","roadmap-phase",0,"line:21","reported pending",null],
+    ["15","roadmap-phase",0,"line:22","reported partial",null],
+    ["16","roadmap-phase",0,"line:23","reported pending",null],
+    ["17","roadmap-phase",0,"line:24","reported partial",null],
+    ["18","roadmap-phase",0,"line:25","reported pending",null]
+  ],
+  "directory_inventory": [
+    {
+      "path": "docs/specifications",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "docs/specifications/GENESIS_MASTER_SPEC.md",
+          "kind": "file",
+          "blob_or_tree_sha": "e55ed496e7d800195e94379289d43fcc86473430",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "docs/architecture",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "docs/architecture/3DPLUS_MYCELIUM_SPEC.md",
+          "kind": "file",
+          "blob_or_tree_sha": "a93eadf1ecacd546a2ef2988735aaca89d1d53d7",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/architecture/3D_Blockchain_Design_Overview.md",
+          "kind": "file",
+          "blob_or_tree_sha": "85cb4d250634a8ac07a08ce9b7bb6d750cad645f",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/architecture/LAYER_MODEL_24.md",
+          "kind": "file",
+          "blob_or_tree_sha": "9a70b399476aac55821bf266b558dabcf8374181",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/architecture/LAYER_MODEL_48.md",
+          "kind": "file",
+          "blob_or_tree_sha": "72b68c88bfe6047a1ea080b305147ac1abfd8ae7",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/architecture/MULTIDIMENSIONAL_LEDGER_SPEC.md",
+          "kind": "file",
+          "blob_or_tree_sha": "14677bf633fdef87331243a85b0bc7cef4f23668",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/architecture/RECURSIVE_BLOCK_SPEC.md",
+          "kind": "file",
+          "blob_or_tree_sha": "076b071583d4b97332ce0480c1183e544cb58d30",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "evidence",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "evidence/ci-report.json",
+          "kind": "file",
+          "blob_or_tree_sha": "2d9072f48542119219f57ede55ae8df0308dd357",
+          "size_bytes": null
+        }
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "path": "docs/architecture/",
+      "status": "not fully read; directory or other candidate source"
+    },
+    {
+      "path": "docs/specifications/",
+      "status": "not fully read; directory or other candidate source"
+    },
+    {
+      "path": "evidence/",
+      "status": "not fully read; directory or other candidate source"
+    }
+  ],
+  "continuation": [
+    "Consult original record and its current revision before implementation; source assertions are not current acceptance.",
+    "Use repo identity plus record kind plus original ID; retain each source observation and reconcile equivalent IDs or conflicts with a reviewer.",
+    "Select existing HMP milestone and exact canonical source ID; check open PRs, claims and owner gates before working.",
+    "Record actual attempts, test results, failures, skips, and exact revision separately in the reviewed evidence history."
+  ]
+}

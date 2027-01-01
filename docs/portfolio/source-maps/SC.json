@@ -1,0 +1,255 @@
+{
+  "schema": "hive.portfolio-source-map/v1",
+  "project_id": "SC",
+  "repository": "jayprophit/ai-supply-chain",
+  "github_repository_id": "1517567962",
+  "source_revision": "72f670c6949cb6830855721925c016b1fbe6be2d",
+  "default_branch": "main",
+  "reference_date": "2027-01-01",
+  "purpose": "Read-only reconciliation inventory; no runtime authority, completion or independent acceptance. Use source and locator to retrieve original requirement/evidence. Source state is an unverified source assertion.",
+  "milestone_ids": [
+    "HMP-SC-01",
+    "HMP-SC-02",
+    "HMP-SC-03",
+    "HMP-SC-04",
+    "HMP-SC-05",
+    "HMP-SC-06",
+    "HMP-SC-07",
+    "HMP-SC-08",
+    "HMP-SC-09"
+  ],
+  "source_mapping": "Provisional broad source-level milestone groups only; atomic semantic equivalence and approval remain unassessed.",
+  "row_fields": [
+    "source_id",
+    "record_kind",
+    "source_index_zero_based",
+    "locator",
+    "reported_source_state",
+    "reported_owner"
+  ],
+  "counts": {
+    "source_files": 4,
+    "available_source_files": 4,
+    "observations": 25,
+    "distinct_kind_and_id": 25,
+    "repeated_kind_and_id": 0,
+    "by_kind": {
+      "owner-decision": 5,
+      "source-section": 20
+    }
+  },
+  "sources": [
+    {
+      "path": "docs/OWNER_DECISIONS.md",
+      "blob_sha": "36874e8e428e6723c69c20d8988138fe5e3d2b2a",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-SC-01",
+        "HMP-SC-09"
+      ],
+      "observations": 5
+    },
+    {
+      "path": "docs/PUBLIC_REPORT.md",
+      "blob_sha": "9490823e5731dc181f3f989872bf8c10bafddb08",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-SC-01",
+        "HMP-SC-02",
+        "HMP-SC-03",
+        "HMP-SC-04",
+        "HMP-SC-05",
+        "HMP-SC-06",
+        "HMP-SC-07",
+        "HMP-SC-08",
+        "HMP-SC-09"
+      ],
+      "observations": 20
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "5c2ed0d12bd9ef11697437a80e4c0d95f8044ba7",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-SC-01",
+        "HMP-SC-05",
+        "HMP-SC-07",
+        "HMP-SC-09"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "backend/ascm/api.py",
+      "blob_sha": "10c0e1d725c30a33c80bee412615d521fa7acb09",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-SC-05"
+      ],
+      "observations": 0,
+      "note": "API implementation inspected as a source reference, not a complete requirements registry."
+    }
+  ],
+  "records": [
+    ["OD-001","owner-decision",0,"line:5","PENDING — owner decision required",null],
+    ["OD-002","owner-decision",0,"line:6","Controlled by policy `allow_external_listings` (default false)",null],
+    ["OD-003","owner-decision",0,"line:7","Not implemented — refunds are recorded (`refund_execution = recorded_not_paid`), never paid",null],
+    ["OD-004","owner-decision",0,"line:8","Not configured",null],
+    ["OD-005","owner-decision",0,"line:9","Not deployed",null],
+    ["1","source-section",1,"line:30",null,null],
+    ["2","source-section",1,"line:49",null,null],
+    ["3","source-section",1,"line:86",null,null],
+    ["3.1","source-section",1,"line:88",null,null],
+    ["3.2","source-section",1,"line:95",null,null],
+    ["3.3","source-section",1,"line:108",null,null],
+    ["3.4","source-section",1,"line:112",null,null],
+    ["3.5","source-section",1,"line:118",null,null],
+    ["3.7","source-section",1,"line:122",null,null],
+    ["3.8","source-section",1,"line:129",null,null],
+    ["3.9","source-section",1,"line:133",null,null],
+    ["3.10","source-section",1,"line:137",null,null],
+    ["3.11","source-section",1,"line:141",null,null],
+    ["3.6","source-section",1,"line:145",null,null],
+    ["4","source-section",1,"line:151",null,null],
+    ["5","source-section",1,"line:174",null,null],
+    ["6","source-section",1,"line:186",null,null],
+    ["7","source-section",1,"line:199",null,null],
+    ["8","source-section",1,"line:222",null,null],
+    ["9","source-section",1,"line:237",null,null]
+  ],
+  "directory_inventory": [
+    {
+      "path": "backend",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "backend/ascm",
+          "kind": "dir",
+          "blob_or_tree_sha": "2f5f9e4dd83b7ea05178c4fe414d484808899f91",
+          "size_bytes": null
+        },
+        {
+          "path": "backend/run.py",
+          "kind": "file",
+          "blob_or_tree_sha": "15420376d910196c8b6075edf19f4eda95b5d1e3",
+          "size_bytes": null
+        },
+        {
+          "path": "backend/tests",
+          "kind": "dir",
+          "blob_or_tree_sha": "2649e99dc27dace5b90f6a5db1ffa1f9821f733d",
+          "size_bytes": null
+        },
+        {
+          "path": "backend/tools",
+          "kind": "dir",
+          "blob_or_tree_sha": "f33bb41082a2821bade83150bee36b06d6578040",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "docs",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "docs/OWNER_DECISIONS.md",
+          "kind": "file",
+          "blob_or_tree_sha": "36874e8e428e6723c69c20d8988138fe5e3d2b2a",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/PUBLIC_REPORT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "9490823e5731dc181f3f989872bf8c10bafddb08",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "backend/ascm",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "backend/ascm/__init__.py",
+          "kind": "file",
+          "blob_or_tree_sha": "13bd89d4e2a817b6e743aefc3608bc788703575f",
+          "size_bytes": 213
+        },
+        {
+          "path": "backend/ascm/api.py",
+          "kind": "file",
+          "blob_or_tree_sha": "10c0e1d725c30a33c80bee412615d521fa7acb09",
+          "size_bytes": 20571
+        },
+        {
+          "path": "backend/ascm/commerce.py",
+          "kind": "file",
+          "blob_or_tree_sha": "81531d89a6f7b41238ad8b17ace65544083473b4",
+          "size_bytes": 147714
+        },
+        {
+          "path": "backend/ascm/db.py",
+          "kind": "file",
+          "blob_or_tree_sha": "9ea9ce06662a2cf9ebe3a948f4faa94b38c8bcd7",
+          "size_bytes": 19357
+        },
+        {
+          "path": "backend/ascm/engines.py",
+          "kind": "file",
+          "blob_or_tree_sha": "141b78d66989d50ed5c404de3dfc87a9a39be754",
+          "size_bytes": 43483
+        },
+        {
+          "path": "backend/ascm/errors.py",
+          "kind": "file",
+          "blob_or_tree_sha": "28c44f5b6b2432671e2d5e89557d6d846215cfb2",
+          "size_bytes": 231
+        },
+        {
+          "path": "backend/ascm/geo.py",
+          "kind": "file",
+          "blob_or_tree_sha": "47a6a026fdb1079c6a77dcb5f9c94a86e89dda51",
+          "size_bytes": 505
+        },
+        {
+          "path": "backend/ascm/seed.py",
+          "kind": "file",
+          "blob_or_tree_sha": "196e69d06ac01f22e89b8bd14f9e64ba0a2947d1",
+          "size_bytes": 47345
+        },
+        {
+          "path": "backend/ascm/seed_commerce.py",
+          "kind": "file",
+          "blob_or_tree_sha": "9752792f03d1a6ebdb1b7ee6797e46578a6e415d",
+          "size_bytes": 46315
+        },
+        {
+          "path": "backend/ascm/service.py",
+          "kind": "file",
+          "blob_or_tree_sha": "1aa0614b5200911571c6ced9c39b91d51bf01d46",
+          "size_bytes": 91879
+        }
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "path": "backend/",
+      "status": "not fully read; directory or other candidate source"
+    },
+    {
+      "path": "frontend/",
+      "status": "not fully read; directory or other candidate source"
+    },
+    {
+      "path": "backend/ and frontend/",
+      "status": "No complete atomic requirement registry extracted; reconcile report sections, routes and tests."
+    }
+  ],
+  "continuation": [
+    "Consult original record and its current revision before implementation; source assertions are not current acceptance.",
+    "Use repo identity plus record kind plus original ID; retain each source observation and reconcile equivalent IDs or conflicts with a reviewer.",
+    "Select existing HMP milestone and exact canonical source ID; check open PRs, claims and owner gates before working.",
+    "Record actual attempts, test results, failures, skips, and exact revision separately in the reviewed evidence history."
+  ]
+}
