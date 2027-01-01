@@ -21,7 +21,7 @@ def run_event(repo, run):
     outcome = "PENDING" if run.get("status") != "completed" else CONCLUSION.get(conclusion, "ERROR")
     rid = run.get("id"); ts = run.get("updated_at") or run.get("created_at")
     payload = dict(repository=repo, outcome=outcome,
-        expected="GitHub Actions workflow qualification", actual="status=%s conclusion=%s" % (run.get("status"), conclusion,
+        expected="GitHub Actions workflow qualification", actual="status=%s conclusion=%s" % (run.get("status"), conclusion),
         environment={"provider":"github_actions","event":run.get("event"),"branch":run.get("head_branch")},
         evidence={"workflow_id":rid,"workflow_name":run.get("name"),"run_attempt":run.get("run_attempt"),"html_url":run.get("html_url"),"created_at":run.get("created_at"),"updated_at":run.get("updated_at")},
         verification="remotely_verified", commit_sha=run.get("head_sha"), branch=run.get("head_branch"),
