@@ -5,11 +5,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      macos:
-        description: 'Also run the macOS smoke job (hosted macOS runners are capacity-limited)'
-        type: boolean
-        default: false
 
 jobs:
   verify:
@@ -71,17 +66,38 @@ jobs:
           print('all committed JSON parses')
           PY
 
-
-  cross-platform-smoke:
-    name: cross-OS smoke (${{ matrix.os }})
+  cross-platform-qualification:
+    name: native qualification (${{ matrix.label }})
     strategy:
       fail-fast: false
       matrix:
-        # Linux and Windows hosted runners are reliable. macOS hosted runners
-        # have been cancelled repeatedly for lack of capacity, so macOS runs
-        # in the opt-in macos-smoke job below instead of gating main.
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+        include:
+          - label: linux-x64
+            runner: ubuntu-latest
+            expected_os: Linux
+            expected_arch: x86_64
+            shell: bash
+          - label: linux-arm64
+            runner: ubuntu-24.04-arm
+            expected_os: Linux
+            expected_arch: aarch64
+            shell: bash
+          - label: windows-x64
+            runner: windows-latest
+            expected_os: Windows
+            expected_arch: AMD64
+            shell: bash
+          - label: macos-intel-x64
+            runner: macos-15-intel
+            expected_os: Darwin
+            expected_arch: x86_64
+            shell: bash
+          - label: macos-apple-silicon-arm64
+            runner: macos-14
+            expected_os: Darwin
+            expected_arch: arm64
+            shell: bash
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
 
@@ -89,17 +105,53 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Compile scripts
-        run: python -m compileall -q scripts
+      - name: Verify runner OS and CPU architecture
+        shell: ${{ matrix.shell }}
+        env:
+          EXPECTED_OS: ${{ matrix.expected_os }}
+          EXPECTED_ARCH: ${{ matrix.expected_arch }}
+        run: |
+          python - <<'PY'
+          import os, platform
+          actual_os = platform.system()
+          actual_arch = platform.machine()
+          expected_os = os.environ["EXPECTED_OS"]
+          expected_arch = os.environ["EXPECTED_ARCH"]
+          print(f"runner OS={actual_os} arch={actual_arch} expected OS={expected_os} arch={expected_arch}")
+          assert actual_os == expected_os, (actual_os, expected_os)
+          assert actual_arch == expected_arch, (actual_arch, expected_arch)
+          PY
 
-      - name: Multi-process budget qualification (HM-F028, ${{ matrix.os }})
-        run: python -m unittest discover -s tests -p test_p1_hosted.py -v
+      - name: Install established crypto provider and compile
+        shell: ${{ matrix.shell }}
+        run: |
+          python -m pip install cryptography
+          python -m compileall -q scripts hive_app tests
+
+      - name: Run full repository and federation regression suites
+        shell: ${{ matrix.shell }}
+        run: |
+          python - <<'PY'
+          import sys
+          import unittest
+          loader = unittest.TestLoader()
+          suite = loader.discover('tests', pattern='test_*.py')
+          suite.addTests(loader.discover('federation/tests', pattern='test_*.py'))
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          skipped = len(result.skipped)
+          failed = len(result.failures)
+          errors = len(result.errors)
+          passed = result.testsRun - skipped - failed - errors
+          print(f"QUALIFICATION_SUMMARY tests={result.testsRun} passed={passed} skipped={skipped} failures={failed} errors={errors}")
+          sys.exit(0 if result.wasSuccessful() else 1)
+          PY
 
       - name: Bootstrap dry run (per-OS path resolution)
+        shell: ${{ matrix.shell }}
         run: python scripts/bootstrap.py
 
       - name: Bootstrap apply with an isolated temp HOME
-        shell: bash
+        shell: ${{ matrix.shell }}
         run: |
           set -e
           export HOME="$RUNNER_TEMP/hive-home" USERPROFILE="$RUNNER_TEMP/hive-home"
@@ -116,55 +168,7 @@ jobs:
           PY
 
       - name: Doctor JSON smoke (reports the OS; missing tools are expected on CI)
-        shell: bash
-        run: |
-          set -e
-          python scripts/doctor.py --json > doctor.json || true
-          python - <<'PY'
-          import json
-          d = json.load(open("doctor.json", encoding="utf-8"))
-          assert d.get("platform"), "no platform reported"
-          results = {r["name"]: r["status"] for r in d.get("results", [])}
-          assert results.get("platform") == "pass", results.get("platform")
-          assert results.get("python") == "pass", results.get("python")
-          print("doctor OK on", d["platform"], "| summary", d["summary"])
-          PY
-
-  macos-smoke:
-    name: cross-OS smoke (macos-latest, opt-in)
-    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.macos == 'true' }}
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-
-      - name: Compile scripts
-        run: python -m compileall -q scripts
-
-      - name: Bootstrap dry run (per-OS path resolution)
-        run: python scripts/bootstrap.py
-
-      - name: Bootstrap apply with an isolated temp HOME
-        shell: bash
-        run: |
-          set -e
-          export HOME="$RUNNER_TEMP/hive-home"
-          export XDG_CONFIG_HOME="$RUNNER_TEMP/hive-config" XDG_DATA_HOME="$RUNNER_TEMP/hive-data"
-          mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
-          python scripts/bootstrap.py --apply --scaffold-vault
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          root = Path(os.environ["HOME"])
-          print("HOME:", root)
-          print("vault in home:", (root / "obsidian-vault").is_dir())
-          PY
-
-      - name: Doctor JSON smoke (reports the OS; missing tools are expected on CI)
-        shell: bash
+        shell: ${{ matrix.shell }}
         run: |
           set -e
           python scripts/doctor.py --json > doctor.json || true
