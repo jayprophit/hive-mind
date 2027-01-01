@@ -62,6 +62,10 @@ class Outbox:
             self._db.execute("""CREATE TABLE IF NOT EXISTS outbox_transfers(
                 id INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT NOT NULL, status TEXT NOT NULL,
                 error TEXT, attempt INTEGER NOT NULL, timestamp TEXT NOT NULL)""")
+            self._db.execute("""CREATE TRIGGER IF NOT EXISTS outbox_transfers_no_update BEFORE UPDATE ON outbox_transfers
+                BEGIN SELECT RAISE(ABORT,'append-only transfer history'); END""")
+            self._db.execute("""CREATE TRIGGER IF NOT EXISTS outbox_transfers_no_delete BEFORE DELETE ON outbox_transfers
+                BEGIN SELECT RAISE(ABORT,'append-only transfer history'); END""")
             self._db.execute("COMMIT")
         except Exception:
             if self._db is not None: self._db.close()
@@ -158,7 +162,11 @@ class IngestionService:
             self._db.execute("BEGIN IMMEDIATE")
             self._db.execute("""CREATE TABLE IF NOT EXISTS sync_ledger(
                 event_id TEXT PRIMARY KEY, project_id TEXT NOT NULL, status TEXT NOT NULL,
-                result_id TEXT, error TEXT, received_at TEXT NOT NULL, updated_at TEXT NOT NULL)""")
+                result_id TEXT, error TEXT, received_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+                payload_hash TEXT)""")
+            cols = {r[1] for r in self._db.execute("PRAGMA table_info(sync_ledger)")}
+            if "payload_hash" not in cols:
+                self._db.execute("ALTER TABLE sync_ledger ADD COLUMN payload_hash TEXT")
             self._db.execute("COMMIT")
         except Exception:
             if self._db is not None: self._db.close()
@@ -168,17 +176,20 @@ class IngestionService:
     def ingest(self, event):
         validate_event(event)
         now = _ts()
-        row = self._db.execute("SELECT status,result_id FROM sync_ledger WHERE event_id=?", (event["event_id"],)).fetchone()
+        payload_hash = hashlib.sha256(json.dumps(_redact(event), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        row = self._db.execute("SELECT status,result_id,payload_hash FROM sync_ledger WHERE event_id=?", (event["event_id"],)).fetchone()
+        if row and row[2] is not None and row[2] != payload_hash:
+            raise EvidenceSyncError("duplicate event_id with different payload")
         if row and row[0] == "received":
             return {"ok": True, "duplicate": True, "event_id": event["event_id"], "result_id": row[1]}
         # A failed transfer may be retried; received events are immutable.
         self._db.execute("BEGIN IMMEDIATE")
         try:
             if row is None:
-                self._db.execute("INSERT INTO sync_ledger(event_id,project_id,status,result_id,error,received_at,updated_at) VALUES(?,?,'pending',NULL,NULL,?,?)",
-                                 (event["event_id"], event["project_id"], now, now))
+                self._db.execute("INSERT INTO sync_ledger(event_id,project_id,status,result_id,error,received_at,updated_at,payload_hash) VALUES(?,?,'pending',NULL,NULL,?,?,?)",
+                                 (event["event_id"], event["project_id"], now, now, payload_hash))
             else:
-                self._db.execute("UPDATE sync_ledger SET status='pending',error=NULL,updated_at=? WHERE event_id=?", (now, event["event_id"]))
+                self._db.execute("UPDATE sync_ledger SET status='pending',error=NULL,updated_at=>,payload_hash=? WHERE event_id=?", (now, payload_hash, event["event_id"]))
             self._db.execute("COMMIT")
         except Exception:
             self._db.execute("ROLLBACK"); raise
@@ -193,7 +204,8 @@ class IngestionService:
                 rec = {"result_id": existing["result_id"]}
             else:
                 payload["result_id"] = deterministic_id
-                payload["deduplicate"] = True
+                payload["fingerprint"] = "EVTFP:" + event["event_id"]
+                payload["deduplicate"] = False
                 try:
                     rec = self.registry.record(**payload)
                 except sqlite3.IntegrityError:
@@ -211,7 +223,7 @@ class IngestionService:
         except Exception as exc:
             con = self._db; con.execute("BEGIN IMMEDIATE")
             try:
-                con.execute("UPDATE sync_ledger SET status='failed',error=?,updated_at=? WHERE event_id=?",
+                con.execute("UPDATE sync_ledger SET status='failed',error=>,updated_at=? WHERE event_id=?",
                             (_redact(str(exc)), _ts(), event["event_id"]))
                 con.execute("COMMIT")
             except Exception:
