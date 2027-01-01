@@ -128,8 +128,10 @@
               "mocked",
               "static_analysis",
               "synthetic",
-              "not_run"
-            ]
+              "not_run",
+              "reported_ci"
+            ],
+            "description": "reported_ci means retrieved hosted CI metadata, not direct execution or native platform qualification"
           },
           "revision": {
             "anyOf": [

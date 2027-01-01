@@ -106,3 +106,7 @@ python3 scripts/portfolio_record_audit.py docs/PORTFOLIO-WORK-RECORD.example.jso
 ```
 
 The auditor consumes explicitly supplied record files, counts identical replays once, refuses conflicting snapshots and different IDs for the same repository/requirement/scope, validates retry links, and retains every outcome. Synthetic and non-synthetic outcomes are reported separately; structural validation does not prove evidence or acceptance. No record is modified. The optional dependency is not required for the existing stdlib runtime; skipped tests do not qualify the pilot. Live persistence and dashboard/communication projections remain separate integration work.
+
+## Hosted CI observations
+
+`reported_ci` records the conclusion retrieved from a hosted workflow at an exact revision, not direct reproduction or native platform coverage. Use its original run identity and evidence reference; do not infer independent acceptance, release readiness, or current-base compatibility. Preserve local merge analysis separately as `static_analysis` and use distinct attempt IDs for blocked and conflicting results. Provisional observations keyed by repository/PR must be reconciled with existing requirement IDs before they contribute to completion accounting. Do not publish private diagnostic logs or credential-bearing material.
