@@ -22,6 +22,12 @@ class RecordAuditTests(unittest.TestCase):
         self.assertEqual(report["non_synthetic_outcomes"], {})
         self.assertFalse(report["qualification_claimed"])
 
+    def test_reported_ci_is_separate_from_native_qualification(self):
+        self.record["attempts"]["example-002"]["mode"] = "reported_ci"
+        report = audit([self.record])
+        self.assertEqual(report["modes"], {"reported_ci": 1, "synthetic": 1})
+        self.assertFalse(report["qualification_claimed"])
+
     def test_identical_replay_counted_once(self):
         report = audit([self.record, copy.deepcopy(self.record)])
         self.assertEqual(report["records"], 1)
