@@ -105,16 +105,33 @@ class AuthorityLifecycleTests(unittest.TestCase):
         self.assertEqual(s["revoked_at"], 15)
 
     def test_legacy_zero_expiry_revocation_is_migrated_and_preserved(self):
-        self.store.close()
-        con = sqlite3.connect(self.path)
-        con.execute("CREATE TABLE IF NOT EXISTS authority_nonces(nonce TEXT PRIMARY KEY, status TEXT NOT NULL, task_id TEXT NOT NULL, worker_id TEXT NOT NULL, expires_at REAL NOT NULL, reason TEXT NOT NULL DEFAULT '', consumed_at REAL)")
+        legacy_path = str(Path(self.td.name) / "legacy.sqlite3")
+        con = sqlite3.connect(legacy_path)
+        con.execute("CREATE TABLE authority_nonces(nonce TEXT PRIMARY KEY, status TEXT NOT NULL, task_id TEXT NOT NULL, worker_id TEXT NOT NULL, expires_at REAL NOT NULL, reason TEXT NOT NULL DEFAULT '', consumed_at REAL)")
         con.execute("INSERT INTO authority_nonces(nonce,status,task_id,worker_id,expires_at,reason,consumed_at) VALUES('legacy','revoked','','',0,'legacy block',NULL)")
         con.commit(); con.close()
-        self.store = AuthorityStore(self.path)
-        self.assertEqual(self.store.purge_expired(500), 0)
-        s = self.store.status("legacy")
-        self.assertEqual(s["status"], "revoked")
-        self.assertEqual(s["reason"], "legacy block")
+        legacy = AuthorityStore(legacy_path)
+        try:
+            cols = {r[1] for r in legacy._db.execute("PRAGMA table_info(authority_nonces)")}
+            self.assertIn("revoked_at", cols)
+            self.assertEqual(legacy.purge_expired(500), 0)
+            st = legacy.status("legacy")
+            self.assertEqual(st["status"], "revoked")
+            self.assertEqual(st["reason"], "legacy block")
+        finally:
+            legacy.close()
+
+    def test_init_failure_closes_connection_directly(self):
+        from unittest import mock
+        class FakeCon:
+            def __init__(self): self.closed = False
+            def execute(self, *a, **k): raise sqlite3.OperationalError("init failure")
+            def close(self): self.closed = True
+        fake = FakeCon()
+        with mock.patch("core.authority_store.sqlite3.connect", return_value=fake):
+            with self.assertRaises(sqlite3.OperationalError):
+                AuthorityStore("ignored.sqlite3")
+        self.assertTrue(fake.closed)
 
     def test_concurrent_consumption_allows_only_one_winner(self):
         import threading
