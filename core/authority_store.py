@@ -21,6 +21,7 @@ class AuthorityStore:
             cols = {r[1] for r in self._db.execute("PRAGMA table_info(authority_nonces)")}
             if "revoked_at" not in cols:
                 self._db.execute("ALTER TABLE authority_nonces ADD COLUMN revoked_at REAL")
+            self._db.execute("UPDATE authority_nonces SET expires_at=-1 WHERE status='revoked' AND expires_at=0")
             self._db.execute("COMMIT")
         except Exception:
             if self._db is not None:
