@@ -1,14 +1,15 @@
 """Integrate signed authority and atomic reservations with unified preflight."""
 from __future__ import annotations
 from .authority_policy import AuthorityError, ReservationLedger, TrustedPolicy
+from .authority_store import AuthorityStoreError
 from .resource_preflight import PreflightError, unified_preflight
 
 
 def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
-                         ledger: ReservationLedger | None = None, memory_bytes=None,
-                         cpu_count=None, cloud_entries=(), workers=(), now=None,
-                         heartbeat_ttl_seconds=120):
-    """Run resource preflight, cryptographically verify task authority, then reserve atomically."""
+                         authority_store=None, ledger: ReservationLedger | None = None,
+                         memory_bytes=None, cpu_count=None, cloud_entries=(),
+                         workers=(), now=None, heartbeat_ttl_seconds=120):
+    """Run resource preflight, verify authority, optionally consume nonce, then reserve."""
     if not isinstance(request, dict):
         raise PreflightError("request must be object")
     if not isinstance(policy, TrustedPolicy):
@@ -25,8 +26,19 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                     "execute_allowed": False, "authority_verified": False,
                     "checks": [], "reasons": ["signed authority required"],
                     "authorised_preflight": True, "reservation": None}
-        policy.verify(authority, repository=repository, task_id=task_id,
-                      operation=operation, worker_id=worker_id, now=now)
+        if authority_store is not None:
+            try:
+                authority_store.consume(authority, policy=policy, repository=repository,
+                                         task_id=task_id, operation=operation,
+                                         worker_id=worker_id, now=now)
+            except (AuthorityError, AuthorityStoreError) as exc:
+                return {"schema": "hive.preflight/v1", "allowed": False, "decision": "deny",
+                        "execute_allowed": False, "authority_verified": False,
+                        "checks": [], "reasons": ["authority rejected: %s" % exc],
+                        "authorised_preflight": True, "reservation": None}
+        else:
+            policy.verify(authority, repository=repository, task_id=task_id,
+                          operation=operation, worker_id=worker_id, now=now)
         authority_verified = True
 
     selected_workers = list(workers)
