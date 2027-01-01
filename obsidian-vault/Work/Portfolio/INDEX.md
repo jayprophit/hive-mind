@@ -6,6 +6,8 @@ This is a view of the shared portfolio work history within the existing Hive Min
 
 - [[Work/Portfolio/2027-01-01-core-qualification|2027-01-01 core qualification]] — Agent-Bridge, Agent-Bridge-Comm and Hive Mind, five PRs and eleven retained attempts.
 
+- [[Work/Portfolio/2027-01-01-portfolio-baseline-and-ci-gate|2027-01-01 portfolio baseline and CI gate]] — twelve default branches, exact-head CI evidence, Hive Mind skipped-test repair, and unresolved blockers.
+
 ## Existing vault sources to reconcile
 
 - [[Work/PROJECT_MATRIX]]
