@@ -1,7 +1,7 @@
 # Hive Mind CLI and unified preflight
 
 `scripts/hive.py` connects management commands to existing Hive Mind modules.
-All commands are read-only unless a future authorised installer path is added.
+Commands are read-only except for explicit scan output files.
 
 | Command | Purpose |
 |---|---|
@@ -19,12 +19,24 @@ Use `--json` after any subcommand for machine-readable output.
 Preflight is fail-closed. It checks OS/architecture, dependency profile,
 storage, requested memory/CPU, cloud registry validity, authenticated active
 worker availability when required, owner authorisation when required, and
-zero-expenditure limits. A positive cost or non-free cloud resource needs
-explicit owner authorisation. `execute_allowed` is true only when the decision
-is allow and authorisation is true.
+zero-expenditure limits. Both the estimate and requested ceiling must be zero.
+Preflight reports readiness only. Request-supplied proof cannot authenticate
+an owner. Required authorisation fails closed and execution stays disabled
+pending independent verification and task-bound reservations.
 
-Worker records are stored in `data/workers.json` (or `--registry`), use SHA-256
-token fingerprints and never store raw worker tokens. Registration requires the
-administrator token configured on `WorkerRegistry`; heartbeats require the
-worker token and move the record to `active`. Revoked/suspended workers cannot
-heartbeat.
+WorkerRegistry uses SQLite WAL on local storage. Use a separate database
+per trust boundary. The CLI reads `data/workers.sqlite3` by default, or use
+`workers --registry PATH` and `preflight --workers-registry PATH`.
+Legacy JSON cannot be loaded as SQLite. Preserve the old file and reconcile
+revocations before any authorised re-enrolment. There is no automatic import.
+Keep databases and sidecars private and outside version control. Supply only
+non-sensitive inventory metadata. The library stores token fingerprints.
+Each successful mutation writes a worker_events row in the same transaction.
+A heartbeat activates a registered worker. Draining workers stay unavailable,
+suspension blocks heartbeats, and revoked IDs cannot be resumed. Resumption
+from draining or suspended requires admin transition to registered and a fresh
+heartbeat. Event rows provide local history without independent attestation.
+
+Scan reports relative traversal errors and returns a nonzero exit code for
+incomplete results. Gap hints and unmatched Python filename stems are
+heuristics for review. They provide no proof of implementation or coverage.

@@ -1,195 +1,226 @@
-"""Durable authenticated worker registry with stale-heartbeat and concurrency safety."""
+"""SQLite worker directory. Each mutation and its audit event commit together."""
 from __future__ import annotations
-import contextlib, copy, hashlib, hmac, json, os, time
-try:
-    import fcntl
-except ImportError:  # pragma: no cover - non-POSIX
-    fcntl = None
 
-STATUSES = ("registered", "active", "draining", "suspended", "revoked")
+import contextlib
+import hashlib
+import hmac
+import json
+from pathlib import Path
+import re
+import sqlite3
+import time
+import sys
+
 DEFAULT_HEARTBEAT_TTL = 120.0
+# Only a heartbeat can activate a worker. Resuming requires a new heartbeat.
+_TRANSITIONS = {
+    "registered": {"suspended", "revoked"},
+    "active": {"draining", "suspended", "revoked"},
+    "draining": {"registered", "suspended", "revoked"},
+    "suspended": {"registered", "revoked"},
+    "revoked": set(),
+}
+STATUSES = tuple(_TRANSITIONS)
+_SCHEMA = {
+    "workers": """CREATE TABLE workers (
+        worker_id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL,
+        capabilities TEXT NOT NULL, environment TEXT NOT NULL,
+        auth_fingerprint TEXT NOT NULL, status TEXT NOT NULL,
+        registered_at REAL NOT NULL, heartbeat_at REAL NOT NULL,
+        changed_at REAL NOT NULL)""",
+    "worker_events": """CREATE TABLE worker_events (
+        event_id INTEGER PRIMARY KEY, worker_id TEXT NOT NULL REFERENCES workers,
+        event TEXT NOT NULL, status TEXT NOT NULL, occurred_at REAL NOT NULL)""",
+}
 
 
 class WorkerError(ValueError):
     pass
 
 
+def _timestamp(value):
+    if type(value) not in (int, float) or not 0 <= value <= sys.float_info.max:
+        raise WorkerError("expected finite non-negative time")
+    return float(value)
+
+
+def _text(value):
+    if not isinstance(value, str) or not value.strip():
+        raise WorkerError("expected non-empty string")
+    return value
+
+
 def _fingerprint(token):
-    return hashlib.sha256(str(token).encode("utf-8")).hexdigest()
+    return hashlib.sha256(_text(token).encode("utf-8")).hexdigest()
 
 
-def _schema_worker(wid, w):
-    if not isinstance(wid, str) or not wid or not isinstance(w, dict):
-        raise WorkerError("invalid worker record")
-    for key in ("name", "auth_fingerprint", "status", "registered_at", "heartbeat_at"):
-        if key not in w:
-            raise WorkerError("worker missing %s" % key)
-    if w["status"] not in STATUSES:
-        raise WorkerError("invalid worker status")
-    caps = w.get("capabilities")
-    if not isinstance(caps, list) or not caps or not all(isinstance(c, str) and c.strip() for c in caps):
-        raise WorkerError("invalid capabilities")
-    env = w.get("environment")
-    if not isinstance(env, dict) or not isinstance(env.get("os"), str) or not env["os"].strip():
-        raise WorkerError("invalid environment inventory")
-    if not isinstance(w["auth_fingerprint"], str) or len(w["auth_fingerprint"]) != 64:
-        raise WorkerError("invalid credential fingerprint")
-    for key in ("registered_at", "heartbeat_at"):
-        if isinstance(w[key], bool) or not isinstance(w[key], (int, float)):
-            raise WorkerError("invalid timestamp")
-    if not isinstance(w.get("authenticated"), bool):
-        raise WorkerError("invalid authentication state")
+def _inventory(caps, env):
+    if not isinstance(caps, (list, tuple)) or not caps:
+        raise WorkerError("missing capabilities")
+    for cap in caps:
+        _text(cap)
+    if not isinstance(env, dict):
+        raise WorkerError("invalid environment")
+    _text(env.get("os"))
+    if "arch" in env:
+        _text(env["arch"])
+    try:
+        return json.dumps(caps), json.dumps(env, allow_nan=False, sort_keys=True)
+    except (TypeError, ValueError) as exc:
+        raise WorkerError("invalid inventory") from exc
+
+
+def _public(row):
+    status = row["status"]
+    if status not in STATUSES or not re.fullmatch("[0-9a-f]{64}", row["auth_fingerprint"]):
+        raise WorkerError("invalid stored worker")
+    caps = json.loads(row["capabilities"])
+    env = json.loads(row["environment"])
+    _inventory(caps, env)
+    start, last, changed = map(_timestamp, (row["registered_at"], row["heartbeat_at"], row["changed_at"]))
+    if not start <= last <= changed:
+        raise WorkerError("invalid stored timestamps")
+    return dict(worker_id=_text(row["worker_id"]), name=_text(row["name"]),
+                capabilities=caps, environment=env, status=status,
+                registered_at=start, heartbeat_at=last, authenticated=status != "revoked",
+                revoked_at=changed if status == "revoked" else None)
 
 
 class WorkerRegistry:
     def __init__(self, path, admin_token=None):
-        self.path = str(path)
+        self.path = Path(path).absolute()
         self.admin_token = admin_token
-        self._workers = {}
-        self._load()
-
-    def _load(self):
-        try:
-            with open(self.path, encoding="utf-8") as fh:
-                data = json.load(fh)
-        except FileNotFoundError:
-            self._workers = {}
-            return
-        except (OSError, ValueError) as exc:
-            raise WorkerError("invalid worker registry: %s" % exc) from exc
-        if not isinstance(data, dict) or data.get("schema") != "hive.worker-registry/v1" or not isinstance(data.get("workers"), dict):
-            raise WorkerError("invalid worker registry schema")
-        for wid, worker in data["workers"].items():
-            _schema_worker(wid, worker)
-        self._workers = data["workers"]
+        if self.path.exists():
+            # Another process may be creating the schema in its first transaction.
+            for delay in (0.01, 0.03, 0.1, 0.3, 0):
+                try:
+                    with self._transaction():
+                        break
+                except WorkerError as exc:
+                    if not delay or str(exc) != "registry initializing":
+                        raise
+                    time.sleep(delay)
 
     @contextlib.contextmanager
-    def _locked(self):
-        parent = os.path.dirname(os.path.abspath(self.path))
-        os.makedirs(parent, exist_ok=True)
-        lock_path = self.path + ".lock"
-        with open(lock_path, "a+", encoding="utf-8") as lock:
-            if fcntl is not None:
-                fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-            try:
-                self._load()
-                yield
-            finally:
-                if fcntl is not None:
-                    fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
-
-    def _save(self):
-        tmp = self.path + ".tmp.%d" % os.getpid()
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump({"schema": "hive.worker-registry/v1", "workers": self._workers},
-                      fh, sort_keys=True, indent=2)
-            fh.write("\n")
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp, self.path)
-
-    @staticmethod
-    def _check_auth(token, expected):
-        if not expected or not isinstance(token, str) or not hmac.compare_digest(token, expected):
-            raise WorkerError("authorization denied")
+    def _transaction(self, write=False, initialize=False):
+        try:
+            if initialize:
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+            mode = "rwc" if initialize else ("rw" if write else "ro")
+            uri = self.path.as_uri() + "?mode=" + mode
+            with contextlib.closing(sqlite3.connect(uri, uri=True, timeout=10,
+                                                   isolation_level=None)) as db:
+                db.row_factory = sqlite3.Row
+                db.execute("PRAGMA foreign_keys=ON")
+                if write:
+                    # SQLite can return BUSY immediately during a journal mode change.
+                    for delay in (0.01, 0.03, 0.1, 0.3, 0):
+                        try:
+                            journal = db.execute("PRAGMA journal_mode=WAL").fetchone()[0]
+                            break
+                        except sqlite3.OperationalError as exc:
+                            if not delay or getattr(exc, "sqlite_errorcode", None) != sqlite3.SQLITE_BUSY:
+                                raise
+                            time.sleep(delay)
+                    if journal != "wal":
+                        raise WorkerError("WAL unavailable")
+                    db.execute("PRAGMA synchronous=FULL")
+                db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                version = db.execute("PRAGMA user_version").fetchone()[0]
+                tables = dict(db.execute("SELECT name, sql FROM sqlite_master WHERE type='table'"))
+                if initialize and not tables and version == 0:
+                    for sql in _SCHEMA.values():
+                        db.execute(sql)
+                    db.execute("PRAGMA user_version=1")
+                elif not tables and version == 0:
+                    raise WorkerError("registry initializing")
+                elif version != 1 or tables != _SCHEMA:
+                    raise WorkerError("invalid worker registry schema")
+                yield db
+                db.commit()
+        except (sqlite3.Error, OSError, json.JSONDecodeError) as exc:
+            raise WorkerError("worker registry unavailable or invalid") from exc
 
     def require_admin(self, admin_token):
-        if not self.admin_token:
-            raise WorkerError("registration authority required")
-        self._check_auth(admin_token, self.admin_token)
+        if not hmac.compare_digest(_fingerprint(admin_token), _fingerprint(self.admin_token)):
+            raise WorkerError("authorization denied")
 
     @staticmethod
-    def _validate_updates(capabilities, environment):
-        if capabilities is not None:
-            if not isinstance(capabilities, (list, tuple)) or not capabilities or not all(
-                    isinstance(c, str) and c.strip() for c in capabilities):
-                raise WorkerError("capabilities must be non-empty strings")
-        if environment is not None:
-            if not isinstance(environment, dict) or not isinstance(environment.get("os"), str) or not environment["os"].strip():
-                raise WorkerError("environment inventory must include os")
+    def _row(db, worker_id):
+        row = db.execute("SELECT * FROM workers WHERE worker_id=?", (_text(worker_id),)).fetchone()
+        if row is None:
+            raise WorkerError("unknown worker")
+        return row
+
+    def _record(self, db, worker_id, event):
+        row = self._row(db, worker_id)
+        db.execute("INSERT INTO worker_events(worker_id,event,status,occurred_at) VALUES (?,?,?,?)",
+                   (worker_id, event, row["status"], row["changed_at"]))
+        return _public(row)
 
     def register(self, worker_id, name, capabilities, environment, token, admin_token, now=None):
         self.require_admin(admin_token)
-        if not isinstance(worker_id, str) or not worker_id.strip():
-            raise WorkerError("invalid worker id")
-        if not isinstance(name, str) or not name.strip():
-            raise WorkerError("invalid worker name")
-        self._validate_updates(capabilities, environment)
-        if not isinstance(token, str) or len(token) < 16:
+        _text(worker_id)
+        name = _text(name).strip()
+        caps, env = _inventory(capabilities, environment)
+        if len(_text(token).strip()) < 16:
             raise WorkerError("worker token must be at least 16 characters")
-        now = time.time() if now is None else float(now)
-        with self._locked():
-            if worker_id in self._workers:
+        stamp = _timestamp(time.time() if now is None else now)
+        with self._transaction(write=True, initialize=True) as db:
+            if db.execute("SELECT 1 FROM workers WHERE worker_id=?", (worker_id,)).fetchone():
                 raise WorkerError("duplicate worker id")
-            self._workers[worker_id] = {
-                "worker_id": worker_id, "name": name.strip(), "capabilities": list(capabilities),
-                "environment": copy.deepcopy(environment), "auth_fingerprint": _fingerprint(token),
-                "status": "registered", "registered_at": now, "heartbeat_at": now,
-                "authenticated": True, "revoked_at": None,
-            }
-            self._save()
-        return self.public(worker_id)
+            db.execute("INSERT INTO workers VALUES (?,?,?,?,?,'registered',?,?,?)",
+                       (worker_id, name, caps, env, _fingerprint(token), stamp, stamp, stamp))
+            return self._record(db, worker_id, "register")
 
     def heartbeat(self, worker_id, token, *, capabilities=None, environment=None, now=None):
-        self._validate_updates(capabilities, environment)
-        with self._locked():
-            w = self._workers.get(worker_id)
-            if not w:
-                raise WorkerError("unknown worker")
-            if not isinstance(token, str) or not hmac.compare_digest(_fingerprint(token), w["auth_fingerprint"]):
+        with self._transaction(write=True) as db:
+            row = self._row(db, worker_id)
+            worker = _public(row)
+            if not hmac.compare_digest(_fingerprint(token), row["auth_fingerprint"]):
                 raise WorkerError("authorization denied")
-            if w["status"] in ("revoked", "suspended"):
-                raise WorkerError("worker not active")
-            now_value = time.time() if now is None else float(now)
-            if now_value < w["heartbeat_at"] - 5:
+            if row["status"] in ("revoked", "suspended"):
+                raise WorkerError("worker disabled")
+            stamp = _timestamp(time.time() if now is None else now)
+            if stamp < row["changed_at"]:
                 raise WorkerError("heartbeat timestamp regression")
-            w["status"] = "active"
-            w["heartbeat_at"] = now_value
-            if capabilities is not None:
-                w["capabilities"] = list(capabilities)
-            if environment is not None:
-                w["environment"] = copy.deepcopy(environment)
-            self._save()
-        return self.public(worker_id)
+            caps, env = _inventory(worker["capabilities"] if capabilities is None else capabilities,
+                                   worker["environment"] if environment is None else environment)
+            status = "draining" if row["status"] == "draining" else "active"
+            db.execute("""UPDATE workers SET capabilities=?,environment=?,status=?,
+                          heartbeat_at=?,changed_at=? WHERE worker_id=?""",
+                       (caps, env, status, stamp, stamp, worker_id))
+            return self._record(db, worker_id, "heartbeat")
 
     def set_status(self, worker_id, status, admin_token, now=None):
         self.require_admin(admin_token)
-        if status not in STATUSES:
-            raise WorkerError("invalid worker status")
-        with self._locked():
-            if worker_id not in self._workers:
-                raise WorkerError("unknown worker")
-            w = self._workers[worker_id]
-            w["status"] = status
-            w["authenticated"] = status != "revoked"
-            if status == "revoked":
-                w["revoked_at"] = time.time() if now is None else float(now)
-            self._save()
-        return self.public(worker_id)
+        with self._transaction(write=True) as db:
+            row = self._row(db, worker_id)
+            if _text(status) not in _TRANSITIONS[_public(row)["status"]]:
+                raise WorkerError("invalid worker transition")
+            stamp = _timestamp(time.time() if now is None else now)
+            if stamp < row["changed_at"]:
+                raise WorkerError("status timestamp regression")
+            db.execute("UPDATE workers SET status=?,changed_at=? WHERE worker_id=?",
+                       (status, stamp, worker_id))
+            return self._record(db, worker_id, "set_status")
 
     def public(self, worker_id):
-        w = self._workers.get(worker_id)
-        if not w:
-            raise WorkerError("unknown worker")
-        return copy.deepcopy({k: v for k, v in w.items() if k != "auth_fingerprint"})
+        with self._transaction() as db:
+            return _public(self._row(db, worker_id))
 
     def list_public(self):
-        return [self.public(k) for k in sorted(self._workers)]
+        if not self.path.exists():
+            return []
+        with self._transaction() as db:
+            return [_public(row) for row in db.execute("SELECT * FROM workers ORDER BY worker_id")]
 
     def available(self, now=None, ttl_seconds=DEFAULT_HEARTBEAT_TTL, required_capabilities=()):
-        if isinstance(ttl_seconds, bool) or not isinstance(ttl_seconds, (int, float)) or ttl_seconds < 0:
-            raise WorkerError("invalid heartbeat ttl")
-        now_value = time.time() if now is None else float(now)
-        needed = set(required_capabilities or ())
-        result = []
-        for wid in sorted(self._workers):
-            w = self._workers[wid]
-            if w.get("status") != "active" or w.get("authenticated") is not True:
-                continue
-            age = now_value - float(w["heartbeat_at"])
-            if age < -5 or age > float(ttl_seconds):
-                continue
-            if not needed.issubset(set(w.get("capabilities", []))):
-                continue
-            result.append(self.public(wid))
-        return result
+        stamp = _timestamp(time.time() if now is None else now)
+        ttl = _timestamp(ttl_seconds)
+        if not isinstance(required_capabilities, (tuple, list, set, frozenset)):
+            raise WorkerError("invalid capability filter")
+        needed = {_text(c) for c in required_capabilities}
+        return [w for w in self.list_public() if w["status"] == "active"
+                and 0 <= stamp - w["heartbeat_at"] <= ttl
+                and needed.issubset(w["capabilities"])]

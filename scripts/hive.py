@@ -99,7 +99,7 @@ def cmd_preflight(args):
         result = unified_preflight(request, inv, memory_bytes=resources["memory_bytes"],
                                    cpu_count=resources["cpu_count"],
                                    cloud_entries=cloud_entries, workers=workers)
-    except (OSError, ValueError, PreflightError, CloudRegistryError, WorkerError) as exc:
+    except (OSError, ValueError, OverflowError, PreflightError, CloudRegistryError, WorkerError) as exc:
         print("error: preflight input invalid: %s" % exc, file=sys.stderr)
         return 1
     text = "decision=%s execute_allowed=%s reasons=%s" % (
@@ -139,8 +139,10 @@ def cmd_scan(args):
     text = "root=%s files=%d python=%d tests=%d docs=%d" % (
         result["root"], result["files"], result["python_modules"],
         result["test_files"], result["doc_files"])
+    text += " complete=%s errors=%d gaps=%s" % (
+        result["complete"], len(result["traversal_errors"]), ",".join(result["gap_hints"]))
     _emit(result, args.json, text)
-    return 0
+    return 0 if result["complete"] else 1
 
 
 def cmd_status(args):
@@ -208,14 +210,14 @@ def build_parser():
     p.add_argument("--min-memory-mb", type=float, default=0)
     p.add_argument("--min-cpu", type=int, default=0)
     p.add_argument("--cloud-registry", default="", help="JSON cloud registry path")
-    p.add_argument("--workers-registry", default="", help="worker registry JSON path")
+    p.add_argument("--workers-registry", default="", help="worker registry SQLite path")
     p.add_argument("--authorised", action="store_true")
     p.add_argument("--require-authorisation", action="store_true")
     p.add_argument("--require-worker", action="store_true")
     p.add_argument("--estimated-cost-gbp", type=float, default=0.0)
     p.add_argument("--max-cost-gbp", type=float, default=0.0)
     p = add("workers", cmd_workers, "list registered workers")
-    p.add_argument("--registry", default=str(ROOT / "data" / "workers.json"))
+    p.add_argument("--registry", default=str(ROOT / "data" / "workers.sqlite3"))
     p = add("scan", cmd_scan, "scan repository structure")
     p.add_argument("--root", default="")
     p.add_argument("--output", default="")
