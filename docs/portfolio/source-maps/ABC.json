@@ -1,0 +1,359 @@
+{
+  "schema": "hive.portfolio-source-map/v1",
+  "project_id": "ABC",
+  "repository": "jayprophit/agent-bridge-comm",
+  "github_repository_id": "1514629920",
+  "source_revision": "d28641fd5ed0bddc33c8d29375aa3eaff61c1485",
+  "default_branch": "main",
+  "reference_date": "2027-01-01",
+  "purpose": "Read-only reconciliation inventory; no runtime authority, completion or independent acceptance. Use source and locator to retrieve original requirement/evidence. Source state is an unverified source assertion.",
+  "milestone_ids": [
+    "HMP-ABC-01",
+    "HMP-ABC-02",
+    "HMP-ABC-03",
+    "HMP-ABC-04",
+    "HMP-ABC-05",
+    "HMP-ABC-06",
+    "HMP-ABC-07",
+    "HMP-ABC-08",
+    "HMP-ABC-09"
+  ],
+  "source_mapping": "Provisional broad source-level milestone groups only; atomic semantic equivalence and approval remain unassessed.",
+  "row_fields": [
+    "source_id",
+    "record_kind",
+    "source_index_zero_based",
+    "locator",
+    "reported_source_state",
+    "reported_owner"
+  ],
+  "counts": {
+    "source_files": 6,
+    "available_source_files": 6,
+    "observations": 64,
+    "distinct_kind_and_id": 64,
+    "repeated_kind_and_id": 0,
+    "by_kind": {
+      "programme-requirement": 35,
+      "work-package": 12,
+      "ecosystem-repository": 12,
+      "defect": 5
+    }
+  },
+  "sources": [
+    {
+      "path": "requirements/programme_crosswalk.json",
+      "blob_sha": "d140a174d1ac658489570da003254342c36ccab2",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-ABC-08"
+      ],
+      "observations": 35
+    },
+    {
+      "path": "requirements/federation_registry.json",
+      "blob_sha": "a8d27565cfedd9743b77fa17366c3f227a234428",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-ABC-06",
+        "HMP-ABC-08"
+      ],
+      "observations": 24
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "4b804840a0876dd508db2bcba524ffb417f295fe",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-ABC-01",
+        "HMP-ABC-02",
+        "HMP-ABC-03",
+        "HMP-ABC-04",
+        "HMP-ABC-05",
+        "HMP-ABC-06",
+        "HMP-ABC-09"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "docs/DEFECT_REGISTER.md",
+      "blob_sha": "6b971f1ceaf70afb223cf35c922a0be2baf99f6d",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-ABC-01",
+        "HMP-ABC-05"
+      ],
+      "observations": 5
+    },
+    {
+      "path": "docs/REQUIREMENT_CROSSWALK_35_BATCHES.md",
+      "blob_sha": "02f1944d3f54cba539a6ee3ba0b068d99b2e6886",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-ABC-08"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "qualification/evidence_manifest.json",
+      "blob_sha": "2dfb9c325e7d3853b13897e9c7ef9ea29e711b2b",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-ABC-07"
+      ],
+      "observations": 0
+    }
+  ],
+  "records": [
+    ["ABCOMM-REQ-B01","programme-requirement",0,"/batches/0","partial_existing","jayprophit/agent-bridge-comm (jayprophit/Agent-Bridge consumer)"],
+    ["ABCOMM-REQ-B02","programme-requirement",0,"/batches/1","implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B03","programme-requirement",0,"/batches/2","partial_existing","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B04","programme-requirement",0,"/batches/3","partial_existing","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B05","programme-requirement",0,"/batches/4","partial_existing","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B06","programme-requirement",0,"/batches/5","blocked","jayprophit/agent-bridge-comm/jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B07","programme-requirement",0,"/batches/6","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B08","programme-requirement",0,"/batches/7","partial_unmerged","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B09","programme-requirement",0,"/batches/8","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B10","programme-requirement",0,"/batches/9","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B11","programme-requirement",0,"/batches/10","partial_unmerged","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B12","programme-requirement",0,"/batches/11","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B13","programme-requirement",0,"/batches/12","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B14","programme-requirement",0,"/batches/13","proposed","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B15","programme-requirement",0,"/batches/14","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B16","programme-requirement",0,"/batches/15","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B17","programme-requirement",0,"/batches/16","implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B18","programme-requirement",0,"/batches/17","partial_implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B19","programme-requirement",0,"/batches/18","partial_implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B20","programme-requirement",0,"/batches/19","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B21","programme-requirement",0,"/batches/20","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B22","programme-requirement",0,"/batches/21","partial_implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B23","programme-requirement",0,"/batches/22","partial_implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B24","programme-requirement",0,"/batches/23","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B25","programme-requirement",0,"/batches/24","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B26","programme-requirement",0,"/batches/25","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B27","programme-requirement",0,"/batches/26","not_started","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B28","programme-requirement",0,"/batches/27","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B29","programme-requirement",0,"/batches/28","simulation_only","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B30","programme-requirement",0,"/batches/29","proposed","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B31","programme-requirement",0,"/batches/30","partial_implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B32","programme-requirement",0,"/batches/31","partial_implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B33","programme-requirement",0,"/batches/32","implemented_local_tested","jayprophit/Agent-Bridge"],
+    ["ABCOMM-REQ-B34","programme-requirement",0,"/batches/33","registered_only","jayprophit/agent-bridge-comm"],
+    ["ABCOMM-REQ-B35","programme-requirement",0,"/batches/34","not_started","jayprophit/agent-bridge-comm"],
+    ["AB-INT-001","work-package",1,"/work_packages/0","verified_run_52686107485_success",null],
+    ["AB-INT-002","work-package",1,"/work_packages/1","experimental_adapter_only",null],
+    ["AB-INT-003","work-package",1,"/work_packages/2","experimental_adapter_only",null],
+    ["AB-INT-004","work-package",1,"/work_packages/3","partial",null],
+    ["AB-INT-005","work-package",1,"/work_packages/4","partially_qualified",null],
+    ["AB-INT-006","work-package",1,"/work_packages/5","implemented_local_core",null],
+    ["AB-INT-007","work-package",1,"/work_packages/6","not_started",null],
+    ["AB-INT-008","work-package",1,"/work_packages/7","declared_only",null],
+    ["AB-INT-009","work-package",1,"/work_packages/8","partial_runner_self_hosted",null],
+    ["AB-INT-010","work-package",1,"/work_packages/9","not_started",null],
+    ["AB-INT-011","work-package",1,"/work_packages/10","implemented_local_prototype",null],
+    ["AB-INT-012","work-package",1,"/work_packages/11","in_progress",null],
+    ["Agent-Bridge","ecosystem-repository",1,"/ecosystem_repositories/0","implemented_runtime_integrated",null],
+    ["Agent-Bridge-Comm","ecosystem-repository",1,"/ecosystem_repositories/1","implemented_qualified_components",null],
+    ["Hive Mind","ecosystem-repository",1,"/ecosystem_repositories/2","declared_unconnected",null],
+    ["Genesis","ecosystem-repository",1,"/ecosystem_repositories/3","declared_unconnected",null],
+    ["Aetherius ONE","ecosystem-repository",1,"/ecosystem_repositories/4","declared_unconnected",null],
+    ["Aetherius OS","ecosystem-repository",1,"/ecosystem_repositories/5","declared_unconnected",null],
+    ["Ergynth","ecosystem-repository",1,"/ecosystem_repositories/6","declared_unconnected",null],
+    ["MAT","ecosystem-repository",1,"/ecosystem_repositories/7","declared_unconnected",null],
+    ["Financial AI System","ecosystem-repository",1,"/ecosystem_repositories/8","declared_unconnected",null],
+    ["AI Supply Chain","ecosystem-repository",1,"/ecosystem_repositories/9","declared_unconnected",null],
+    ["Passive Incomes","ecosystem-repository",1,"/ecosystem_repositories/10","declared_unconnected",null],
+    ["3D Blockchain","ecosystem-repository",1,"/ecosystem_repositories/11","declared_unconnected",null],
+    ["ABC-Q001","defect",3,"line:7",null,null],
+    ["ABC-Q002","defect",3,"line:8",null,null],
+    ["ABC-Q003","defect",3,"line:9",null,null],
+    ["ABC-Q004","defect",3,"line:10",null,null],
+    ["ABC-Q005","defect",3,"line:11",null,null]
+  ],
+  "directory_inventory": [
+    {
+      "path": "qualification",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "qualification/browser_check.py",
+          "kind": "file",
+          "blob_or_tree_sha": "048104dc92bbbad434c6192e739427f375a33c10",
+          "size_bytes": null
+        },
+        {
+          "path": "qualification/evidence_manifest.json",
+          "kind": "file",
+          "blob_or_tree_sha": "2dfb9c325e7d3853b13897e9c7ef9ea29e711b2b",
+          "size_bytes": null
+        },
+        {
+          "path": "qualification/qualification_gate.py",
+          "kind": "file",
+          "blob_or_tree_sha": "14d70b90c0f24d2a27c3d8b6eec601fda2e6d1fa",
+          "size_bytes": null
+        },
+        {
+          "path": "qualification/run_live_qualification.py",
+          "kind": "file",
+          "blob_or_tree_sha": "4e6182b52567da60abc6de9610e594a78cf3d77c",
+          "size_bytes": null
+        },
+        {
+          "path": "qualification/run_runtime_integration.py",
+          "kind": "file",
+          "blob_or_tree_sha": "3cf63453271b4d0bb86f307245c8ac801f45e00e",
+          "size_bytes": null
+        },
+        {
+          "path": "qualification/run_supervision_qualification.py",
+          "kind": "file",
+          "blob_or_tree_sha": "34892928ff41774147b1884e37285611a442166c",
+          "size_bytes": null
+        },
+        {
+          "path": "qualification/run_unittest_manifest.py",
+          "kind": "file",
+          "blob_or_tree_sha": "52a5bdb4706a5d086d310025e0d78a3f30023df1",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "docs",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "docs/ABC_03_AUDITOR_V2_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "aeb3841af97357571c0854fda419d955ff8df075",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/ABC_04_LIVE_QUALIFICATION_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "3058af0d0ee37feca95d8c87b5482da07d409d23",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/ARCHITECTURE_OWNERSHIP_MATRIX.md",
+          "kind": "file",
+          "blob_or_tree_sha": "f0e383aedf121f23d8d2e8f66ec1920801c86c72",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/BOUNDED_INBOX_PAGING.md",
+          "kind": "file",
+          "blob_or_tree_sha": "b4f9ebfd15b512e522f3d1a33e793512d5f8a5bb",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/CERTIFICATION_CHECKPOINT_2026-12-28.md",
+          "kind": "file",
+          "blob_or_tree_sha": "52155ef014e973a1f2b2207afab3a6dcb801e3fb",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/DEFECT_REGISTER.md",
+          "kind": "file",
+          "blob_or_tree_sha": "6b971f1ceaf70afb223cf35c922a0be2baf99f6d",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/DELIVERY_LEASE_FENCING.md",
+          "kind": "file",
+          "blob_or_tree_sha": "fa6ef72ba4411653d1cdcde42db137660862a2a4",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/EXECUTION_GENERATION_FENCING.md",
+          "kind": "file",
+          "blob_or_tree_sha": "e32ffe70655e6a045cbd7ad8d76a041cb0b44d43",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/FULL_STACK_BUILD.md",
+          "kind": "file",
+          "blob_or_tree_sha": "87824ed61ca638f0d4cb1d1e684e535701f45f2a",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/OPERATIONAL_NETWORK_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "dd63bb7efae6d54dda265d2ea2d42123263ced79",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/PR11_MERGE_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "f7262ae7155a7c162ab4ffd7e149d8719a314fa8",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/PR_RECONCILIATION_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "2706d1cb4fa13493f6eb3ae5bed1ee564ee75829",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/QUALIFICATION_GATE_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "6834bec9b3072f76bdf401aebebe19efd4d6a92c",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/REQUIREMENT_CROSSWALK_35_BATCHES.md",
+          "kind": "file",
+          "blob_or_tree_sha": "02f1944d3f54cba539a6ee3ba0b068d99b2e6886",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/STRICT_WIRE_BOUNDARY.md",
+          "kind": "file",
+          "blob_or_tree_sha": "bae7f01bdbf4f21c3c932670b4767878cd509705",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/TRANSPORT_EXPANSION_CHECKPOINT.md",
+          "kind": "file",
+          "blob_or_tree_sha": "fafc485b8bece0ff7e4eb4654a48081754b95bbc",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/UNIVERSAL_AI_LANGUAGE_EMERGENT_COMMUNICATION_EXTENSION.md",
+          "kind": "file",
+          "blob_or_tree_sha": "69b6182f292900a14b5e9c86067655e1e73afc51",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/UNIVERSAL_INTELLIGENCE_COMMUNICATION_PROGRAMME.md",
+          "kind": "file",
+          "blob_or_tree_sha": "cdbd726768ec2bdd4988febf2ae0a7efc9d539fb",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/UNIVERSAL_PARTICIPANTS_AND_PLUGGABLE_ADAPTERS.md",
+          "kind": "file",
+          "blob_or_tree_sha": "8cbdcb9ee9922a7bd0b50c3698864fc84e0c3b5c",
+          "size_bytes": null
+        }
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "path": "qualification/",
+      "status": "not fully read; directory or other candidate source"
+    },
+    {
+      "path": "docs/",
+      "status": "not fully read; directory or other candidate source"
+    }
+  ],
+  "continuation": [
+    "Consult original record and its current revision before implementation; source assertions are not current acceptance.",
+    "Use repo identity plus record kind plus original ID; retain each source observation and reconcile equivalent IDs or conflicts with a reviewer.",
+    "Select existing HMP milestone and exact canonical source ID; check open PRs, claims and owner gates before working.",
+    "Record actual attempts, test results, failures, skips, and exact revision separately in the reviewed evidence history."
+  ]
+}

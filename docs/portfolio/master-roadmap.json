@@ -1,0 +1,5590 @@
+{
+  "schema": "hive.portfolio-roadmap-candidate/v1",
+  "title": "Hive Mind master portfolio milestone and work-package register",
+  "snapshot_date": "2027-01-01",
+  "status": "proposed_planning_baseline_not_execution_or_acceptance",
+  "workspace": {
+    "name": "Jubilant Fishstick",
+    "cores": 4,
+    "memory_gb": 16,
+    "storage_gb": 32,
+    "path": "/workspaces/genesis-portfolio",
+    "url": "https://jubilant-fishstick-6vx4g9gj5prf56jr.github.dev/?workspace=%2Fworkspaces%2Fgenesis-portfolio%2FActive.code-workspace",
+    "reserve_gib_recommended": 4,
+    "additional_spend_gbp": 0
+  },
+  "priorities": [
+    "AB",
+    "ABC",
+    "HM",
+    "AO",
+    "ERG",
+    "GEN",
+    "OS",
+    "MAT",
+    "BC",
+    "FIN",
+    "SC",
+    "PI"
+  ],
+  "projects": [
+    {
+      "id": "AB",
+      "title": "Agent-Bridge",
+      "priority": 1,
+      "group": "core",
+      "mission": "Authenticated, provider-neutral engineering interface; reviewed local/offline build and verification services.",
+      "repository": "jayprophit/Agent-Bridge",
+      "github_repository_id": "1366437060",
+      "default_branch": "main",
+      "readme_blob_sha": "e1f3a52611e5984104140c919a570776adc522bf",
+      "source_paths": [
+        "REQUIREMENT_REGISTRY_v3.json",
+        "GLOBAL_CAPABILITY_CLOSURE_MATRIX.json",
+        "docs/requirements/PROBLEM_SOLUTION_REGISTRY.json",
+        "TODO_AI_HANDOFF.md"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "ABC",
+      "title": "Agent-Bridge-Comm",
+      "priority": 2,
+      "group": "core",
+      "mission": "Versioned, durable communication, status, handoffs and review evidence.",
+      "repository": "jayprophit/agent-bridge-comm",
+      "github_repository_id": "1514629920",
+      "default_branch": "main",
+      "readme_blob_sha": "4b804840a0876dd508db2bcba524ffb417f295fe",
+      "source_paths": [
+        "requirements/programme_crosswalk.json",
+        "requirements/federation_registry.json",
+        "qualification/",
+        "docs/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "HM",
+      "title": "Hive Mind",
+      "priority": 3,
+      "group": "core",
+      "mission": "Permanent portfolio coordinator and authoritative engineering history.",
+      "repository": "jayprophit/hive-mind",
+      "github_repository_id": "1454420236",
+      "default_branch": "main",
+      "readme_blob_sha": "03093fd2974f873ccfafad607d0c0d7f75a275f6",
+      "source_paths": [
+        "docs/DEFECT-REGISTER.md",
+        "docs/BLOCKER-REGISTER.md",
+        "docs/REQUEST-LEDGER.md",
+        "docs/REQUIREMENT-AUDIT-100.md",
+        "obsidian-vault/",
+        "docs/PORTFOLIO-ORCHESTRATION.md (candidate PR stack)"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "AO",
+      "title": "Aetherius ONE",
+      "priority": 4,
+      "group": "core",
+      "mission": "Engineering workspace, IDE, harness, visual creation and verification interface.",
+      "repository": "jayprophit/Aetherius_One",
+      "github_repository_id": "1503436834",
+      "default_branch": "main",
+      "readme_blob_sha": "893f2f9aca163ff796b072db13c2bb94845cba927c29f4c4211e7ee74553aec2",
+      "source_paths": [
+        "registry/AONE_WORK_PACKAGES.json",
+        "registry/WORK_PACKAGES.json",
+        "registry/REQUIREMENT_CROSSWALK.json",
+        "registry/PI_AGENT_BACKLOG.json",
+        "registry/CROSS_REPO_PROGRAMME.json",
+        "harness/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "ERG",
+      "title": "Ergynth",
+      "priority": 5,
+      "group": "core",
+      "mission": "Governed business and engineering workflow interface with evidence-backed operations.",
+      "repository": "jayprophit/Ergynth",
+      "github_repository_id": "1512322770",
+      "default_branch": "main",
+      "readme_blob_sha": "7b343eee7f6a154cc0c6e284fef7f0a5a07b41fe831f9e2d1362b444f33d016b",
+      "source_paths": [
+        "requirements/registry.json",
+        "requirements/registry.lock.json",
+        "docs/CONTINUATION.md",
+        "docs/IDENTITY.md"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "GEN",
+      "title": "Genesis",
+      "priority": 6,
+      "group": "core",
+      "mission": "Persistent intelligence, separately qualified native model subsystem, identity and memory.",
+      "repository": "jayprophit/Genesis",
+      "github_repository_id": "1353874301",
+      "default_branch": "main",
+      "readme_blob_sha": "4ce192aab7c243f8d289a43434f1336cfbc1d4b2",
+      "source_paths": [
+        "registry/SCOPE_REGISTER.json",
+        "registry/CAPABILITY_REGISTRY.json",
+        "registry/requirements/",
+        "registry/models.json",
+        "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+        "TODO_AI_HANDOFF.md"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "OS",
+      "title": "Aetherius OS",
+      "priority": 7,
+      "group": "product",
+      "mission": "Original operating-system ecosystem and device platform.",
+      "repository": "jayprophit/Aetherius-OS",
+      "github_repository_id": "1097191957",
+      "default_branch": "master",
+      "readme_blob_sha": "63f1a74da7b369ab73f8ed67b5999890356b6ab4",
+      "source_paths": [
+        "registry/programme.json",
+        "registry/SCOPE_REGISTER.json",
+        "registry/depgraph.json",
+        "registry/legacy-coverage.json",
+        "native/",
+        "kernel/",
+        "acceptance/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "MAT",
+      "title": "Materials Atlas Table Codex",
+      "priority": 8,
+      "group": "product",
+      "mission": "Scientific atlas, local-first reader, structured research and materials data.",
+      "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+      "github_repository_id": "1359598022",
+      "default_branch": "main",
+      "readme_blob_sha": "ffb5a58778e941cce49665871539ad37a13f3e97",
+      "source_paths": [
+        "registry/SCOPE_REGISTER.json",
+        "data/registries/sources.yaml",
+        "docs/03-methodology/",
+        "docs/09-production/01-Release-Readiness-Checklist.md",
+        "CHANGELOG.md"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "BC",
+      "title": "3D+ Blockchain",
+      "priority": 9,
+      "group": "product",
+      "mission": "Authenticated graph ledger with main chain, arbitrary connections, content-addressed references and explorer.",
+      "repository": "jayprophit/3D-Blockchain",
+      "github_repository_id": "1517557486",
+      "default_branch": "main",
+      "readme_blob_sha": "a3f4f2a3719c3ff6d8fbc9a9cd21c3917290ba39",
+      "source_paths": [
+        "docs/ROADMAP.md",
+        "docs/architecture/",
+        "docs/specifications/",
+        "evidence/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "FIN",
+      "title": "Financial AI System",
+      "priority": 10,
+      "group": "product",
+      "mission": "Deterministic financial recordkeeping, risk controls and simulation; live actions separately gated.",
+      "repository": "jayprophit/financial-system-build",
+      "github_repository_id": "1516494291",
+      "default_branch": "main",
+      "readme_blob_sha": "15a78a5cdff4a1ba4120b7065ebd0d3b589cdb9c",
+      "source_paths": [
+        "registries/legacy-financial-requirements.json",
+        "knowledge/",
+        "schemas/",
+        "docs/",
+        "tests_app/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "SC",
+      "title": "AI Supply Chain",
+      "priority": 11,
+      "group": "product",
+      "mission": "Local-first supply-chain system covering varied commerce and goods/services flows.",
+      "repository": "jayprophit/ai-supply-chain",
+      "github_repository_id": "1517567962",
+      "default_branch": "main",
+      "readme_blob_sha": "5c2ed0d12bd9ef11697437a80e4c0d95f8044ba7",
+      "source_paths": [
+        "docs/OWNER_DECISIONS.md",
+        "docs/PUBLIC_REPORT.md",
+        "backend/",
+        "frontend/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    },
+    {
+      "id": "PI",
+      "title": "Passive Incomes",
+      "priority": 12,
+      "group": "product",
+      "mission": "Reusable product factory and commercial readiness pipeline; distinguish ideas from accepted products.",
+      "repository": "jayprophit/passive-incomes",
+      "github_repository_id": "1515522054",
+      "default_branch": "main",
+      "readme_blob_sha": "581aafee1f303b9608ad6ac0a9d1101f938d799e",
+      "source_paths": [
+        "registry/opportunity-lifecycle.csv",
+        "registry/build-queue.csv",
+        "registry/quality-gates.csv",
+        "registry/BUILD_STATUS.md",
+        "registry/platform-stack-matrix.csv",
+        "factory/"
+      ],
+      "source_reconciliation": "required; checked repository metadata, README excerpts and source-directory availability, not exhaustive atom-by-atom review",
+      "scope_status": "unassessed"
+    }
+  ],
+  "shared_programme": {
+    "id": "PORT",
+    "priority": 0,
+    "title": "Portfolio shared prerequisites, cross-project gates and maintenance",
+    "owner": "Hive Mind (candidate coordination); Projects Pi interim"
+  },
+  "milestone_id_policy": "HMP IDs identify planning groups only. Preserve existing source requirement, defect, test, artifact and work IDs. Map one or more to each planning group, deduplicate canonical requirements, and split subwork into additional leaf records after source reconciliation. All statuses initialise unassessed; evidence observations do not close work. No executable instructions or autonomous dispatch encoded.",
+  "dependency_policy": "depends_on defines required evidence before milestone completion, not a ban on independent specification/development in a later phase. Dependencies are AND unless owner records a scope change. Separate optional research and product release obligations. P0/P1 may override normal sequence in affected chain. Any actual external action subject to existing permissions and owner gate.",
+  "priority_policy": {
+    "levels": [
+      {
+        "id": "P0",
+        "title": "Critical",
+        "definition": "Security/privacy exposure, destructive or data-loss risk, unusable core foundation",
+        "response": "Pause affected action, preserve protected evidence and notify owner; do not pause unrelated safe tasks."
+      },
+      {
+        "id": "P1",
+        "title": "Release/CI blocker",
+        "definition": "Required build/test/CI, integration, current-base compatibility or missing required acceptance evidence",
+        "response": "Address before dependent feature work; verify exact revisions and approval."
+      },
+      {
+        "id": "P2",
+        "title": "Material functional gap",
+        "definition": "Missing capability, provider qualification, Graphify, history/projection/platform gap with manual fallback",
+        "response": "Schedule next compatible reviewed batch; preserve workaround."
+      },
+      {
+        "id": "P3",
+        "title": "Non-blocking defect",
+        "definition": "Localised docs, accessibility, performance, maintainability or manageable compatibility",
+        "response": "Batch subject to dependencies, risks and resources."
+      },
+      {
+        "id": "P4",
+        "title": "Research/optional",
+        "definition": "Speculative hardware, future SDKs and research not required for release",
+        "response": "Register and evaluate separately; do not displace core or claim implementation."
+      }
+    ],
+    "tie_breakers": [
+      "Safety and reversibility",
+      "Critical-path dependency effect",
+      "Reproduction clarity and acceptance criteria",
+      "Resources and storage",
+      "Age and regression risk",
+      "Owner direction"
+    ],
+    "blocker_states": [
+      "NEW",
+      "TRIAGED",
+      "REPRODUCED",
+      "ROOT_CAUSE_IDENTIFIED",
+      "FIX_IN_PROGRESS",
+      "LOCALLY_VERIFIED",
+      "PUBLISHED",
+      "HOSTED_QUALIFIED",
+      "INDEPENDENTLY_ACCEPTED",
+      "CLOSED",
+      "DUPLICATE",
+      "CANNOT_REPRODUCE",
+      "BLOCKED_EXTERNAL",
+      "WONT_FIX",
+      "REGRESSION"
+    ],
+    "triage": [
+      "Recover permanent ID and exact revision, PR or run",
+      "Reproduce minimally on authorised scope and preserve exit/result",
+      "Classify and assess dependencies, users, data and risk",
+      "Review direct repair or materially different authorised alternative; stop affected action if repeated failure, risk, approval or reserve gate",
+      "Verify regression, authenticate evidence, publish reviewed branch and read back",
+      "Update source record and projections; independent acceptance and owner decisions remain separate"
+    ],
+    "escalation": [
+      "Suspected exposure, destructive or irreversible risk",
+      "Credential, permission, protected merge, spend or production change",
+      "Repeated identical failed route, preserve evidence and choose independently approved alternative",
+      "Estimated free storage below agreed 4 GiB reserve or shared resources starved",
+      "Independent acceptance or owner approval missing"
+    ],
+    "report_fields": [
+      "blocker_id",
+      "source_requirement_id",
+      "priority",
+      "state",
+      "repository",
+      "exact_revision",
+      "pr_or_run",
+      "reproduction_result_and_exit",
+      "root_cause_status",
+      "attempts",
+      "impact",
+      "approval_required",
+      "next_step"
+    ]
+  },
+  "qualification_stages": [
+    {
+      "id": "S00",
+      "title": "Scope and source recovery",
+      "gate": "Recover canonical source IDs, approved scope, provenance and baseline; record missing/contradicted requirements."
+    },
+    {
+      "id": "S01",
+      "title": "Requirements and acceptance criteria",
+      "gate": "Review functional/non-functional criteria and dependencies, risks, owner decisions and measurable expected results."
+    },
+    {
+      "id": "S02",
+      "title": "Design and ownership",
+      "gate": "Approve modular, versioned interfaces, reuse analysis, design/UX, data ownership, security and licence boundaries."
+    },
+    {
+      "id": "S03",
+      "title": "Environment and baseline",
+      "gate": "Record exact revisions/toolchains, reproducible setup, fixtures, resource reserve and existing build/test outcomes."
+    },
+    {
+      "id": "S04",
+      "title": "Implementation",
+      "gate": "Implement reviewed bounded changes with traceability, original assets, unit tests, source control and rollback plan."
+    },
+    {
+      "id": "S05",
+      "title": "Integration",
+      "gate": "Verify interfaces, migrations, UI/backend and applicable decentralised design, error/recovery and offline flows."
+    },
+    {
+      "id": "S06",
+      "title": "Build and functional verification",
+      "gate": "Run exact-head relevant build, unit, integration, UI and regression tests; classify skip/fail and unavailable evidence."
+    },
+    {
+      "id": "S07",
+      "title": "Defensive assurance",
+      "gate": "Review permissions, privacy, data integrity, dependency/secret/malware scan summaries, licence and supply-chain provenance."
+    },
+    {
+      "id": "S08",
+      "title": "Platform and quality",
+      "gate": "Qualify applicable OS/devices; label native/emulated/cross-compiled/mocked; test accessibility, performance and resource usage."
+    },
+    {
+      "id": "S09",
+      "title": "Documentation and operational readiness",
+      "gate": "Verify install/upgrade/rollback, backup/restore, support, onboarding and user-facing limits; publish candidate and read back."
+    },
+    {
+      "id": "S10",
+      "title": "Independent review and acceptance",
+      "gate": "Independent exact-revision reproduction, review of evidence, defect resolution and acceptance criteria; no self-acceptance."
+    },
+    {
+      "id": "S11",
+      "title": "Owner release and maintenance",
+      "gate": "Owner decision for merge/release/external effects; verify release artifact, supported scope and maintenance; preserve earlier evidence."
+    }
+  ],
+  "measurement": {
+    "mandatory_completion": "100 * independently_accepted_distinct_mandatory_requirements / agreed_in_scope_mandatory_distinct_requirements. Return unknown if denominator not fully reconciled. A completed milestone also needs applicable release gate where required. Show approved exclusions separately; no silent denominator removal.",
+    "implementation": "100 * unique implemented mandatory requirements / agreed mandatory requirements; do not mix with accepted.",
+    "functional_test_coverage": "100 * unique mandatory requirements with current revision-bound passing applicable functional evidence / agreed mandatory requirements; skipped/stale/mocked-only not counted unless mock is the actual approved criterion.",
+    "backfill_coverage": "Verified distinct imported source items / known in-scope source items per source; unknown when source total unavailable.",
+    "portfolio": "Aggregate by unique mandatory canonical requirements or separately owner-approved non-overlapping weights. Do not average repo percentages or count references, ideas, milestones, forks, examples, messages or passing CI as accepted requirements.",
+    "statuses": [
+      "unassessed",
+      "not_started",
+      "in_progress",
+      "blocked_external",
+      "implemented",
+      "locally_verified",
+      "published",
+      "hosted_qualified",
+      "independently_accepted",
+      "owner_release_approved",
+      "complete",
+      "reopened",
+      "owner_deferred",
+      "duplicate"
+    ],
+    "attempt_outcomes": [
+      "pass",
+      "fail",
+      "blocked",
+      "skipped",
+      "cancelled",
+      "not_run"
+    ],
+    "required_record_fields": [
+      "canonical_requirement_id",
+      "planning_milestone_id",
+      "repository",
+      "scope_version",
+      "owner_or_reviewer",
+      "base_revision",
+      "result_revision",
+      "acceptance_criteria",
+      "attempt_id",
+      "mode",
+      "toolchain_and_platform",
+      "outcome",
+      "evidence_reference",
+      "blocker_id",
+      "review_status",
+      "owner_approval",
+      "next_action",
+      "updated_at"
+    ]
+  },
+  "integrations": {
+    "authoritative": "Use existing Hive Mind reviewed work and evidence registry; candidate roadmap is a planning crosswalk, not a replacement for canonical source IDs.",
+    "derived_views": [
+      "Obsidian vault",
+      "Graphify",
+      "Grafana",
+      "TODO/AGENTS handoff",
+      "GitHub issues/PRs/CI",
+      "Authorised mail summaries",
+      "Defensive security scan summaries",
+      "Model-neutral reviewed continuation"
+    ],
+    "privacy": "Only sanitised public-safe metadata may go to public repositories or decentralised records; keep secrets, private logs, data and security-sensitive material in authorised stores. No new credentials or public deployment from roadmap."
+  },
+  "milestones": [
+    {
+      "id": "HMP-P00",
+      "project": "PORT",
+      "title": "Recover and reconcile the complete scope",
+      "depends_on": [],
+      "subwork": [
+        {
+          "id": "HMP-P00.01",
+          "title": "Verify the 12 active repository identities and default branches",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P00.02",
+          "title": "Import existing requirement, defect, scope, work-package, handoff and release registries; preserve IDs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P00.03",
+          "title": "Compare portfolio v4.1, existing Hive Mind, Projects Pi and repo programme definitions; resolve contradictions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P00.04",
+          "title": "Inventory the broader previously reported 605 references as maintained projects, authorised forks, dependencies, historical archives or out-of-scope; no bulk cloning",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P00.05",
+          "title": "Record unknown, missing and private sources and request owner decisions only when required",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "One reviewed source-to-requirement crosswalk, with known coverage and explicit gaps; no invented or silently discarded scope.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P01",
+      "project": "PORT",
+      "title": "Preserve workspace and reproducible environment",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P01.01",
+          "title": "Inspect Jubilant Fishstick resources and current worktrees; preserve Special Sniffle and uncommitted work",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P01.02",
+          "title": "Inventory OS, runtime and tool versions; verify Crabbox, gh, Docker, language/build/test utilities and needed libraries without broad upgrades",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P01.03",
+          "title": "Define per-repo setup, lockfiles, checksums, dependency caches and minimum storage reserve",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P01.04",
+          "title": "Establish repeatable base builds using authorised no-extra-cost routes; document missing native facilities",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P01.05",
+          "title": "Coordinate resource use and retain diagnostics without exposing secrets",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Recorded environment identity, clean-room setup instructions, baseline build receipts, preserved data and real blocker register.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P02",
+      "project": "PORT",
+      "title": "Common requirements, evidence and release gates",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P02.01",
+          "title": "Map permanent source IDs to work items; separate plans from evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P02.02",
+          "title": "Establish source revision, test outcome, platform, provenance and artifact digest records",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P02.03",
+          "title": "Define common baseline, verification, security, accessibility, privacy, licence and acceptance gates",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P02.04",
+          "title": "Specify owner decisions, approval boundaries, budget caps and maintenance responsibilities",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P02.05",
+          "title": "Reconcile current source documentation conflicts and record versioned decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed shared definitions and evidence contract; no fabricated qualification, no duplicate counting.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P03",
+      "project": "PORT",
+      "title": "Shared interfaces and ownership map",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P03.01",
+          "title": "Map repository component ownership, overlaps, versioned API contracts and compatibility constraints",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P03.02",
+          "title": "Reconcile Aetherius ONE, Hive Mind, Agent-Bridge, Comm, Ergynth and Genesis responsibilities",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P03.03",
+          "title": "Identify reusable libraries and data adapters; require explicit compatibility and versioning",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P03.04",
+          "title": "Establish reviewable, read-only status and handoff formats before any external effects",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P03.05",
+          "title": "Record migration/retirement criteria and backwards-compatibility tests",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned interface and ownership matrix with contract tests and owner-reviewed changes.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P04",
+      "project": "PORT",
+      "title": "Common platform and release profiles",
+      "depends_on": [
+        "HMP-P01",
+        "HMP-P02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P04.01",
+          "title": "Map OS, architecture, devices, build tools and supported contexts per project",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P04.02",
+          "title": "Distinguish native, simulated, cross-compiled, browser-tested and mocked evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P04.03",
+          "title": "Build repeatable package and offline install profiles; record unsupported environments",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P04.04",
+          "title": "Set shared accessibility, localization, performance and resource criteria",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P04.05",
+          "title": "Apply defensive dependency/secret/malware scan summaries, SBOM and provenance; keep confidential details protected",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Published platform matrix and repeatable package/evidence rules; explicit limitations and no assumption of universal native coverage.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P05",
+      "project": "PORT",
+      "title": "History and knowledge reconciliation",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P05.01",
+          "title": "Import existing commit, PR, CI, owner decision, TODO, defect and handoff records using source IDs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P05.02",
+          "title": "Keep all pass/fail/blocked/skipped histories and provenance; track import cursors and counts",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P05.03",
+          "title": "Reconcile aliases and superseded records, avoiding duplicate closure credit",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P05.04",
+          "title": "Flag missing evidence and disagreements for human review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P05.05",
+          "title": "Build a read-only reporting baseline for Obsidian, Graphify and other views",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Verified replay-safe historical catalogue with source coverage metric and unresolved mappings; no claims about inaccessible history.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P06",
+      "project": "PORT",
+      "title": "Independent qualification and approval protocol",
+      "depends_on": [
+        "HMP-P02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P06.01",
+          "title": "Define independent reviewer eligibility and evidence boundary for each repo",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P06.02",
+          "title": "Specify exact-revision reproduction, negative tests, recovery and artifact checks",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P06.03",
+          "title": "Require separate owner acceptance/merge/release and spend decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P06.04",
+          "title": "Retain review records, defects, conflicts and rejected candidates without rewriting history",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P06.05",
+          "title": "Document acceptance handoffs and rollback criteria",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewer-produced evidence accepted against recorded requirements; approval is distinct from source completion.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P07",
+      "project": "PORT",
+      "title": "Core engineering foundation demonstration",
+      "depends_on": [
+        "HMP-AB-07",
+        "HMP-ABC-07",
+        "HMP-HM-07",
+        "HMP-AO-07",
+        "HMP-ERG-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P07.01",
+          "title": "Demonstrate a supervised, bounded build/test task in a designated non-production project using existing authorised components",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P07.02",
+          "title": "Verify status reporting, artifact provenance, failure retention and reviewed handoff",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P07.03",
+          "title": "Verify that each component's interface maintains its existing restrictions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P07.04",
+          "title": "Repeat the manual qualification with changed inputs and a separate reviewer",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P07.05",
+          "title": "Record host availability, cost, rollback and unresolved capabilities; continue a manual route where needed",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "End-to-end reviewed non-production engineering demonstration, including a failure and recovery, with no new permissions or unsupervised external actions.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P08",
+      "project": "PORT",
+      "title": "Native Genesis model substitution evaluation",
+      "depends_on": [
+        "HMP-P07",
+        "HMP-GEN-08"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P08.01",
+          "title": "Compare existing approved model and Genesis under same held-out engineering tasks",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P08.02",
+          "title": "Assess quality, resource use, instruction following, privacy and failure handling",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P08.03",
+          "title": "Review differences with independent evaluator; keep safe fallback",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P08.04",
+          "title": "Only change default model following owner approval and evaluation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P08.05",
+          "title": "Preserve model-neutral interfaces and rollback plan",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Revision-bound comparative evidence and explicit owner decision; fallback remains available if criteria not met.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P09",
+      "project": "PORT",
+      "title": "Cross-product system integration and regression",
+      "depends_on": [
+        "HMP-P07",
+        "HMP-OS-09",
+        "HMP-MAT-08",
+        "HMP-BC-08",
+        "HMP-FIN-08",
+        "HMP-SC-08",
+        "HMP-PI-08"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P09.01",
+          "title": "Review versioned contracts, app/module compatibility and data boundaries across the 12 projects",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P09.02",
+          "title": "Demonstrate representative local workflows with explicit test data; no live payment/marketplace or unapproved external effects",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P09.03",
+          "title": "Run supported platform suites, data migrations, recovery and accessibility checks",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P09.04",
+          "title": "Reconcile open defects, stale evidence and regressions; preserve independent review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P09.05",
+          "title": "Confirm optional research features do not block minimum supported release unless required by owner",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Cross-repo exact-version release candidate matrix, tested representative workflows, compatibility and recovery evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P10",
+      "project": "PORT",
+      "title": "Portfolio release and maintenance readiness",
+      "depends_on": [
+        "HMP-P06",
+        "HMP-P09",
+        "HMP-AB-09",
+        "HMP-ABC-09",
+        "HMP-HM-09",
+        "HMP-AO-09",
+        "HMP-ERG-08",
+        "HMP-GEN-10",
+        "HMP-OS-10",
+        "HMP-MAT-09",
+        "HMP-BC-09",
+        "HMP-FIN-09",
+        "HMP-SC-09",
+        "HMP-PI-09"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P10.01",
+          "title": "Confirm all mandatory scope is mapped and independently accepted or formally deferred by owner (not counted as delivered)",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P10.02",
+          "title": "Verify each repo package, release notes, source/artefact match, licences, backup and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P10.03",
+          "title": "Record approved limitations, support and data retention",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P10.04",
+          "title": "Confirm user-controlled upgrades, monitoring and issue response",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P10.05",
+          "title": "Obtain explicit owner release decisions per product",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "All declared mandatory release scope accepted at exact candidate revision, all external gates resolved or owner-approved scope exclusions separately recorded.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-P11",
+      "project": "PORT",
+      "title": "Continuing maintenance and future scope",
+      "depends_on": [
+        "HMP-P10"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-P11.01",
+          "title": "Track dependencies, standard updates, performance, support and defects; requalify changed revisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P11.02",
+          "title": "Preserve closed requirements and superseded evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P11.03",
+          "title": "Classify new projects and scope-change requests through the same registry",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P11.04",
+          "title": "Maintain historical backfill coverage and review unverified sources",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-P11.05",
+          "title": "Publish new release decisions under versioned baselines",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Maintenance dashboard and change-control history; perpetual research and new scope do not falsely imply a permanently closed portfolio.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-01",
+      "project": "AB",
+      "title": "Baseline and current blockers",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-01.01",
+          "title": "Reconcile v3 requirements, global capability matrix and prior acceptance reports",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-01.02",
+          "title": "Review issue #44 and exact main failure; reproduce in an approved Windows test setting with independent review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-01.03",
+          "title": "Inspect PRs #40–43 and their stacking/provenance; check existing fixes before any duplicate",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-01.04",
+          "title": "Verify local vs hosted regression baseline, skipped tests and unsupported routes",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Root-cause review and exact-head baseline; unresolved failures remain visible.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-02",
+      "project": "AB",
+      "title": "Stable shared interfaces and registry",
+      "depends_on": [
+        "HMP-AB-01",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-02.01",
+          "title": "Reconcile capability identifiers and owner namespaces, including EXEC-005",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-02.02",
+          "title": "Review existing versioned request/result, tool/resource and artifact contracts; avoid parallel registries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-02.03",
+          "title": "Document compatibility and input/output schemas",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-02.04",
+          "title": "Map unknown, mocked and unsupported capabilities to evidence rather than treating registration as readiness",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned registry crosswalk and deterministic contract validation.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-03",
+      "project": "AB",
+      "title": "Local build adapters and portable toolchain profiles",
+      "depends_on": [
+        "HMP-AB-02",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-03.01",
+          "title": "Reconcile existing native, Codespaces, GitHub API/CI and Crabbox implementations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-03.02",
+          "title": "Verify installed versions, path resolution, and availability; qualify no-extra-cost representative local builds",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-03.03",
+          "title": "Reconcile platform registry, package manifests and dry-run installer pilots if still valid",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-03.04",
+          "title": "Classify additional providers and tool necessity before installation; no unapproved new infrastructure",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reproducible approved local build/receipt, versioned profiles, explicit mock/live support and failure modes.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-04",
+      "project": "AB",
+      "title": "Defensive boundary and failure-handling review",
+      "depends_on": [
+        "HMP-AB-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-04.01",
+          "title": "Review existing permission, isolation, secret handling, consent and resource constraints without weakening controls",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-04.02",
+          "title": "Review Windows failure and existing fixes using approved regression procedures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-04.03",
+          "title": "Verify rejected requests and failure reporting; distinguish user approval from test outcomes",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-04.04",
+          "title": "Review cancellation/recovery semantics and protected evidence handling",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Independent boundary and regression evidence; no live unqualified provider enablement.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-05",
+      "project": "AB",
+      "title": "Language and format interoperability",
+      "depends_on": [
+        "HMP-AB-03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-05.01",
+          "title": "Inventory required languages, file formats, archives and build systems from project scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-05.02",
+          "title": "Qualify representative Python, JS/TS, C/C++, Rust, Go and other actually required toolchains",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-05.03",
+          "title": "Test safe read/write and conversion on fixtures, size limits, portability and licensing",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-05.04",
+          "title": "Record native targets requiring separate machines; avoid unnecessary installations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Scoped compatibility matrix backed by reproducible fixture tests; unknown formats remain unknown.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-06",
+      "project": "AB",
+      "title": "Management views and reviewed status handoff",
+      "depends_on": [
+        "HMP-AB-02",
+        "HMP-ABC-04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-06.01",
+          "title": "Reconcile existing capability and engineering dashboards",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-06.02",
+          "title": "Validate read-only inventory, approval visibility, test results, diagnostics and documentation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-06.03",
+          "title": "Verify message and receipt identities through Comm in an approved non-mutating demonstration",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-06.04",
+          "title": "Add accessible UI status and operator review paths where existing scope requires",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Demonstrated reviewed status transfer and truthful view of provider/test/approval state.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-07",
+      "project": "AB",
+      "title": "Core candidate qualification",
+      "depends_on": [
+        "HMP-AB-03",
+        "HMP-AB-04",
+        "HMP-AB-05",
+        "HMP-AB-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-07.01",
+          "title": "Reproduce required scoped build and test suites including Windows regression",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-07.02",
+          "title": "Check Linux/Windows/macOS where available; separate platform coverage",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-07.03",
+          "title": "Verify versioned artifacts and failed-run preservation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-07.04",
+          "title": "Obtain independent review of existing core candidate",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact candidate regression and interface verification, review evidence and documented pending owner approval.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-08",
+      "project": "AB",
+      "title": "Complete remaining capability scope",
+      "depends_on": [
+        "HMP-AB-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-08.01",
+          "title": "Map remaining canonical AI, software, device, physical and integration requirements by applicable scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-08.02",
+          "title": "Qualify required adapters on authorised representative fixtures/devices; preserve owner authorisation boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-08.03",
+          "title": "Complete non-core management interfaces, documentation and package portability",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-08.04",
+          "title": "Resolve or explicitly classify every deferred requirement with owner",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Source-ID-by-source-ID evidence and disposition; no fabricated 100% coverage.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AB-09",
+      "project": "AB",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-AB-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AB-09.01",
+          "title": "Complete independent acceptance across approved scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-09.02",
+          "title": "Verify package, documentation, license and rollback",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-09.03",
+          "title": "Address remaining defects or obtain explicit scope decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AB-09.04",
+          "title": "Request owner merge and release approval",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Signed/reviewed exact-release evidence and owner release decision.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-01",
+      "project": "ABC",
+      "title": "Communication baseline and PR dependency repair",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-01.01",
+          "title": "Reconcile programme crosswalk B-series and federation requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-01.02",
+          "title": "Review #62–68 history, #68 conflict and current main revisions; preserve original qualification",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-01.03",
+          "title": "Inspect open review evidence and latest CI without modifying default branch",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-01.04",
+          "title": "Identify protocol version ownership between Bridge and Comm",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed compatibility baseline and remaining conflict list; no old pass treated as current acceptance.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-02",
+      "project": "ABC",
+      "title": "Versioned message and schema compatibility",
+      "depends_on": [
+        "HMP-ABC-01",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-02.01",
+          "title": "Map existing envelope, identity, acknowledgements and protocol versions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-02.02",
+          "title": "Verify legacy compatibility, explicit errors and existing public/private boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-02.03",
+          "title": "Reconcile MCP/A2A and other genuinely required message formats",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-02.04",
+          "title": "Preserve clear source references and conformance fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned message interoperability test results for supported formats.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-03",
+      "project": "ABC",
+      "title": "Durability and recovery qualification",
+      "depends_on": [
+        "HMP-ABC-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-03.01",
+          "title": "Verify current queue persistence, backup/restore, retries, event ordering and recovery using authorised synthetic records",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-03.02",
+          "title": "Test duplicate message handling and lost acknowledgements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-03.03",
+          "title": "Review concurrency, fencing and integrity regressions with independent reviewer",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-03.04",
+          "title": "Preserve failed and superseded observations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Durability/restore/replay evidence with no loss or duplicate accounting on supported tests.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-04",
+      "project": "ABC",
+      "title": "Read-only status and reviewer handoff",
+      "depends_on": [
+        "HMP-ABC-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-04.01",
+          "title": "Qualify reviewed report, receipt and acknowledgement exchange",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-04.02",
+          "title": "Confirm privacy labels, sanitized data and routing boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-04.03",
+          "title": "Test interrupted and resumed handoffs without external effect",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-04.04",
+          "title": "Reconcile open engineering handoff evidence across repos",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Verified status exchange, recoverable record identity and no conflation of delivery with implementation.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-05",
+      "project": "ABC",
+      "title": "Transport compatibility and defensive review",
+      "depends_on": [
+        "HMP-ABC-03",
+        "HMP-ABC-04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-05.01",
+          "title": "Review existing HTTP/TLS, WebSocket and local transport controls",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-05.02",
+          "title": "Verify approved transport interoperability and refusal behaviour in isolated fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-05.03",
+          "title": "Review version compatibility and protected diagnostic handling",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-05.04",
+          "title": "Validate management UI status and privacy boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned transport/management evidence; no unreviewed permission or network expansion.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-06",
+      "project": "ABC",
+      "title": "Federation and decentralised evidence readiness",
+      "depends_on": [
+        "HMP-ABC-05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-06.01",
+          "title": "Reconcile existing federation registry with Hive Mind and consumer requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-06.02",
+          "title": "Review supported signed status/provenance exchange and connection boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-06.03",
+          "title": "Evaluate Nostr/ledger references for public-safe metadata; keep private records off public relays",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-06.04",
+          "title": "Document offline and unavailable-network behaviour",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Approved non-mutating interoperability evidence; no external relay/service qualification without approval.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-07",
+      "project": "ABC",
+      "title": "Qualify core release candidate",
+      "depends_on": [
+        "HMP-ABC-03",
+        "HMP-ABC-04",
+        "HMP-ABC-05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-07.01",
+          "title": "Review exact current-base #68 or successor candidate",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-07.02",
+          "title": "Run relevant unit, integration, durability and supported hosted suites",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-07.03",
+          "title": "Obtain independent evidence for current revision and preserve pending owner merge approval",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Current-base qualified candidate, review receipt and no unresolved mandatory core regression.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-08",
+      "project": "ABC",
+      "title": "Complete programme crosswalk and consumers",
+      "depends_on": [
+        "HMP-ABC-06",
+        "HMP-ABC-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-08.01",
+          "title": "Reconcile every ABCOMM requirement ID and remaining integrations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-08.02",
+          "title": "Verify approved consumer compatibility across core and product repos",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-08.03",
+          "title": "Complete documentation, management UI and offline fallback",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-08.04",
+          "title": "Resolve protocol, adapter and privacy gaps without duplicating Bridge functionality",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Source requirements mapped to evidence, explicitly recorded gaps and applicable platform coverage.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ABC-09",
+      "project": "ABC",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-ABC-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ABC-09.01",
+          "title": "Independently review transport, persistence and consumer regressions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-09.02",
+          "title": "Verify release docs, versioning, licensing and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ABC-09.03",
+          "title": "Obtain owner acceptance and release decision",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact-release acceptance and supported transport matrix.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-01",
+      "project": "HM",
+      "title": "Permanent orchestrator scope reconciliation",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-01.01",
+          "title": "Reconcile Hive Mind main README retirement statement with owner's permanent coordinator decision and PRs #6–9",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-01.02",
+          "title": "Review existing core, collective, governance, task board and knowledge services",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-01.03",
+          "title": "Map Projects Pi as interim conversation; no Projects repo",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-01.04",
+          "title": "Reconcile v4.1 archive only from available verified artifact",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed canonical scope and responsibility map; preserve history and superseded decisions.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-02",
+      "project": "HM",
+      "title": "Portfolio registry and historic coverage",
+      "depends_on": [
+        "HMP-HM-01",
+        "HMP-P05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-02.01",
+          "title": "Integrate the 12 repository identities/default branches and wider inventory via existing records",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-02.02",
+          "title": "Reconcile requirement, defect, work, attempt, owner and evidence IDs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-02.03",
+          "title": "Validate stale, duplicate and conflicting records; retain history",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-02.04",
+          "title": "Map historical backfill cursors and unavailable sources",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed scope crosswalk and deterministic read-only audit; no duplicated authority.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-03",
+      "project": "HM",
+      "title": "Priority and dependency views",
+      "depends_on": [
+        "HMP-HM-02",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-03.01",
+          "title": "Represent the agreed milestone hierarchy, dependencies, blockers and explicit approval decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-03.02",
+          "title": "Provide reviewer-facing due/ready/blocked/accepted statuses and change history",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-03.03",
+          "title": "Record existing work ownership and pending manual handoffs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-03.04",
+          "title": "Test deterministic reporting and missing-scope warnings; keep unqualified external actions disabled",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewable dependency and progress views with explicit human decision points.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-04",
+      "project": "HM",
+      "title": "Obsidian, Graphify and progress projections",
+      "depends_on": [
+        "HMP-HM-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-04.01",
+          "title": "Reconcile existing vault and project matrix; preserve daily notes and prior failures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-04.02",
+          "title": "Derive linked Obsidian and TODO views from reviewed records; test replay/no-op and preservation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-04.03",
+          "title": "Qualify Graphify dependency and knowledge graph generation where installed",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-04.04",
+          "title": "Derive Grafana metrics and dashboard/authorized notification summaries with freshness and source links",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Repeatable projection verification on sample and reviewed records; disconnected views labelled pending.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-05",
+      "project": "HM",
+      "title": "Existing collective and handoff integration",
+      "depends_on": [
+        "HMP-HM-03",
+        "HMP-ABC-04",
+        "HMP-AB-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-05.01",
+          "title": "Review role definitions, existing approval and data boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-05.02",
+          "title": "Demonstrate model-neutral, read-only status handoff with Projects Pi using existing approved interfaces",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-05.03",
+          "title": "Reconcile receipt, signatures, record versions and review provenance",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-05.04",
+          "title": "Keep manual fallback and test paused/unavailable service behaviour",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Independent-reviewed status handoff on synthetic and approved evidence; no expansion of execution rights.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-06",
+      "project": "HM",
+      "title": "Governance, privacy and quality gate review",
+      "depends_on": [
+        "HMP-HM-04",
+        "HMP-HM-05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-06.01",
+          "title": "Reconcile PRs #6–9 and correct skipped audit test reporting",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-06.02",
+          "title": "Verify existing record validation, privacy, access checks, backup and restore",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-06.03",
+          "title": "Evaluate existing federation compatibility and owner decision logging",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-06.04",
+          "title": "Record Graphify, hosted and platform limitations without claiming unverified integration",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact-revision audit passes with no missing required tests; independent privacy/recovery review.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-07",
+      "project": "HM",
+      "title": "Core coordination qualification",
+      "depends_on": [
+        "HMP-HM-03",
+        "HMP-HM-04",
+        "HMP-HM-05",
+        "HMP-HM-06",
+        "HMP-AB-06",
+        "HMP-ABC-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-07.01",
+          "title": "Demonstrate reviewed preparation, progress reporting and completion evidence for a designated local build task",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-07.02",
+          "title": "Verify failure, retry, duplicate replay and handoff while preserving restrictions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-07.03",
+          "title": "Compare Obsidian/TODO/dashboard against source history",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-07.04",
+          "title": "Independently review and seek approval before changing Projects Pi from interim coordinator",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Qualified portfolio status/coordinator candidate with manual approval and documented fallback.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-08",
+      "project": "HM",
+      "title": "Complete portfolio integration",
+      "depends_on": [
+        "HMP-HM-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-08.01",
+          "title": "Map all active projects to status views, source requirements and reviewed milestones",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-08.02",
+          "title": "Resolve missing adapters, reports, accessibility, backups and evidence gaps",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-08.03",
+          "title": "Qualify supported integrations including appropriate privacy-preserving decentralised references",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-08.04",
+          "title": "Adopt accepted records for wider inventory without counting dormant dependencies as active projects",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Complete agreed portfolio scope registry with coverage and evidence; remaining external gates visible.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-HM-09",
+      "project": "HM",
+      "title": "Release readiness and operating handoff",
+      "depends_on": [
+        "HMP-HM-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-HM-09.01",
+          "title": "Independently verify progress accounting and reviewed coordination behaviour",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-09.02",
+          "title": "Test upgrade, backup, restore and documentation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-09.03",
+          "title": "Obtain owner approval of permanent coordinator and release",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-HM-09.04",
+          "title": "Preserve Projects Pi manual continuity and rollback path",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Owner-accepted coordinator release with exact revision, independent review and recovery evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-01",
+      "project": "AO",
+      "title": "Scope and predecessor reconciliation",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-01.01",
+          "title": "Map AONE work packages, crosswalk, Pi-Agent backlog and IDE-Workspace migration",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-01.02",
+          "title": "Verify source history, licensing, overlap, archive preservation and outstanding independent acceptance",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-01.03",
+          "title": "Reconcile older Hive Mind role descriptions with permanent coordinator decision",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-01.04",
+          "title": "Identify existing builds, harnesses and missing scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed scope/capability ownership, migration receipts and current baseline.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-02",
+      "project": "AO",
+      "title": "Workspace and engineering UX foundations",
+      "depends_on": [
+        "HMP-AO-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-02.01",
+          "title": "Verify existing workspace, repository and settings screens",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-02.02",
+          "title": "Implement/repair file navigation, editor, diff, search and resource visibility in original UI",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-02.03",
+          "title": "Validate accessible keyboard/touch layouts and local-first behaviour",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-02.04",
+          "title": "Qualify safe offline workspace operation, error reporting and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working original workspace UI and reviewed local backend/data contracts.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-03",
+      "project": "AO",
+      "title": "Engineering harness and review workflow",
+      "depends_on": [
+        "HMP-AO-02",
+        "HMP-AB-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-03.01",
+          "title": "Map existing harness rules, instruction hierarchy, checkers and fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-03.02",
+          "title": "Add missing required build/test evidence checks in the local development workflow",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-03.03",
+          "title": "Validate human review, stop/retry status and no-secret logs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-03.04",
+          "title": "Test portability and reproducible handoff fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Revision-bound harness tests and transparent approval/status handling.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-04",
+      "project": "AO",
+      "title": "Toolchain, language and file support",
+      "depends_on": [
+        "HMP-AO-03",
+        "HMP-AB-03",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-04.01",
+          "title": "Reconcile registered environments and supported tools",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-04.02",
+          "title": "Test selected code, documents, archives, structured data and creative/scientific formats within declared scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-04.03",
+          "title": "Qualify editor, debugger, diagnostics and package integration using approved local examples",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-04.04",
+          "title": "Record unsupported native devices and tools without claiming universal coverage",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Representative supported-language/format build and edit evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-05",
+      "project": "AO",
+      "title": "Visual development and creation modules",
+      "depends_on": [
+        "HMP-AO-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-05.01",
+          "title": "Reconcile original no-code/low-code, visual and manual engineering scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-05.02",
+          "title": "Review block/graph editor, design and project templates, import/export contracts",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-05.03",
+          "title": "Test accessibility, serialization, reversible changes and offline behavior",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-05.04",
+          "title": "Verify licensing for media, designs and integrations; no copied proprietary UI/assets",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working approved visual creation slice, roundtrip and accessibility tests.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-06",
+      "project": "AO",
+      "title": "Shared interface integrations",
+      "depends_on": [
+        "HMP-AO-03",
+        "HMP-ABC-04",
+        "HMP-HM-05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-06.01",
+          "title": "Use existing versioned Bridge and Comm interfaces for reviewed results and status",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-06.02",
+          "title": "Reconcile Hive Mind authoritative identifiers and model-neutral handoff",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-06.03",
+          "title": "Verify Ergo/Genesis integration contracts using synthetic/approved fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-06.04",
+          "title": "Demonstrate read-only progress and approval state with no unintended outbound actions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact-contract integration and rollback evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-07",
+      "project": "AO",
+      "title": "Core engineering workspace qualification",
+      "depends_on": [
+        "HMP-AO-04",
+        "HMP-AO-05",
+        "HMP-AO-06",
+        "HMP-AB-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-07.01",
+          "title": "Build and test an approved local project through the existing user-facing harness",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-07.02",
+          "title": "Verify reports, file changes and recovery independently; preserve review gates",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-07.03",
+          "title": "Run applicable desktop/browser smoke tests and access controls",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-07.04",
+          "title": "Verify status/acceptance display without claiming release completion",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Independent-reviewed local engineering workspace scenario with exact build and platform evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-08",
+      "project": "AO",
+      "title": "Complete broader engineering environment scope",
+      "depends_on": [
+        "HMP-AO-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-08.01",
+          "title": "Reconcile remaining UI, extensions, creative, scientific, research and second-brain requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-08.02",
+          "title": "Qualify required cross-device layouts, packages and offline workflows",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-08.03",
+          "title": "Complete privacy-preserving decentralised status/data interfaces where applicable",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-08.04",
+          "title": "Resolve migration lineage, documentation, performance and install/restore defects",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Mapped and independently assessable full scope with unsupported/deferred items recorded explicitly.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-AO-09",
+      "project": "AO",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-AO-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-AO-09.01",
+          "title": "Verify full supported product packages, versioning and accessibility",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-09.02",
+          "title": "Review migration/retirement approvals and documentation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-AO-09.03",
+          "title": "Complete independent acceptance and owner release decision",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Accepted exact-release package and migration/recovery evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-01",
+      "project": "ERG",
+      "title": "Product scope and existing stage reconciliation",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-01.01",
+          "title": "Reconcile requirements registry, scope expansions, prior qualification stages and attestation history",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-01.02",
+          "title": "Preserve original identity and licensing/provenance corrections; avoid recreating proprietary UI",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-01.03",
+          "title": "Review stale branches, fixtures and current CI",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-01.04",
+          "title": "Map workflow dependencies on the core",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed requirement/stage baseline with original IDs and defects.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-02",
+      "project": "ERG",
+      "title": "Original business workspace UI and API",
+      "depends_on": [
+        "HMP-ERG-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-02.01",
+          "title": "Qualify original dashboard, roles, project views and accessible navigation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-02.02",
+          "title": "Verify local/demo versus configured backend distinctions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-02.03",
+          "title": "Repair missing schema, data loading, error and offline states",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-02.04",
+          "title": "Test credential-free setup and privacy-preserving exports",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working original UI/backend slice with truthful configured/demo states.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-03",
+      "project": "ERG",
+      "title": "Business and engineering review lifecycle",
+      "depends_on": [
+        "HMP-ERG-02",
+        "HMP-HM-03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-03.01",
+          "title": "Reconcile existing company/team, task, review, status and evidence models",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-03.02",
+          "title": "Test task records, progress, approval and defect lifecycle with synthetic business data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-03.03",
+          "title": "Verify audit, budget/status transparency and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-03.04",
+          "title": "Separate proposals from actual external business actions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewable workflow and lifecycle fixtures; no unapproved external business operation.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-04",
+      "project": "ERG",
+      "title": "Shared core integration",
+      "depends_on": [
+        "HMP-ERG-03",
+        "HMP-AO-06",
+        "HMP-ABC-04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-04.01",
+          "title": "Version and test approved status/handoff contracts with Hive Mind and Aetherius ONE",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-04.02",
+          "title": "Reconcile existing Agent-Bridge interfaces and qualified integration evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-04.03",
+          "title": "Verify model-neutral report and independent acceptance import",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-04.04",
+          "title": "Preserve approval and scope boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact-version, non-mutating interoperability and reviewed local evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-05",
+      "project": "ERG",
+      "title": "Evidence, attestation and security gates",
+      "depends_on": [
+        "HMP-ERG-04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-05.01",
+          "title": "Reconcile attestation and existing stage-specific verification controls",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-05.02",
+          "title": "Review revision binding, trust and negative tests without bypassing any protection",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-05.03",
+          "title": "Verify offline backup, restore and failure reporting",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-05.04",
+          "title": "Independently review core workflow and protected configuration handling",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Verified evidence and reviewed operating constraints for the candidate.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-06",
+      "project": "ERG",
+      "title": "Core workflow qualification",
+      "depends_on": [
+        "HMP-ERG-05",
+        "HMP-HM-05",
+        "HMP-AO-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-06.01",
+          "title": "Run an approved local workflow using designated sample project and review roles",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-06.02",
+          "title": "Verify history, evidence import, rejection and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-06.03",
+          "title": "Reconcile actual stage acceptance counters and prior failures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-06.04",
+          "title": "Obtain independent reviewer evidence and owner approval gates",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed core business/engineering workflow scenario; distinct implementation and acceptance.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-07",
+      "project": "ERG",
+      "title": "Complete product operations scope",
+      "depends_on": [
+        "HMP-ERG-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-07.01",
+          "title": "Map remaining business, resource, reports, integrations and accessibility requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-07.02",
+          "title": "Test local/optional service states without live payments or private data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-07.03",
+          "title": "Qualify supported desktop/mobile/web delivery and appropriate decentralised records",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-07.04",
+          "title": "Review documentation, licensing, backups and operating limitations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "All approved product requirements testable, with explicit disabled or pending external capabilities.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-ERG-08",
+      "project": "ERG",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-ERG-07",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-ERG-08.01",
+          "title": "Complete independent acceptance and security/UX regressions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-08.02",
+          "title": "Publish reviewed documentation and packages",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-ERG-08.03",
+          "title": "Obtain owner approval before release, commercial integrations or spend",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact-release acceptance and recovery evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-01",
+      "project": "GEN",
+      "title": "Canonical project and persistent organism scope",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-01.01",
+          "title": "Reconcile Genesis-Model absorption; preserve source archives, identity and history",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-01.02",
+          "title": "Import canonical 102-section and low-bit handoff scope, capability registry and unresolved private sources",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-01.03",
+          "title": "Define identity, memory, cognition, embodiment, model and governance ownership",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-01.04",
+          "title": "Verify actual model/training artifacts and previous experimental results",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed scope crosswalk and artifact/provenance inventory; no claims about missing source history.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-02",
+      "project": "GEN",
+      "title": "Identity, memory and governance foundations",
+      "depends_on": [
+        "HMP-GEN-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-02.01",
+          "title": "Reconcile existing one-Genesis-per-user identity, consent and persistent state design",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-02.02",
+          "title": "Review protected memory, user controls, retention and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-02.03",
+          "title": "Test local identity isolation, data export/restore and state integrity using fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-02.04",
+          "title": "Evaluate digital-organism abstractions as software representations; label speculative biology as research",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Verified local state and privacy evidence, explicit identity/governance boundaries.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-03",
+      "project": "GEN",
+      "title": "Data, corpus and tokenizer preparation",
+      "depends_on": [
+        "HMP-GEN-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-03.01",
+          "title": "Catalogue licensed/consented training and evaluation sources with provenance, retention and exclusions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-03.02",
+          "title": "Deduplicate and separate train/validation/test data; detect contamination",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-03.03",
+          "title": "Validate tokenizer, dataset schema and reproducible corpus stats",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-03.04",
+          "title": "Preserve prior corpus and tokenizer evidence as historical rather than overwriting",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned approved corpus manifest, fixed held-out evaluation set and tokenizer tests.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-04",
+      "project": "GEN",
+      "title": "Compute and model architecture experiments",
+      "depends_on": [
+        "HMP-GEN-03",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-04.01",
+          "title": "Reconcile binary, low-bit, ternary and virtual-compute model research",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-04.02",
+          "title": "Establish reproducible small CPU experiments with pinned configurations, seeds, checkpoints and resource measurements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-04.03",
+          "title": "Test numerical correctness and checkpoint loading; compare alternatives under equal budget",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-04.04",
+          "title": "Keep unsupported hardware/quantum research as experimental, not native functionality",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reproducible baseline training smoke and measured resource/evaluation reports.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-05",
+      "project": "GEN",
+      "title": "Training and evaluation progression",
+      "depends_on": [
+        "HMP-GEN-04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-05.01",
+          "title": "Run approved small-scale experiments within existing resources",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-05.02",
+          "title": "Compare loss and task quality against fixed baselines; log failures and limits",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-05.03",
+          "title": "Evaluate dataset contamination, calibration, safety and generalization",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-05.04",
+          "title": "Decide scaling/fine-tuning steps from evidence; no unapproved compute expenditure",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned checkpoints and reproducible experiment reports, no invented performance or scale.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-06",
+      "project": "GEN",
+      "title": "Model-neutral inference and memory interfaces",
+      "depends_on": [
+        "HMP-GEN-02",
+        "HMP-GEN-04",
+        "HMP-AB-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-06.01",
+          "title": "Reconcile inference, retrieval, registry and local status APIs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-06.02",
+          "title": "Verify offline model loader, memory retrieval, safe fallback and user controls",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-06.03",
+          "title": "Test compatible model swapping without losing approved identity or state",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-06.04",
+          "title": "Qualify minimal original local interface; report capability and resource limitations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned local inference and state continuity evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-07",
+      "project": "GEN",
+      "title": "World model and embodiment research",
+      "depends_on": [
+        "HMP-GEN-02",
+        "HMP-GEN-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-07.01",
+          "title": "Reconcile world-model, sensory, simulation and digital organism requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-07.02",
+          "title": "Validate bounded simulated fixtures and user-controlled permissions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-07.03",
+          "title": "Review privacy/consent, physical hardware readiness and experimental assumptions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-07.04",
+          "title": "Keep real-world actuation and unqualified devices disabled pending separate review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Measured simulation and research evidence; no unsupported claim of physical or autonomous capability.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-08",
+      "project": "GEN",
+      "title": "Native model comparative qualification",
+      "depends_on": [
+        "HMP-GEN-05",
+        "HMP-GEN-06",
+        "HMP-P07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-08.01",
+          "title": "Assess native model against approved alternatives using identical held-out tasks and resources",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-08.02",
+          "title": "Verify model identity, tool-neutral responses, refusal/safety and failure recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-08.03",
+          "title": "Record quality, latency, memory, energy and reproducibility",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-08.04",
+          "title": "Independent evaluator reviews results and suitability; preserve third-party fallback",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Independent model assessment report with approval required for any replacement.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-09",
+      "project": "GEN",
+      "title": "Complete Genesis product scope",
+      "depends_on": [
+        "HMP-GEN-07",
+        "HMP-GEN-08"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-09.01",
+          "title": "Reconcile all remaining cognition, learning, identity, memory, research and interface requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-09.02",
+          "title": "Qualify approved persistence, retrieval/authorship, model registry and cross-device status functions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-09.03",
+          "title": "Test data protection, recovery, supported platforms and appropriate decentralised interoperability",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-09.04",
+          "title": "Keep theoretical capabilities explicitly experimental; request scope decisions for untestable research",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Canonical requirement evidence and reviewed capability classifications; no unsupported claims of consciousness or general intelligence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-GEN-10",
+      "project": "GEN",
+      "title": "Genesis release and substitution gate",
+      "depends_on": [
+        "HMP-GEN-09",
+        "HMP-P06",
+        "HMP-P08"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-GEN-10.01",
+          "title": "Verify model artifact hashes, model/data documentation, licences and reproducibility",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-10.02",
+          "title": "Complete independent product and model acceptance",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-10.03",
+          "title": "Approve release, model defaults, privacy and rollback separately",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-GEN-10.04",
+          "title": "Preserve native and alternative model paths as qualified",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Owner-approved release and model integration decision, independent evidence and reproducible rollback.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-01",
+      "project": "OS",
+      "title": "Native OS scope and consolidation baseline",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-01.01",
+          "title": "Reconcile registry P0–P31 and current master scope, legacy coverage, native/kernel and acceptance tracks",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-01.02",
+          "title": "Map Universal-Bridge, Poietek and IDE-Workspace/Aetherius ONE ownership and authorised absorption; protect originals until reviewed",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-01.03",
+          "title": "Verify existing boot and package evidence against exact heads",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-01.04",
+          "title": "Classify targets as native OS, host app, VM/emulation, experimental or unsupported",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed native/product scope, migration checks and baseline; Aetherius OS default branch master recorded.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-02",
+      "project": "OS",
+      "title": "Binary kernel and firmware baseline",
+      "depends_on": [
+        "HMP-OS-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-02.01",
+          "title": "Reconcile bootloader, UEFI/firmware, kernel entry, exception, memory and scheduling scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-02.02",
+          "title": "Review current VM boot evidence and safely reproduce in approved emulation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-02.03",
+          "title": "Verify basic diagnostics, reproducible image and recovery path",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-02.04",
+          "title": "Distinguish image build, firmware acceptance, kernel boot and native hardware qualification",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact image and VM boot results with logs; physical hardware unverified unless independently tested.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-03",
+      "project": "OS",
+      "title": "Core system services and security",
+      "depends_on": [
+        "HMP-OS-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-03.01",
+          "title": "Map filesystem, storage, IPC, process/resource management, network and driver abstractions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-03.02",
+          "title": "Verify secure defaults, user identity, permission boundaries, updates, recovery and backup in controlled VM fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-03.03",
+          "title": "Review firewall, application isolation and settings requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-03.04",
+          "title": "Test crash handling, offline operation and accessibility of recovery views",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Core services and defensive regression evidence on supported substrate.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-04",
+      "project": "OS",
+      "title": "Device and hardware abstraction",
+      "depends_on": [
+        "HMP-OS-03",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-04.01",
+          "title": "Reconcile binary substrate platform support; map x86-64/ARM64/RISC-V and relevant devices",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-04.02",
+          "title": "Review supported drivers, input/output, sensors, displays, power and portability",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-04.03",
+          "title": "Qualify VM, desktop, tablet, phone and embedded profiles only where feasible",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-04.04",
+          "title": "Define physical-hardware test needs and preserve experimentally unsupported cases",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Compatibility matrix with test environment per target; no blanket native claims.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-05",
+      "project": "OS",
+      "title": "Ternary and quantum research boundaries",
+      "depends_on": [
+        "HMP-OS-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-05.01",
+          "title": "Review ternary and quantum design documents, simulation and current feature flags",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-05.02",
+          "title": "Validate arithmetic and interfaces on bounded reproducible simulations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-05.03",
+          "title": "Compare theoretical and measured performance, resource needs and physical limitations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-05.04",
+          "title": "Keep native hardware claims and unqualified experimental modules separately disabled",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Research and simulation evidence, clearly labelled; owner decisions on release applicability.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-06",
+      "project": "OS",
+      "title": "System shell and original core experience",
+      "depends_on": [
+        "HMP-OS-03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-06.01",
+          "title": "Reconcile original desktop/shell, launcher, settings and cross-device navigation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-06.02",
+          "title": "Implement/repair accessibility, localisation, touch/keyboard, multiuser and offline UI where approved",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-06.03",
+          "title": "Verify privacy controls including child/family policies, camera/mic consent and activity logging",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-06.04",
+          "title": "Test system update/restore interface, usability and crash recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working original shell using qualified services with accessibility and privacy review.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-07",
+      "project": "OS",
+      "title": "Ecosystem integration and application runtime",
+      "depends_on": [
+        "HMP-OS-06",
+        "HMP-P07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-07.01",
+          "title": "Connect approved versioned Genesis, Aetherius ONE, Agent-Bridge, Comm and Hive Mind status/data interfaces",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-07.02",
+          "title": "Reconcile MAT, financial, supply chain, Ergynth and Passive tools as separately versioned optional modules",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-07.03",
+          "title": "Verify safe app packaging, content import/export and offline fallback",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-07.04",
+          "title": "Use scoped original app templates and avoid duplicating shared implementations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed representative local ecosystem workflow with dependency/version evidence; no forced live service use.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-08",
+      "project": "OS",
+      "title": "Application and platform product scope",
+      "depends_on": [
+        "HMP-OS-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-08.01",
+          "title": "Group required productivity, creative/media, commerce, education, scientific, communications and developer apps by existing ownership",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-08.02",
+          "title": "Complete core app/service APIs, original interfaces and user workflows within approved requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-08.03",
+          "title": "Test privacy-preserving decentralised storage/addressing only when applicable",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-08.04",
+          "title": "Qualify updates, migrations, accessibility, performance and support across declared devices",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Each mandatory application/workflow mapped to qualified implementation or explicit owner-approved deferred scope.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-09",
+      "project": "OS",
+      "title": "Integrated OS qualification",
+      "depends_on": [
+        "HMP-OS-04",
+        "HMP-OS-05",
+        "HMP-OS-08"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-09.01",
+          "title": "Run supported VM/kernel/service/shell integration suites",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-09.02",
+          "title": "Independently check native hardware when available; label emulation distinctly",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-09.03",
+          "title": "Verify installation, upgrade, backup/restore, energy and performance on supported profiles",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-09.04",
+          "title": "Review release risks and compatibility with stable ecosystem interfaces",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Revision-bound evidence matrix for supported OS release; research claims separately classified.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-OS-10",
+      "project": "OS",
+      "title": "OS release readiness",
+      "depends_on": [
+        "HMP-OS-09",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-OS-10.01",
+          "title": "Resolve mandatory boot, service, package and user-facing defects",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-10.02",
+          "title": "Confirm licenses, predecessor absorption approval, hardware limitations and rollback",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-OS-10.03",
+          "title": "Independently accept release scope and request owner approval",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Verified install/recovery package, release decision and supported target matrix.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-01",
+      "project": "MAT",
+      "title": "Scientific scope and evidence inventory",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-01.01",
+          "title": "Reconcile 0000 origin state and 0001–0118 elements, canonical YAML/schema and book content",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-01.02",
+          "title": "Review scope register, source registry and existing acceptance/benchmark evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-01.03",
+          "title": "Classify empirical facts, models, hypotheses, new proposed material states and unsupported claims",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-01.04",
+          "title": "Identify missing source, copyright and data-license coverage",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed corpus/source coverage and scientific evidence classifications.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-02",
+      "project": "MAT",
+      "title": "Schema, provenance and data validation",
+      "depends_on": [
+        "HMP-MAT-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-02.01",
+          "title": "Validate records, units, uncertainty, identifiers, citations and conversion rules",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-02.02",
+          "title": "Repair inconsistent field values and schema/version migrations with source citations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-02.03",
+          "title": "Preserve conflicting source measurements and experimental context",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-02.04",
+          "title": "Test deterministic index generation and data roundtrips",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reproducible canonical data validation with traceable sources and unresolved ambiguity register.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-03",
+      "project": "MAT",
+      "title": "Element, material and transformation coverage",
+      "depends_on": [
+        "HMP-MAT-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-03.01",
+          "title": "Reconcile all element records and required properties, states and transformations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-03.02",
+          "title": "Expand missing material families, compounds/composites and structure/property relationships from verified research",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-03.03",
+          "title": "Record thermodynamic and kinetic limits, conditions and measurement uncertainty",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-03.04",
+          "title": "Review experimentally unverified or speculative entries explicitly",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Source-linked scientific coverage with per-field validation; hypotheses not represented as facts.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-04",
+      "project": "MAT",
+      "title": "Codex book, reader and editorial pipeline",
+      "depends_on": [
+        "HMP-MAT-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-04.01",
+          "title": "Qualify existing book and generated indexes, chapter navigation, search, print and offline support",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-04.02",
+          "title": "Repair reader accessibility, keyboard/touch layout, citations and source links",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-04.03",
+          "title": "Validate generated assets from canonical source; preserve prior editions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-04.04",
+          "title": "Review editorial content and scientific accuracy independently",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Versioned reproducible reader/book build and quality checks.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-05",
+      "project": "MAT",
+      "title": "Research studio and data management",
+      "depends_on": [
+        "HMP-MAT-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-05.01",
+          "title": "Reconcile existing studio, authoring, review and import/export scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-05.02",
+          "title": "Validate dataset queries, visualization and records editing in approved workflows",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-05.03",
+          "title": "Test protections against corrupt inputs and preservation of original data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-05.04",
+          "title": "Implement appropriate local backend/API management where required",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working local reader/research data interface, validation and audit trail.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-06",
+      "project": "MAT",
+      "title": "Scientific integration with Genesis and OS",
+      "depends_on": [
+        "HMP-MAT-03",
+        "HMP-MAT-05",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-06.01",
+          "title": "Define versioned read-only knowledge interface, source citations and units",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-06.02",
+          "title": "Verify representative data retrieval by approved Genesis/Aetherius clients",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-06.03",
+          "title": "Qualify offline data package and uncertainty communication",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-06.04",
+          "title": "Keep protected or unreviewed source material out of public ledger projections; use hashes/metadata when appropriate",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Source-bound read-only interoperability and versioned data package tests.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-07",
+      "project": "MAT",
+      "title": "Cross-platform, research validation and release build",
+      "depends_on": [
+        "HMP-MAT-03",
+        "HMP-MAT-04",
+        "HMP-MAT-05",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-07.01",
+          "title": "Verify reader across supported browsers and desktop/mobile/tablet contexts",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-07.02",
+          "title": "Review quantitative calculations, physical/chemical assumptions, provenance and benchmarks",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-07.03",
+          "title": "Test package rebuild, import/export, backup and accessibility",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-07.04",
+          "title": "Obtain independent subject-matter review for claims requiring expertise",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Scientific and software evidence per exact release candidate; not every field automatically independently verified.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-08",
+      "project": "MAT",
+      "title": "Complete MAT approved scope",
+      "depends_on": [
+        "HMP-MAT-06",
+        "HMP-MAT-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-08.01",
+          "title": "Map remaining codex, research, visualization, data, reader and platform requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-08.02",
+          "title": "Address independently identified issues and missing evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-08.03",
+          "title": "Verify appropriate decentralised data provenance only where required",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-08.04",
+          "title": "Record limitations and experimentation/owner decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Complete mapped mandatory scope and qualified core scientific workflows.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-MAT-09",
+      "project": "MAT",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-MAT-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-MAT-09.01",
+          "title": "Review publication licences, scientific citations, accessibility and reproducibility",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-09.02",
+          "title": "Complete independent scientific/software acceptance and owner release decision",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-MAT-09.03",
+          "title": "Preserve archival editions and correction policy",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed published edition and exact-revision data/software release evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-01",
+      "project": "BC",
+      "title": "3D+ graph architecture and source reconciliation",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-01.01",
+          "title": "Reconcile existing roadmap phases 0–18 and latest owner design: main canonical chain plus divergences/convergences, arbitrary edges and nested blocks",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-01.02",
+          "title": "Define graph semantics independent of physical angular labels or fixed XYZ ports",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-01.03",
+          "title": "Map domains, apps, services and content references; keep bulk content off-consensus",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-01.04",
+          "title": "Classify economic, production and research scope; preserve prototype evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed graph specification, constraints and scope; coordinate display is not consensus.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-02",
+      "project": "BC",
+      "title": "Graph primitives and state correctness",
+      "depends_on": [
+        "HMP-BC-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-02.01",
+          "title": "Reconcile canonical graph/node encoding, parent/reference semantics and graph invariants",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-02.02",
+          "title": "Qualify deterministic state roots, graph traversal, forks/convergence and integer amount representation on synthetic data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-02.03",
+          "title": "Test persistence, recovery, invalid cases and version migrations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-02.04",
+          "title": "Preserve old prototypes and compare graph vs projected visualization",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Deterministic local graph/state tests and migration proof.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-03",
+      "project": "BC",
+      "title": "Identity, integrity and defensive test scope",
+      "depends_on": [
+        "HMP-BC-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-03.01",
+          "title": "Review existing cryptographic primitives and identity/permission contracts against accepted standards",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-03.02",
+          "title": "Verify tamper/replay rejection on local synthetic fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-03.03",
+          "title": "Review consent, privacy and off-chain data retention; no private material on immutable ledgers",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-03.04",
+          "title": "Obtain independent defensive security review before any network deployment",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Local integrity and privacy qualification with standard-based validation; no production trust claim.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-04",
+      "project": "BC",
+      "title": "Consensus and distributed simulation",
+      "depends_on": [
+        "HMP-BC-03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-04.01",
+          "title": "Compare available prototype consensus interfaces and finality rules",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-04.02",
+          "title": "Simulate bounded local nodes, divergence/convergence, recovery and inconsistent data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-04.03",
+          "title": "Measure correctness, throughput and resource costs using controlled datasets",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-04.04",
+          "title": "Record limitations, attack-resistance review needs and unsupported designs without deploying a network",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reproducible closed simulation, invariant tests and measured limitations.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-05",
+      "project": "BC",
+      "title": "Domain addressing and content storage",
+      "depends_on": [
+        "HMP-BC-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-05.01",
+          "title": "Qualify unique site/domain/block identifiers, sub-block composition and independent content references",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-05.02",
+          "title": "Test content hash validation, version history, local storage recovery and offline resolution",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-05.03",
+          "title": "Design gateway as an optional reviewed local prototype; avoid automatic public publication",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-05.04",
+          "title": "Link privacy, ownership and content licensing rules",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Local domain/app-block mock flow with deterministic addressing and content verification.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-06",
+      "project": "BC",
+      "title": "Original explorer, APIs and integration contracts",
+      "depends_on": [
+        "HMP-BC-04",
+        "HMP-BC-05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-06.01",
+          "title": "Reconcile existing explorer frontend, graph view, backend API and schemas",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-06.02",
+          "title": "Test arbitrary-degree graph rendering, nested nodes, search and accessible navigation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-06.03",
+          "title": "Verify documented SDK/read-only status and data export interfaces",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-06.04",
+          "title": "Qualify small privacy-safe evidence links for portfolio projects without public publication",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working original explorer and local graph API; interoperability contract tests.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-07",
+      "project": "BC",
+      "title": "Economy and interoperability research",
+      "depends_on": [
+        "HMP-BC-04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-07.01",
+          "title": "Map token, mock settlement, DEX, referral and cross-chain requirements as separate scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-07.02",
+          "title": "Use offline/test fixtures and deterministic accounting; no real asset transfers or live wallets",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-07.03",
+          "title": "Evaluate governance, legal review needs, failure modes and independent safety criteria",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-07.04",
+          "title": "Keep speculative protocols/research separated from approved release scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Simulation evidence, explicit legal/owner gates and no live economic execution.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-08",
+      "project": "BC",
+      "title": "Integrated local platform qualification",
+      "depends_on": [
+        "HMP-BC-06",
+        "HMP-BC-07",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-08.01",
+          "title": "Qualify the agreed local ledger, explorer, domain mapping and supported client workflows",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-08.02",
+          "title": "Test backup/restore, compatibility, graph invariants and resource scaling",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-08.03",
+          "title": "Review decentralised interoperability on permitted test environments only",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-08.04",
+          "title": "Obtain independent assurance before any production or public network proposal",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Exact local release candidate and separate classifications for simulation, research and production readiness.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-BC-09",
+      "project": "BC",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-BC-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-BC-09.01",
+          "title": "Close agreed prototype/release requirements and independent review findings",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-09.02",
+          "title": "Document not-yet-qualified networking, economy and deployment features",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-BC-09.03",
+          "title": "Obtain owner decision for release scope; production requirements separately reviewed",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Owner-accepted release scope, reproducibility and known limits; no claim of global internet migration.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-01",
+      "project": "FIN",
+      "title": "Financial scope, requirements and baseline",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-01.01",
+          "title": "Reconcile FIN-0001–0005, current derived requirement corpus and evidence archives",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-01.02",
+          "title": "Map ledger, data, capital, portfolio, risk, execution, learning and simulation requirements",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-01.03",
+          "title": "Distinguish simulated data, paper trading and live actions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-01.04",
+          "title": "Review latest exact-head tests and external data/licensing limitations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed requirement and data baseline; explicit paper/live boundary.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-02",
+      "project": "FIN",
+      "title": "Deterministic ledger and financial data",
+      "depends_on": [
+        "HMP-FIN-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-02.01",
+          "title": "Qualify double-entry ledger, reconciliation, cash, currency and integer/decimal calculations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-02.02",
+          "title": "Test dataset provenance, timestamping, currencies, rounding, corporate actions where in scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-02.03",
+          "title": "Verify account/report integrity and backup/restore",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-02.04",
+          "title": "Preserve test environment without real customer or account data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Deterministic reconciliation and accounting test evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-03",
+      "project": "FIN",
+      "title": "Risk and approval policy enforcement",
+      "depends_on": [
+        "HMP-FIN-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-03.01",
+          "title": "Review existing AI-proposes-only, deterministic policy and risk checks, emergency stop and promotion rules",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-03.02",
+          "title": "Verify rejection, simulated loss/stress, missing-data and recovery tests",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-03.03",
+          "title": "Keep live execution disabled; separate regulatory and owner decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-03.04",
+          "title": "Independently review policy and test assumptions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed risk and safety evidence, explicit simulated environment.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-04",
+      "project": "FIN",
+      "title": "Research, analytics and simulation engines",
+      "depends_on": [
+        "HMP-FIN-02",
+        "HMP-FIN-03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-04.01",
+          "title": "Reconcile portfolio/asset, market data, research, analytics, strategies and risk simulation scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-04.02",
+          "title": "Validate formulae and benchmark assumptions with fixed synthetic/approved historical datasets",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-04.03",
+          "title": "Test costs, slippage, exposures and uncertainty in paper mode",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-04.04",
+          "title": "Document model limits, no claims of returns and no personalised investment recommendations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reproducible analytics and paper simulation evidence; no live trading.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-05",
+      "project": "FIN",
+      "title": "Financial dashboard and services",
+      "depends_on": [
+        "HMP-FIN-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-05.01",
+          "title": "Qualify original frontend, backend API, reporting, admin, accessibility and exports",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-05.02",
+          "title": "Verify user roles, privacy, input validation, error handling and offline mode",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-05.03",
+          "title": "Test charts, portfolio and audit data against ledger source",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-05.04",
+          "title": "Document data licensing and safe local setup",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Working local dashboard/backend and ledger-consistent reports.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-06",
+      "project": "FIN",
+      "title": "Ecosystem contracts",
+      "depends_on": [
+        "HMP-FIN-03",
+        "HMP-FIN-05",
+        "HMP-P03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-06.01",
+          "title": "Reconcile existing integration handoff with Comm and Genesis reporting",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-06.02",
+          "title": "Test read-only financial status and approved local data fixtures with Ergynth, Supply Chain and OS",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-06.03",
+          "title": "Define optional privacy-preserving decentralised evidence references without financial/identity disclosure",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-06.04",
+          "title": "Preserve live payment, exchange and wallet gates",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed non-mutating integration and documented interfaces.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-07",
+      "project": "FIN",
+      "title": "Independent financial software validation",
+      "depends_on": [
+        "HMP-FIN-04",
+        "HMP-FIN-05",
+        "HMP-FIN-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-07.01",
+          "title": "Validate calculations and scenario results with independent domain review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-07.02",
+          "title": "Audit paper simulation, policy, privacy, security and backup/restore",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-07.03",
+          "title": "Qualify supported desktop/mobile/browser builds, accessibility and exports",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-07.04",
+          "title": "Reconcile current evidence and release limits",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Independent software/calculation evidence at exact revision, paper-only qualified scope.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-08",
+      "project": "FIN",
+      "title": "Complete approved platform scope",
+      "depends_on": [
+        "HMP-FIN-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-08.01",
+          "title": "Map all remaining financial requirements to implemented, tested or formally deferred work",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-08.02",
+          "title": "Close missing analytics, reports, accessibility and interfaces",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-08.03",
+          "title": "Complete operational docs, evidence and platform compatibility",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-08.04",
+          "title": "Keep live actions, financial service/regulatory approvals and external data providers separate",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Qualified agreed non-live product scope with explicit external approvals pending where applicable.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-FIN-09",
+      "project": "FIN",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-FIN-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-FIN-09.01",
+          "title": "Obtain independent acceptance and owner approval of defined product scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-09.02",
+          "title": "Validate packages, policies, privacy, compliance review and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-FIN-09.03",
+          "title": "No live account, investment, payment or trade activation without separate approval",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Accepted release of the defined offline/paper product; live readiness never inferred.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-01",
+      "project": "SC",
+      "title": "Supply chain scope, decisions and baseline",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-01.01",
+          "title": "Reconcile public report, backend/frontend features and owner decisions OD-001 to OD-005",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-01.02",
+          "title": "Map current real requirements for commerce, labour/trades, construction, digital, transport, food and retail",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-01.03",
+          "title": "Verify test baseline, offline versus live state and service endpoints",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-01.04",
+          "title": "Obtain/record licensing and external deployment decisions without inferring sibling licences",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed requirements and decisions register; new licence only by owner.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-02",
+      "project": "SC",
+      "title": "Catalogue, procurement and inventory core",
+      "depends_on": [
+        "HMP-SC-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-02.01",
+          "title": "Qualify products/services, supplier, RFQ/quotes, scoring, awards and purchase records on synthetic data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-02.02",
+          "title": "Verify stock, reorder, demand and landed-cost calculations",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-02.03",
+          "title": "Test workflow integrity, validation and auditability",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-02.04",
+          "title": "Review data schemas and migration/backup fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "End-to-end simulated procurement and inventory evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-03",
+      "project": "SC",
+      "title": "Fulfilment, returns and recommerce",
+      "depends_on": [
+        "HMP-SC-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-03.01",
+          "title": "Qualify order, fulfilment, shipment, receipts and returns workflows",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-03.02",
+          "title": "Verify stock transitions, quality checks, refunds recorded-not-paid and internal recommerce",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-03.03",
+          "title": "Test channels including cold-chain and services on approved fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-03.04",
+          "title": "Keep external marketplace publishing and payments disabled unless separately authorised",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Synthetic lifecycle and inventory/reconciliation acceptance evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-04",
+      "project": "SC",
+      "title": "Logistics, twins and robotics simulation",
+      "depends_on": [
+        "HMP-SC-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-04.01",
+          "title": "Review routing, scheduling, fleet, disruption digital twin and performance models",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-04.02",
+          "title": "Validate constraints and results using simulated or permitted synthetic cases",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-04.03",
+          "title": "Verify user-visible exception handling and data quality",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-04.04",
+          "title": "Review physical fleet integration separately; no unapproved physical actuation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Measured simulation evidence and explicit real-world hardware limits.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-05",
+      "project": "SC",
+      "title": "Full-stack workflows and experience",
+      "depends_on": [
+        "HMP-SC-02",
+        "HMP-SC-03"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-05.01",
+          "title": "Qualify accessible responsive frontend, API, demo/live parity and local setup",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-05.02",
+          "title": "Test user roles, errors, privacy, audit, invoice/export and reporting",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-05.03",
+          "title": "Repair stale generated offline pages and public report evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-05.04",
+          "title": "Test supported browsers/devices and offline behaviour",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Revision-bound original frontend/backend workflows and parity evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-06",
+      "project": "SC",
+      "title": "Cross-project interfaces",
+      "depends_on": [
+        "HMP-SC-03",
+        "HMP-SC-05",
+        "HMP-P03",
+        "HMP-FIN-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-06.01",
+          "title": "Test approved local status/data interfaces with Genesis, Comm, Ergynth and Financial AI System",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-06.02",
+          "title": "Reconcile commercial, marketplace and accounting records without duplicate data",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-06.03",
+          "title": "Qualify Nostr/ledger metadata only where safe and in scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-06.04",
+          "title": "Preserve external listings, provider, refund and payment decisions",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Read-only/synthetic integration evidence, explicit external gates and disabled side effects.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-07",
+      "project": "SC",
+      "title": "Operational qualification",
+      "depends_on": [
+        "HMP-SC-04",
+        "HMP-SC-05",
+        "HMP-SC-06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-07.01",
+          "title": "Verify representative commerce types, policy rules and exception cases",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-07.02",
+          "title": "Run full unit, API and browser tests; inspect skipped and current-head evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-07.03",
+          "title": "Validate backup/restore, privacy, security, accessibility, performance and versioning",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-07.04",
+          "title": "Review deployment readiness without publishing backend or credentials",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Independent-reviewed exact-revision local candidate and supported platform evidence.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-08",
+      "project": "SC",
+      "title": "Complete approved scope",
+      "depends_on": [
+        "HMP-SC-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-08.01",
+          "title": "Map remaining supply-chain features to requirements and evidence",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-08.02",
+          "title": "Resolve missing interfaces, documentation, quality and platform gaps",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-08.03",
+          "title": "Obtain necessary owner decisions on license and optional external services",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-08.04",
+          "title": "Clearly distinguish local deployment from hosted frontend/static demo",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "All mandatory approved local product scope accepted or explicit deferral under review.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-SC-09",
+      "project": "SC",
+      "title": "Release readiness",
+      "depends_on": [
+        "HMP-SC-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-SC-09.01",
+          "title": "Complete independent functionality and licensing review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-09.02",
+          "title": "Verify packages, support and recovery",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-SC-09.03",
+          "title": "Obtain owner approval before release, real listings or payments",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Explicit owner release decision and exact candidate acceptance.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-01",
+      "project": "PI",
+      "title": "Opportunity versus product reconciliation",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-01.01",
+          "title": "Reconcile 882 opportunity records, existing lifecycle IDs, source requirements, build queue and quality gates",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-01.02",
+          "title": "Identify duplicate implementations and shared product families; preserve each approved requirement",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-01.03",
+          "title": "Classify ideas, specs, prototypes, beta, released, retired and unvalidated commercial claims separately",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-01.04",
+          "title": "Review current portfolio-validation CI gap and source documentation",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed inventory, product-owner scope and source-level coverage; opportunity count is not product completion.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-02",
+      "project": "PI",
+      "title": "Product factory and shared templates",
+      "depends_on": [
+        "HMP-PI-01"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-02.01",
+          "title": "Reconcile existing factory, reusable full-stack scaffolds, data schemas and product manifests",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-02.02",
+          "title": "Specify reusable format families, versioned templates and quality checklists",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-02.03",
+          "title": "Validate deterministic generation, licensing, originality and no duplicate outputs",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-02.04",
+          "title": "Define exact test and packaging per product type",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Verified factory fixtures and reusable product family templates; no claims every product has been generated.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-03",
+      "project": "PI",
+      "title": "Core product build waves",
+      "depends_on": [
+        "HMP-PI-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-03.01",
+          "title": "Prioritise existing prototypes needing minimal evidence and owner-selected requirements, without promising sales",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-03.02",
+          "title": "Qualify spreadsheets, documents, offline calculators, utilities, original web apps and templates per applicable product",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-03.03",
+          "title": "Complete missing functionality, readability, usability, native compatibility and repair known failures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-03.04",
+          "title": "Preserve product-specific original assets and provenance",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed per-product candidate artefacts, native/format tests and evidence; no catalogue-as-completion accounting.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-04",
+      "project": "PI",
+      "title": "Creative, CAD and media product scope",
+      "depends_on": [
+        "HMP-PI-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-04.01",
+          "title": "Reconcile owner-requested original CAD, schematics, blueprints, games/visuals, media and plugins by existing scope",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-04.02",
+          "title": "Validate structural/native format imports, dimensions and resource licence/ownership",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-04.03",
+          "title": "Use original or appropriately licensed content, check interoperability and safety",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-04.04",
+          "title": "Map physical/regulated designs to specialist approval where necessary",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Original assets and tested format compatibility, clear limitations and rights.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-05",
+      "project": "PI",
+      "title": "Full-stack product platform and user workflow",
+      "depends_on": [
+        "HMP-PI-02"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-05.01",
+          "title": "Qualify OP-881/OP-882 and existing platform interfaces, original UX and local backend",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-05.02",
+          "title": "Verify product catalogue, search, download, controlled checkout rehearsal, customer data boundaries",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-05.03",
+          "title": "Test offline/online status and platform/device matrix using approved fixtures",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-05.04",
+          "title": "Repair product quality, accessibility, performance and release packaging gaps",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Local full-stack and synthetic delivery evidence with no live payments or external listing.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-06",
+      "project": "PI",
+      "title": "Commercial readiness and compliance gates",
+      "depends_on": [
+        "HMP-PI-03",
+        "HMP-PI-05"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-06.01",
+          "title": "Review product-specific licences, rights, disclaimers, refund/support and consumer requirements with appropriate review",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-06.02",
+          "title": "Validate pricing hypotheses and demand using evidence, not forecasts",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-06.03",
+          "title": "Prepare listings, product descriptions, templates and fulfilment checklists without publishing or taking payments unapproved",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-06.04",
+          "title": "Verify real external provider, tax/legal and owner release gates separately",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Reviewed readiness checklist for each product; no sales or live release claimed from a prototype.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-07",
+      "project": "PI",
+      "title": "Portfolio integration and native qualification",
+      "depends_on": [
+        "HMP-PI-04",
+        "HMP-PI-05",
+        "HMP-PI-06",
+        "HMP-P04"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-07.01",
+          "title": "Reconcile original product packaging and existing native LibreOffice, Blender, browser/device and spreadsheet tests",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-07.02",
+          "title": "Test approved data/status interoperability with Financial AI, Supply Chain, Ergynth and Hive Mind",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-07.03",
+          "title": "Qualify private/safe decentralised product manifest metadata where applicable",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-07.04",
+          "title": "Preserve previous failures, exact-head results, source rights and format-specific gaps",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Per-product/platform evidence and no false equivalence of browser mock to native qualification.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-08",
+      "project": "PI",
+      "title": "Complete all owner-approved products and shared scope",
+      "depends_on": [
+        "HMP-PI-07"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-08.01",
+          "title": "For each in-scope opportunity, reconcile the canonical ID to a real product or explicit owner-approved no-build disposition",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-08.02",
+          "title": "Split each required product into its own design, implementation, packaging, testing, rights and acceptance work packages",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-08.03",
+          "title": "Verify per-product reusable assets without duplicate counting",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-08.04",
+          "title": "Continue successive reviewed waves; do not count research ideas, prototypes, exclusions or forecasts as accepted release",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Every mandatory approved product has its own acceptance evidence; remaining ideas and explicit exclusions tracked separately.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "HMP-PI-09",
+      "project": "PI",
+      "title": "Release readiness and staged launch",
+      "depends_on": [
+        "HMP-PI-08",
+        "HMP-P06"
+      ],
+      "subwork": [
+        {
+          "id": "HMP-PI-09.01",
+          "title": "Complete independent review of product artifacts, license, accessibility, native compatibility and user-facing claims",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-09.02",
+          "title": "Obtain owner approval for a defined release/launch, listings, terms or payments separately",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-09.03",
+          "title": "Confirm support, refunds/returns workflow and reproducible packages",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        },
+        {
+          "id": "HMP-PI-09.04",
+          "title": "Preserve evidence of actual launch only when verified",
+          "status": "unassessed",
+          "canonical_requirement_ids": []
+        }
+      ],
+      "exit_evidence": "Per-product owner-approved release evidence; sales and revenues remain unknown unless observed.",
+      "status": "unassessed",
+      "canonical_requirement_ids": [],
+      "evidence_refs": []
+    }
+  ],
+  "prior_evidence": [
+    {
+      "repo": "jayprophit/hive-mind",
+      "kind": "qualification",
+      "ref": "https://github.com/jayprophit/hive-mind/actions/runs/53107991387",
+      "related": "HMP-HM-06",
+      "outcome": "reported_success",
+      "detail": "Prior exact-head PR #9 logs: 13/13 audit tests, zero skipped; 109 repository and 4 federation tests ran successfully; Linux/Windows smoke succeeded; macOS opt-in skipped. Open draft; not independent acceptance."
+    },
+    {
+      "repo": "jayprophit/hive-mind",
+      "kind": "scope_conflict",
+      "ref": "https://github.com/jayprophit/hive-mind/pull/6",
+      "related": "HMP-HM-01",
+      "outcome": "open_candidate",
+      "detail": "Default README still contains historical retirement direction; candidate orchestration handoff supersedes it. Reconcile scope and source references."
+    },
+    {
+      "repo": "jayprophit/Agent-Bridge",
+      "kind": "defect",
+      "ref": "https://github.com/jayprophit/Agent-Bridge/issues/44",
+      "related": "HMP-AB-01",
+      "outcome": "unresolved",
+      "detail": "Prior review identified main Windows state-file replacement permission error and skipped follow-on suite; no verified fix yet."
+    },
+    {
+      "repo": "jayprophit/agent-bridge-comm",
+      "kind": "merge_conflict",
+      "ref": "https://github.com/jayprophit/agent-bridge-comm/pull/68",
+      "related": "HMP-ABC-01",
+      "outcome": "not_mergeable_reported",
+      "detail": "Prior exact-head qualification passed; current-base compatibility blocked."
+    },
+    {
+      "repo": "jayprophit/Agent-Bridge",
+      "kind": "pilot",
+      "ref": "https://github.com/jayprophit/Agent-Bridge/pull/43",
+      "related": "HMP-AB-03",
+      "outcome": "open_candidate",
+      "detail": "Crabbox implementation mocked; live provider not qualified."
+    },
+    {
+      "repo": "jayprophit/passive-incomes",
+      "kind": "qualification_gap",
+      "ref": "https://github.com/jayprophit/passive-incomes/actions",
+      "related": "HMP-PI-01",
+      "outcome": "unknown",
+      "detail": "Earlier exact-head workflow lookup returned no runs; do not claim failure or current release acceptance."
+    }
+  ],
+  "pr_observations": [
+    {
+      "repo": "hive-mind",
+      "pr": 6,
+      "head": "1148287f6446703c5701a307bcd4207e82081254",
+      "base": "ad68e038940c13b5f992acd754169af21027c7b1",
+      "mergeable": true,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 53101764823,
+          "name": "verify-repo",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repo": "hive-mind",
+      "pr": 7,
+      "head": "fcd1917ac9eeb29c96b8c900d92b7528845d0ffa",
+      "base": "1148287f6446703c5701a307bcd4207e82081254",
+      "mergeable": true,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 53104067646,
+          "name": "verify-repo",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repo": "hive-mind",
+      "pr": 8,
+      "head": "ff0268bd0eb6ecae8acaf059777f1d431468a7b7",
+      "base": "fcd1917ac9eeb29c96b8c900d92b7528845d0ffa",
+      "mergeable": true,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 53107141016,
+          "name": "verify-repo",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repo": "hive-mind",
+      "pr": 9,
+      "head": "5cb977ecb3f2f0d13812ca6cae62c4f6362c916c",
+      "base": "ff0268bd0eb6ecae8acaf059777f1d431468a7b7",
+      "mergeable": true,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 53107991387,
+          "name": "verify-repo",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repo": "Agent-Bridge",
+      "pr": 40,
+      "head": "ce601cf9d9538d7c549cc0a214a11b86fa4cfc9d",
+      "base": "c124e64ca0114fbed390c4caec19ec7818869db2",
+      "mergeable": true,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 52940807423,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repo": "Agent-Bridge",
+      "pr": 43,
+      "head": "58ae70eb9aceb364c4ae7df1a8aa6103eefac746",
+      "base": "a9bd6ae1e0a2af7a55d043b245b65653b93c924f",
+      "mergeable": true,
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "runs": [
+        {
+          "id": 53061683829,
+          "name": "engineering-bridge-qualify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53061683858,
+          "name": "Comm transport qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53061683845,
+          "name": "Main local scoped qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53061683749,
+          "name": "Scoped canonical audit criteria qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53061683856,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "repo": "agent-bridge-comm",
+      "pr": 68,
+      "head": "284ad769d09bbfa5d71d8af22aa565840030af3c",
+      "base": "e89d145a3b2210d8fb37a2885c363624609ec5a2",
+      "mergeable": false,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 52625202150,
+          "name": "Comm live qualification",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Plan based on current repository metadata, README excerpts, registry paths, prior verified CI and owner decisions; existing source leaf requirements not exhaustively parsed. Subwork is a detailed baseline, not a verified exhaustive list or canonical requirement count.",
+    "New HMP IDs are provisional grouping IDs; map existing permanent source IDs before assigning work. Older PF, B, P and other stage IDs remain valid as source references.",
+    "12 active projects verified, wider 605 inventory previously reported but not independently recounted in this turn. Treat additional authorised projects as classification/reconciliation items, not included in completion denominator without owner scope.",
+    "No native platform, build, release, independent acceptance or actual completion percentage asserted by this roadmap. No live finance, marketplace, device actuation, unrestricted external execution or unauthorised data transfer."
+  ],
+  "counts": {
+    "projects": 12,
+    "milestones": 121,
+    "subwork_items": 487,
+    "unassessed_milestones": 121
+  },
+  "initial_review_order": [
+    "HMP-P00",
+    "HMP-P01",
+    "HMP-P02",
+    "HMP-P03",
+    "HMP-AB-01",
+    "HMP-ABC-01",
+    "HMP-HM-01",
+    "HMP-HM-02",
+    "HMP-AO-01",
+    "HMP-ERG-01",
+    "HMP-GEN-01",
+    "HMP-GEN-03"
+  ],
+  "validation": {
+    "milestone_ids_unique": true,
+    "subwork_ids_unique": true,
+    "dependencies_resolve": true,
+    "acyclic": true,
+    "milestones_in_validated_topological_order": [
+      "HMP-P00",
+      "HMP-P01",
+      "HMP-P02",
+      "HMP-P03",
+      "HMP-P04",
+      "HMP-P05",
+      "HMP-P06",
+      "HMP-AB-01",
+      "HMP-AB-02",
+      "HMP-AB-03",
+      "HMP-AB-04",
+      "HMP-AB-05",
+      "HMP-ABC-01",
+      "HMP-ABC-02",
+      "HMP-ABC-04",
+      "HMP-AB-06",
+      "HMP-AB-07",
+      "HMP-ABC-03",
+      "HMP-ABC-05",
+      "HMP-ABC-07",
+      "HMP-HM-01",
+      "HMP-HM-02",
+      "HMP-HM-03",
+      "HMP-HM-04",
+      "HMP-HM-05",
+      "HMP-HM-06",
+      "HMP-HM-07",
+      "HMP-AO-01",
+      "HMP-AO-02",
+      "HMP-AO-03",
+      "HMP-AO-04",
+      "HMP-AO-05",
+      "HMP-AO-06",
+      "HMP-AO-07",
+      "HMP-ERG-01",
+      "HMP-ERG-02",
+      "HMP-ERG-03",
+      "HMP-ERG-04",
+      "HMP-ERG-05",
+      "HMP-ERG-06",
+      "HMP-P07",
+      "HMP-GEN-01",
+      "HMP-GEN-03",
+      "HMP-GEN-04",
+      "HMP-GEN-05",
+      "HMP-GEN-02",
+      "HMP-GEN-06",
+      "HMP-GEN-08",
+      "HMP-P08",
+      "HMP-OS-01",
+      "HMP-OS-02",
+      "HMP-OS-03",
+      "HMP-OS-04",
+      "HMP-OS-05",
+      "HMP-OS-06",
+      "HMP-OS-07",
+      "HMP-OS-08",
+      "HMP-OS-09",
+      "HMP-MAT-01",
+      "HMP-MAT-02",
+      "HMP-MAT-03",
+      "HMP-MAT-05",
+      "HMP-MAT-06",
+      "HMP-MAT-04",
+      "HMP-MAT-07",
+      "HMP-MAT-08",
+      "HMP-BC-01",
+      "HMP-BC-02",
+      "HMP-BC-03",
+      "HMP-BC-04",
+      "HMP-BC-05",
+      "HMP-BC-06",
+      "HMP-BC-07",
+      "HMP-BC-08",
+      "HMP-FIN-01",
+      "HMP-FIN-02",
+      "HMP-FIN-03",
+      "HMP-FIN-04",
+      "HMP-FIN-05",
+      "HMP-FIN-06",
+      "HMP-FIN-07",
+      "HMP-FIN-08",
+      "HMP-SC-01",
+      "HMP-SC-02",
+      "HMP-SC-04",
+      "HMP-SC-03",
+      "HMP-SC-05",
+      "HMP-SC-06",
+      "HMP-SC-07",
+      "HMP-SC-08",
+      "HMP-PI-01",
+      "HMP-PI-02",
+      "HMP-PI-04",
+      "HMP-PI-05",
+      "HMP-PI-03",
+      "HMP-PI-06",
+      "HMP-PI-07",
+      "HMP-PI-08",
+      "HMP-P09",
+      "HMP-AB-08",
+      "HMP-AB-09",
+      "HMP-ABC-06",
+      "HMP-ABC-08",
+      "HMP-ABC-09",
+      "HMP-HM-08",
+      "HMP-HM-09",
+      "HMP-AO-08",
+      "HMP-AO-09",
+      "HMP-ERG-07",
+      "HMP-ERG-08",
+      "HMP-GEN-07",
+      "HMP-GEN-09",
+      "HMP-GEN-10",
+      "HMP-OS-10",
+      "HMP-MAT-09",
+      "HMP-BC-09",
+      "HMP-FIN-09",
+      "HMP-SC-09",
+      "HMP-PI-09",
+      "HMP-P10",
+      "HMP-P11"
+    ],
+    "scope_completeness_verified": false
+  }
+}

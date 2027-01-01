@@ -1,0 +1,1400 @@
+{
+  "schema": "hive.portfolio-source-map/v1",
+  "project_id": "MAT",
+  "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+  "github_repository_id": "1359598022",
+  "source_revision": "276fac5674637ac78969d2ea196add49f18711c1",
+  "default_branch": "main",
+  "reference_date": "2027-01-01",
+  "purpose": "Read-only reconciliation inventory; no runtime authority, completion or independent acceptance. Use source and locator to retrieve original requirement/evidence. Source state is an unverified source assertion.",
+  "milestone_ids": [
+    "HMP-MAT-01",
+    "HMP-MAT-02",
+    "HMP-MAT-03",
+    "HMP-MAT-04",
+    "HMP-MAT-05",
+    "HMP-MAT-06",
+    "HMP-MAT-07",
+    "HMP-MAT-08",
+    "HMP-MAT-09"
+  ],
+  "source_mapping": "Provisional broad source-level milestone groups only; atomic semantic equivalence and approval remain unassessed.",
+  "row_fields": [
+    "source_id",
+    "record_kind",
+    "source_index_zero_based",
+    "locator",
+    "reported_source_state",
+    "reported_owner"
+  ],
+  "counts": {
+    "source_files": 10,
+    "available_source_files": 10,
+    "observations": 611,
+    "distinct_kind_and_id": 611,
+    "repeated_kind_and_id": 0,
+    "by_kind": {
+      "scope": 12,
+      "source-citation": 430,
+      "source-checklist-row": 25,
+      "requirement": 2,
+      "qualification-run": 6,
+      "scientific-record": 119,
+      "provenance-field": 9,
+      "subsystem": 8
+    }
+  },
+  "sources": [
+    {
+      "path": "registry/SCOPE_REGISTER.json",
+      "blob_sha": "6cb5dcecb3ab44e9056d11a040fec10aa10cc1da",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-01",
+        "HMP-MAT-08"
+      ],
+      "observations": 12
+    },
+    {
+      "path": "data/registries/sources.yaml",
+      "blob_sha": "d60072c2626032a64695d5b976687a5ced1f3a27",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-01",
+        "HMP-MAT-02"
+      ],
+      "observations": 430
+    },
+    {
+      "path": "docs/09-production/01-Release-Readiness-Checklist.md",
+      "blob_sha": "1a7acbc8d0072bb3b0d15c7ec56a496f3b24a9be",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-07",
+        "HMP-MAT-09"
+      ],
+      "observations": 25
+    },
+    {
+      "path": "CHANGELOG.md",
+      "blob_sha": "22ee44fdf084fa9fffc23ddd9285e81d0d4898e7",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-01",
+        "HMP-MAT-09"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "TODO_AI_HANDOFF.md",
+      "blob_sha": "8dd529d131869c4ac6d8cf012ea9b628fe86c1a8",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-01",
+        "HMP-MAT-09"
+      ],
+      "observations": 0
+    },
+    {
+      "path": "data/quality/requirements-registry.json",
+      "blob_sha": "ea42c5a219d8157e6847cb1c778c5421115add2d",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-08"
+      ],
+      "observations": 2
+    },
+    {
+      "path": "data/quality/qualification-register.json",
+      "blob_sha": "1ccb50b46b321a51c256797e0ea6018e00ed61bb",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-07",
+        "HMP-MAT-09"
+      ],
+      "observations": 6
+    },
+    {
+      "path": "data/quality/record-coverage.json",
+      "blob_sha": "e2d3d393aaea3ee348f9cc641cd5f6acc2e4240b",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-03",
+        "HMP-MAT-04"
+      ],
+      "observations": 119
+    },
+    {
+      "path": "data/quality/provenance-coverage.json",
+      "blob_sha": "bfb9c654be4c655957c05cd86105da91bce4ecd2",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-02"
+      ],
+      "observations": 9
+    },
+    {
+      "path": "data/quality/acceptance-rating.json",
+      "blob_sha": "4e01d516ca7f61a14bb9a1c1264a3d510507da1e",
+      "read_status": "read",
+      "provisional_milestone_groups": [
+        "HMP-MAT-07",
+        "HMP-MAT-09"
+      ],
+      "observations": 8
+    }
+  ],
+  "records": [
+    ["MAT-SCOPE-001","scope",0,"/scope_items/0","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-002","scope",0,"/scope_items/1","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-003","scope",0,"/scope_items/2","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-004","scope",0,"/scope_items/3","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-005","scope",0,"/scope_items/4","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-006","scope",0,"/scope_items/5","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-007","scope",0,"/scope_items/6","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-008","scope",0,"/scope_items/7","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-009","scope",0,"/scope_items/8","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-010","scope",0,"/scope_items/9","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-011","scope",0,"/scope_items/10","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["MAT-SCOPE-012","scope",0,"/scope_items/11","PRESERVED_TARGET_NOT_VERIFIED","MAT"],
+    ["SRC-000204","source-citation",1,"line:8",null,null],
+    ["SRC-000001","source-citation",1,"line:35",null,null],
+    ["SRC-000002","source-citation",1,"line:43",null,null],
+    ["SRC-000003","source-citation",1,"line:54",null,null],
+    ["SRC-000004","source-citation",1,"line:65",null,null],
+    ["SRC-000005","source-citation",1,"line:78",null,null],
+    ["SRC-000006","source-citation",1,"line:99",null,null],
+    ["SRC-000007","source-citation",1,"line:110",null,null],
+    ["SRC-000008","source-citation",1,"line:120",null,null],
+    ["SRC-000009","source-citation",1,"line:149",null,null],
+    ["SRC-000010","source-citation",1,"line:170",null,null],
+    ["SRC-000011","source-citation",1,"line:184",null,null],
+    ["SRC-000012","source-citation",1,"line:197",null,null],
+    ["SRC-000013","source-citation",1,"line:218",null,null],
+    ["SRC-000014","source-citation",1,"line:230",null,null],
+    ["SRC-000015","source-citation",1,"line:241",null,null],
+    ["SRC-000016","source-citation",1,"line:253",null,null],
+    ["SRC-000017","source-citation",1,"line:265",null,null],
+    ["SRC-000018","source-citation",1,"line:284",null,null],
+    ["SRC-000019","source-citation",1,"line:295",null,null],
+    ["SRC-000020","source-citation",1,"line:310",null,null],
+    ["SRC-000021","source-citation",1,"line:321",null,null],
+    ["SRC-000022","source-citation",1,"line:333",null,null],
+    ["SRC-000023","source-citation",1,"line:343",null,null],
+    ["SRC-000024","source-citation",1,"line:360",null,null],
+    ["SRC-000025","source-citation",1,"line:371",null,null],
+    ["SRC-000026","source-citation",1,"line:389",null,null],
+    ["SRC-000027","source-citation",1,"line:405",null,null],
+    ["SRC-000028","source-citation",1,"line:415",null,null],
+    ["SRC-000029","source-citation",1,"line:425",null,null],
+    ["SRC-000030","source-citation",1,"line:437",null,null],
+    ["SRC-000031","source-citation",1,"line:449",null,null],
+    ["SRC-000032","source-citation",1,"line:470",null,null],
+    ["SRC-000033","source-citation",1,"line:490",null,null],
+    ["SRC-000034","source-citation",1,"line:510",null,null],
+    ["SRC-000035","source-citation",1,"line:521",null,null],
+    ["SRC-000036","source-citation",1,"line:532",null,null],
+    ["SRC-000037","source-citation",1,"line:549",null,null],
+    ["SRC-000038","source-citation",1,"line:561",null,null],
+    ["SRC-000039","source-citation",1,"line:581",null,null],
+    ["SRC-000040","source-citation",1,"line:592",null,null],
+    ["SRC-000041","source-citation",1,"line:605",null,null],
+    ["SRC-000042","source-citation",1,"line:616",null,null],
+    ["SRC-000043","source-citation",1,"line:627",null,null],
+    ["SRC-000044","source-citation",1,"line:639",null,null],
+    ["SRC-000045","source-citation",1,"line:650",null,null],
+    ["SRC-000046","source-citation",1,"line:662",null,null],
+    ["SRC-000047","source-citation",1,"line:677",null,null],
+    ["SRC-000048","source-citation",1,"line:687",null,null],
+    ["SRC-000049","source-citation",1,"line:698",null,null],
+    ["SRC-000050","source-citation",1,"line:717",null,null],
+    ["SRC-000051","source-citation",1,"line:734",null,null],
+    ["SRC-000052","source-citation",1,"line:748",null,null],
+    ["SRC-000053","source-citation",1,"line:761",null,null],
+    ["SRC-000054","source-citation",1,"line:772",null,null],
+    ["SRC-000055","source-citation",1,"line:784",null,null],
+    ["SRC-000056","source-citation",1,"line:797",null,null],
+    ["SRC-000057","source-citation",1,"line:814",null,null],
+    ["SRC-000058","source-citation",1,"line:825",null,null],
+    ["SRC-000059","source-citation",1,"line:838",null,null],
+    ["SRC-000060","source-citation",1,"line:849",null,null],
+    ["SRC-000061","source-citation",1,"line:861",null,null],
+    ["SRC-000062","source-citation",1,"line:874",null,null],
+    ["SRC-000063","source-citation",1,"line:889",null,null],
+    ["SRC-000064","source-citation",1,"line:901",null,null],
+    ["SRC-000065","source-citation",1,"line:911",null,null],
+    ["SRC-000066","source-citation",1,"line:925",null,null],
+    ["SRC-000067","source-citation",1,"line:936",null,null],
+    ["SRC-000068","source-citation",1,"line:947",null,null],
+    ["SRC-000069","source-citation",1,"line:957",null,null],
+    ["SRC-000070","source-citation",1,"line:979",null,null],
+    ["SRC-000071","source-citation",1,"line:996",null,null],
+    ["SRC-000072","source-citation",1,"line:1009",null,null],
+    ["SRC-000073","source-citation",1,"line:1021",null,null],
+    ["SRC-000074","source-citation",1,"line:1039",null,null],
+    ["SRC-000075","source-citation",1,"line:1060",null,null],
+    ["SRC-000076","source-citation",1,"line:1073",null,null],
+    ["SRC-000077","source-citation",1,"line:1087",null,null],
+    ["SRC-000078","source-citation",1,"line:1099",null,null],
+    ["SRC-000079","source-citation",1,"line:1117",null,null],
+    ["SRC-000080","source-citation",1,"line:1128",null,null],
+    ["SRC-000081","source-citation",1,"line:1141",null,null],
+    ["SRC-000082","source-citation",1,"line:1154",null,null],
+    ["SRC-000083","source-citation",1,"line:1168",null,null],
+    ["SRC-000084","source-citation",1,"line:1180",null,null],
+    ["SRC-000085","source-citation",1,"line:1198",null,null],
+    ["SRC-000086","source-citation",1,"line:1214",null,null],
+    ["SRC-000087","source-citation",1,"line:1240",null,null],
+    ["SRC-000088","source-citation",1,"line:1269",null,null],
+    ["SRC-000089","source-citation",1,"line:1289",null,null],
+    ["SRC-000090","source-citation",1,"line:1310",null,null],
+    ["SRC-000091","source-citation",1,"line:1328",null,null],
+    ["SRC-000092","source-citation",1,"line:1340",null,null],
+    ["SRC-000093","source-citation",1,"line:1349",null,null],
+    ["SRC-000094","source-citation",1,"line:1362",null,null],
+    ["SRC-000095","source-citation",1,"line:1374",null,null],
+    ["SRC-000096","source-citation",1,"line:1383",null,null],
+    ["SRC-000097","source-citation",1,"line:1394",null,null],
+    ["SRC-000098","source-citation",1,"line:1402",null,null],
+    ["SRC-000099","source-citation",1,"line:1412",null,null],
+    ["SRC-000100","source-citation",1,"line:1423",null,null],
+    ["SRC-000101","source-citation",1,"line:1438",null,null],
+    ["SRC-000102","source-citation",1,"line:1450",null,null],
+    ["SRC-000103","source-citation",1,"line:1463",null,null],
+    ["SRC-000104","source-citation",1,"line:1473",null,null],
+    ["SRC-000105","source-citation",1,"line:1487",null,null],
+    ["SRC-000106","source-citation",1,"line:1509",null,null],
+    ["SRC-000107","source-citation",1,"line:1523",null,null],
+    ["SRC-000108","source-citation",1,"line:1535",null,null],
+    ["SRC-000109","source-citation",1,"line:1546",null,null],
+    ["SRC-000110","source-citation",1,"line:1567",null,null],
+    ["SRC-000111","source-citation",1,"line:1587",null,null],
+    ["SRC-000112","source-citation",1,"line:1603",null,null],
+    ["SRC-000113","source-citation",1,"line:1616",null,null],
+    ["SRC-000114","source-citation",1,"line:1630",null,null],
+    ["SRC-000115","source-citation",1,"line:1639",null,null],
+    ["SRC-000116","source-citation",1,"line:1649",null,null],
+    ["SRC-000117","source-citation",1,"line:1659",null,null],
+    ["SRC-000118","source-citation",1,"line:1669",null,null],
+    ["SRC-000119","source-citation",1,"line:1679",null,null],
+    ["SRC-000120","source-citation",1,"line:1690",null,null],
+    ["SRC-000121","source-citation",1,"line:1700",null,null],
+    ["SRC-000122","source-citation",1,"line:1710",null,null],
+    ["SRC-000123","source-citation",1,"line:1719",null,null],
+    ["SRC-000124","source-citation",1,"line:1727",null,null],
+    ["SRC-000125","source-citation",1,"line:1738",null,null],
+    ["SRC-000132","source-citation",1,"line:1745",null,null],
+    ["SRC-000133","source-citation",1,"line:1768",null,null],
+    ["SRC-000134","source-citation",1,"line:1780",null,null],
+    ["SRC-000135","source-citation",1,"line:1792",null,null],
+    ["SRC-000136","source-citation",1,"line:1804",null,null],
+    ["SRC-000137","source-citation",1,"line:1816",null,null],
+    ["SRC-000138","source-citation",1,"line:1838",null,null],
+    ["SRC-000139","source-citation",1,"line:1850",null,null],
+    ["SRC-000140","source-citation",1,"line:1866",null,null],
+    ["SRC-000141","source-citation",1,"line:1884",null,null],
+    ["SRC-000142","source-citation",1,"line:1900",null,null],
+    ["SRC-000143","source-citation",1,"line:1911",null,null],
+    ["SRC-000144","source-citation",1,"line:1922",null,null],
+    ["SRC-000145","source-citation",1,"line:1938",null,null],
+    ["SRC-000146","source-citation",1,"line:1957",null,null],
+    ["SRC-000147","source-citation",1,"line:1976",null,null],
+    ["SRC-000148","source-citation",1,"line:1987",null,null],
+    ["SRC-000149","source-citation",1,"line:1996",null,null],
+    ["SRC-000150","source-citation",1,"line:2011",null,null],
+    ["SRC-000151","source-citation",1,"line:2020",null,null],
+    ["SRC-000152","source-citation",1,"line:2032",null,null],
+    ["SRC-000153","source-citation",1,"line:2050",null,null],
+    ["SRC-000154","source-citation",1,"line:2068",null,null],
+    ["SRC-000155","source-citation",1,"line:2086",null,null],
+    ["SRC-000156","source-citation",1,"line:2099",null,null],
+    ["SRC-000165","source-citation",1,"line:2110",null,null],
+    ["SRC-000166","source-citation",1,"line:2128",null,null],
+    ["SRC-000167","source-citation",1,"line:2144",null,null],
+    ["SRC-000168","source-citation",1,"line:2152",null,null],
+    ["SRC-000169","source-citation",1,"line:2166",null,null],
+    ["SRC-000170","source-citation",1,"line:2179",null,null],
+    ["SRC-000171","source-citation",1,"line:2192",null,null],
+    ["SRC-000172","source-citation",1,"line:2206",null,null],
+    ["SRC-000173","source-citation",1,"line:2220",null,null],
+    ["SRC-000174","source-citation",1,"line:2231",null,null],
+    ["SRC-000175","source-citation",1,"line:2242",null,null],
+    ["SRC-000176","source-citation",1,"line:2254",null,null],
+    ["SRC-000177","source-citation",1,"line:2266",null,null],
+    ["SRC-000178","source-citation",1,"line:2279",null,null],
+    ["SRC-000179","source-citation",1,"line:2290",null,null],
+    ["SRC-000180","source-citation",1,"line:2299",null,null],
+    ["SRC-000181","source-citation",1,"line:2309",null,null],
+    ["SRC-000182","source-citation",1,"line:2319",null,null],
+    ["SRC-000183","source-citation",1,"line:2329",null,null],
+    ["SRC-000184","source-citation",1,"line:2339",null,null],
+    ["SRC-000185","source-citation",1,"line:2348",null,null],
+    ["SRC-000186","source-citation",1,"line:2361",null,null],
+    ["SRC-000187","source-citation",1,"line:2372",null,null],
+    ["SRC-000189","source-citation",1,"line:2383",null,null],
+    ["SRC-000126","source-citation",1,"line:2397",null,null],
+    ["SRC-000127","source-citation",1,"line:2410",null,null],
+    ["SRC-000128","source-citation",1,"line:2425",null,null],
+    ["SRC-000129","source-citation",1,"line:2435",null,null],
+    ["SRC-000130","source-citation",1,"line:2447",null,null],
+    ["SRC-000131","source-citation",1,"line:2462",null,null],
+    ["SRC-000157","source-citation",1,"line:2475",null,null],
+    ["SRC-000158","source-citation",1,"line:2487",null,null],
+    ["SRC-000159","source-citation",1,"line:2499",null,null],
+    ["SRC-000160","source-citation",1,"line:2510",null,null],
+    ["SRC-000161","source-citation",1,"line:2525",null,null],
+    ["SRC-000162","source-citation",1,"line:2541",null,null],
+    ["SRC-000163","source-citation",1,"line:2553",null,null],
+    ["SRC-000242","source-citation",1,"line:2564",null,null],
+    ["SRC-000243","source-citation",1,"line:2579",null,null],
+    ["SRC-000244","source-citation",1,"line:2594",null,null],
+    ["SRC-000245","source-citation",1,"line:2608",null,null],
+    ["SRC-000246","source-citation",1,"line:2626",null,null],
+    ["SRC-000247","source-citation",1,"line:2644",null,null],
+    ["SRC-000248","source-citation",1,"line:2660",null,null],
+    ["SRC-000249","source-citation",1,"line:2675",null,null],
+    ["SRC-000250","source-citation",1,"line:2688",null,null],
+    ["SRC-000251","source-citation",1,"line:2702",null,null],
+    ["SRC-000252","source-citation",1,"line:2717",null,null],
+    ["SRC-000253","source-citation",1,"line:2731",null,null],
+    ["SRC-000254","source-citation",1,"line:2744",null,null],
+    ["SRC-000255","source-citation",1,"line:2771",null,null],
+    ["SRC-000256","source-citation",1,"line:2782",null,null],
+    ["SRC-000257","source-citation",1,"line:2797",null,null],
+    ["SRC-000258","source-citation",1,"line:2808",null,null],
+    ["SRC-000259","source-citation",1,"line:2823",null,null],
+    ["SRC-000260","source-citation",1,"line:2836",null,null],
+    ["SRC-000261","source-citation",1,"line:2848",null,null],
+    ["SRC-000262","source-citation",1,"line:2858",null,null],
+    ["SRC-000263","source-citation",1,"line:2868",null,null],
+    ["SRC-000264","source-citation",1,"line:2893",null,null],
+    ["SRC-000265","source-citation",1,"line:2905",null,null],
+    ["SRC-000266","source-citation",1,"line:2921",null,null],
+    ["SRC-000267","source-citation",1,"line:2937",null,null],
+    ["SRC-000268","source-citation",1,"line:2950",null,null],
+    ["SRC-000269","source-citation",1,"line:2962",null,null],
+    ["SRC-000270","source-citation",1,"line:2980",null,null],
+    ["SRC-000271","source-citation",1,"line:2998",null,null],
+    ["SRC-000272","source-citation",1,"line:3008",null,null],
+    ["SRC-000273","source-citation",1,"line:3021",null,null],
+    ["SRC-000274","source-citation",1,"line:3033",null,null],
+    ["SRC-000275","source-citation",1,"line:3054",null,null],
+    ["SRC-000276","source-citation",1,"line:3076",null,null],
+    ["SRC-000277","source-citation",1,"line:3104",null,null],
+    ["SRC-000214","source-citation",1,"line:3116",null,null],
+    ["SRC-000215","source-citation",1,"line:3131",null,null],
+    ["SRC-000216","source-citation",1,"line:3145",null,null],
+    ["SRC-000217","source-citation",1,"line:3161",null,null],
+    ["SRC-000218","source-citation",1,"line:3175",null,null],
+    ["SRC-000219","source-citation",1,"line:3190",null,null],
+    ["SRC-000220","source-citation",1,"line:3219",null,null],
+    ["SRC-000221","source-citation",1,"line:3238",null,null],
+    ["SRC-000222","source-citation",1,"line:3258",null,null],
+    ["SRC-000223","source-citation",1,"line:3271",null,null],
+    ["SRC-000224","source-citation",1,"line:3297",null,null],
+    ["SRC-000225","source-citation",1,"line:3311",null,null],
+    ["SRC-000226","source-citation",1,"line:3322",null,null],
+    ["SRC-000227","source-citation",1,"line:3338",null,null],
+    ["SRC-000228","source-citation",1,"line:3351",null,null],
+    ["SRC-000229","source-citation",1,"line:3362",null,null],
+    ["SRC-000230","source-citation",1,"line:3373",null,null],
+    ["SRC-000231","source-citation",1,"line:3391",null,null],
+    ["SRC-000232","source-citation",1,"line:3410",null,null],
+    ["SRC-000233","source-citation",1,"line:3427",null,null],
+    ["SRC-000234","source-citation",1,"line:3442",null,null],
+    ["SRC-000235","source-citation",1,"line:3451",null,null],
+    ["SRC-000236","source-citation",1,"line:3465",null,null],
+    ["SRC-000237","source-citation",1,"line:3480",null,null],
+    ["SRC-000238","source-citation",1,"line:3492",null,null],
+    ["SRC-000239","source-citation",1,"line:3503",null,null],
+    ["SRC-000240","source-citation",1,"line:3515",null,null],
+    ["SRC-000241","source-citation",1,"line:3528",null,null],
+    ["SRC-000278","source-citation",1,"line:3538",null,null],
+    ["SRC-000279","source-citation",1,"line:3558",null,null],
+    ["SRC-000280","source-citation",1,"line:3569",null,null],
+    ["SRC-000281","source-citation",1,"line:3576",null,null],
+    ["SRC-000282","source-citation",1,"line:3584",null,null],
+    ["SRC-000283","source-citation",1,"line:3591",null,null],
+    ["SRC-000284","source-citation",1,"line:3603",null,null],
+    ["SRC-000285","source-citation",1,"line:3611",null,null],
+    ["SRC-000286","source-citation",1,"line:3624",null,null],
+    ["SRC-000287","source-citation",1,"line:3635",null,null],
+    ["SRC-000300","source-citation",1,"line:3650",null,null],
+    ["SRC-000301","source-citation",1,"line:3658",null,null],
+    ["SRC-000302","source-citation",1,"line:3667",null,null],
+    ["SRC-000303","source-citation",1,"line:3676",null,null],
+    ["SRC-000304","source-citation",1,"line:3687",null,null],
+    ["SRC-000305","source-citation",1,"line:3704",null,null],
+    ["SRC-000306","source-citation",1,"line:3716",null,null],
+    ["SRC-000307","source-citation",1,"line:3729",null,null],
+    ["SRC-000308","source-citation",1,"line:3741",null,null],
+    ["SRC-000309","source-citation",1,"line:3751",null,null],
+    ["SRC-000310","source-citation",1,"line:3762",null,null],
+    ["SRC-000311","source-citation",1,"line:3773",null,null],
+    ["SRC-000312","source-citation",1,"line:3785",null,null],
+    ["SRC-000313","source-citation",1,"line:3791",null,null],
+    ["SRC-000314","source-citation",1,"line:3797",null,null],
+    ["SRC-000315","source-citation",1,"line:3803",null,null],
+    ["SRC-000316","source-citation",1,"line:3810",null,null],
+    ["SRC-000317","source-citation",1,"line:3816",null,null],
+    ["SRC-000318","source-citation",1,"line:3824",null,null],
+    ["SRC-000319","source-citation",1,"line:3830",null,null],
+    ["SRC-000320","source-citation",1,"line:3836",null,null],
+    ["SRC-000321","source-citation",1,"line:3846",null,null],
+    ["SRC-000322","source-citation",1,"line:3852",null,null],
+    ["SRC-000323","source-citation",1,"line:3858",null,null],
+    ["SRC-000324","source-citation",1,"line:3865",null,null],
+    ["SRC-000325","source-citation",1,"line:3879",null,null],
+    ["SRC-000326","source-citation",1,"line:3892",null,null],
+    ["SRC-000327","source-citation",1,"line:3905",null,null],
+    ["SRC-000328","source-citation",1,"line:3918",null,null],
+    ["SRC-000329","source-citation",1,"line:3931",null,null],
+    ["SRC-000330","source-citation",1,"line:3944",null,null],
+    ["SRC-000331","source-citation",1,"line:3957",null,null],
+    ["SRC-000332","source-citation",1,"line:3970",null,null],
+    ["SRC-000333","source-citation",1,"line:3983",null,null],
+    ["SRC-000334","source-citation",1,"line:3994",null,null],
+    ["SRC-000335","source-citation",1,"line:4007",null,null],
+    ["SRC-000336","source-citation",1,"line:4020",null,null],
+    ["SRC-000337","source-citation",1,"line:4033",null,null],
+    ["SRC-000338","source-citation",1,"line:4046",null,null],
+    ["SRC-000339","source-citation",1,"line:4059",null,null],
+    ["SRC-000340","source-citation",1,"line:4072",null,null],
+    ["SRC-000341","source-citation",1,"line:4085",null,null],
+    ["SRC-000342","source-citation",1,"line:4097",null,null],
+    ["SRC-000343","source-citation",1,"line:4107",null,null],
+    ["SRC-000344","source-citation",1,"line:4118",null,null],
+    ["SRC-000345","source-citation",1,"line:4126",null,null],
+    ["SRC-000346","source-citation",1,"line:4135",null,null],
+    ["SRC-000347","source-citation",1,"line:4150",null,null],
+    ["SRC-000348","source-citation",1,"line:4167",null,null],
+    ["SRC-000349","source-citation",1,"line:4185",null,null],
+    ["SRC-000350","source-citation",1,"line:4203",null,null],
+    ["SRC-000351","source-citation",1,"line:4220",null,null],
+    ["SRC-000352","source-citation",1,"line:4236",null,null],
+    ["SRC-000424","source-citation",1,"line:4255",null,null],
+    ["SRC-000425","source-citation",1,"line:4275",null,null],
+    ["SRC-000426","source-citation",1,"line:4295",null,null],
+    ["SRC-000427","source-citation",1,"line:4315",null,null],
+    ["SRC-000428","source-citation",1,"line:4335",null,null],
+    ["SRC-000429","source-citation",1,"line:4350",null,null],
+    ["SRC-000430","source-citation",1,"line:4370",null,null],
+    ["SRC-000431","source-citation",1,"line:4390",null,null],
+    ["SRC-000432","source-citation",1,"line:4410",null,null],
+    ["SRC-000433","source-citation",1,"line:4425",null,null],
+    ["SRC-000434","source-citation",1,"line:4440",null,null],
+    ["SRC-000435","source-citation",1,"line:4455",null,null],
+    ["SRC-000436","source-citation",1,"line:4470",null,null],
+    ["SRC-000437","source-citation",1,"line:4485",null,null],
+    ["SRC-000438","source-citation",1,"line:4500",null,null],
+    ["SRC-000439","source-citation",1,"line:4515",null,null],
+    ["SRC-000440","source-citation",1,"line:4530",null,null],
+    ["SRC-000441","source-citation",1,"line:4545",null,null],
+    ["SRC-000442","source-citation",1,"line:4560",null,null],
+    ["SRC-000443","source-citation",1,"line:4580",null,null],
+    ["SRC-000444","source-citation",1,"line:4600",null,null],
+    ["SRC-000445","source-citation",1,"line:4620",null,null],
+    ["SRC-000446","source-citation",1,"line:4640",null,null],
+    ["SRC-000447","source-citation",1,"line:4655",null,null],
+    ["SRC-000448","source-citation",1,"line:4670",null,null],
+    ["SRC-000449","source-citation",1,"line:4685",null,null],
+    ["SRC-000450","source-citation",1,"line:4700",null,null],
+    ["SRC-000451","source-citation",1,"line:4715",null,null],
+    ["SRC-000452","source-citation",1,"line:4730",null,null],
+    ["SRC-000453","source-citation",1,"line:4745",null,null],
+    ["SRC-000454","source-citation",1,"line:4760",null,null],
+    ["SRC-000455","source-citation",1,"line:4775",null,null],
+    ["SRC-000456","source-citation",1,"line:4790",null,null],
+    ["SRC-000457","source-citation",1,"line:4805",null,null],
+    ["SRC-000458","source-citation",1,"line:4820",null,null],
+    ["SRC-000459","source-citation",1,"line:4835",null,null],
+    ["SRC-000460","source-citation",1,"line:4850",null,null],
+    ["SRC-000461","source-citation",1,"line:4865",null,null],
+    ["SRC-000462","source-citation",1,"line:4885",null,null],
+    ["SRC-000463","source-citation",1,"line:4905",null,null],
+    ["SRC-000464","source-citation",1,"line:4925",null,null],
+    ["SRC-000465","source-citation",1,"line:4940",null,null],
+    ["SRC-000466","source-citation",1,"line:4955",null,null],
+    ["SRC-000467","source-citation",1,"line:4970",null,null],
+    ["SRC-000468","source-citation",1,"line:4985",null,null],
+    ["SRC-000469","source-citation",1,"line:5000",null,null],
+    ["SRC-000470","source-citation",1,"line:5020",null,null],
+    ["SRC-000471","source-citation",1,"line:5035",null,null],
+    ["SRC-000472","source-citation",1,"line:5055",null,null],
+    ["SRC-000473","source-citation",1,"line:5070",null,null],
+    ["SRC-000474","source-citation",1,"line:5085",null,null],
+    ["SRC-000475","source-citation",1,"line:5100",null,null],
+    ["SRC-000476","source-citation",1,"line:5120",null,null],
+    ["SRC-000477","source-citation",1,"line:5135",null,null],
+    ["SRC-000478","source-citation",1,"line:5150",null,null],
+    ["SRC-000479","source-citation",1,"line:5165",null,null],
+    ["SRC-000480","source-citation",1,"line:5180",null,null],
+    ["SRC-000481","source-citation",1,"line:5195",null,null],
+    ["SRC-000482","source-citation",1,"line:5210",null,null],
+    ["SRC-000483","source-citation",1,"line:5225",null,null],
+    ["SRC-000484","source-citation",1,"line:5240",null,null],
+    ["SRC-000485","source-citation",1,"line:5255",null,null],
+    ["SRC-000486","source-citation",1,"line:5270",null,null],
+    ["SRC-000487","source-citation",1,"line:5285",null,null],
+    ["SRC-000488","source-citation",1,"line:5300",null,null],
+    ["SRC-000489","source-citation",1,"line:5315",null,null],
+    ["SRC-000490","source-citation",1,"line:5330",null,null],
+    ["SRC-000491","source-citation",1,"line:5345",null,null],
+    ["SRC-000492","source-citation",1,"line:5360",null,null],
+    ["SRC-000493","source-citation",1,"line:5375",null,null],
+    ["SRC-000494","source-citation",1,"line:5390",null,null],
+    ["SRC-000495","source-citation",1,"line:5405",null,null],
+    ["SRC-000496","source-citation",1,"line:5420",null,null],
+    ["SRC-000497","source-citation",1,"line:5435",null,null],
+    ["SRC-000498","source-citation",1,"line:5450",null,null],
+    ["SRC-000499","source-citation",1,"line:5465",null,null],
+    ["SRC-000500","source-citation",1,"line:5480",null,null],
+    ["SRC-000501","source-citation",1,"line:5494",null,null],
+    ["SRC-000502","source-citation",1,"line:5508",null,null],
+    ["SRC-000503","source-citation",1,"line:5522",null,null],
+    ["SRC-000504","source-citation",1,"line:5536",null,null],
+    ["SRC-000505","source-citation",1,"line:5550",null,null],
+    ["SRC-000506","source-citation",1,"line:5564",null,null],
+    ["SRC-000507","source-citation",1,"line:5578",null,null],
+    ["SRC-000508","source-citation",1,"line:5594",null,null],
+    ["SRC-000509","source-citation",1,"line:5625",null,null],
+    ["SRC-000510","source-citation",1,"line:5659",null,null],
+    ["SRC-000511","source-citation",1,"line:5696",null,null],
+    ["SRC-000512","source-citation",1,"line:5733",null,null],
+    ["SRC-000513","source-citation",1,"line:5771",null,null],
+    ["SRC-000514","source-citation",1,"line:5808",null,null],
+    ["SRC-000515","source-citation",1,"line:5820",null,null],
+    ["SRC-000516","source-citation",1,"line:5860",null,null],
+    ["SRC-000517","source-citation",1,"line:5905",null,null],
+    ["SRC-000518","source-citation",1,"line:5947",null,null],
+    ["SRC-000191","source-citation",1,"line:5988",null,null],
+    ["SRC-000190","source-citation",1,"line:6006",null,null],
+    ["SRC-000192","source-citation",1,"line:6023",null,null],
+    ["SRC-000193","source-citation",1,"line:6039",null,null],
+    ["SRC-000194","source-citation",1,"line:6054",null,null],
+    ["SRC-000196","source-citation",1,"line:6071",null,null],
+    ["SRC-000197","source-citation",1,"line:6096",null,null],
+    ["SRC-000199","source-citation",1,"line:6111",null,null],
+    ["SRC-000200","source-citation",1,"line:6125",null,null],
+    ["SRC-000201","source-citation",1,"line:6143",null,null],
+    ["SRC-000202","source-citation",1,"line:6164",null,null],
+    ["SRC-000203","source-citation",1,"line:6188",null,null],
+    ["SRC-000205","source-citation",1,"line:6204",null,null],
+    ["SRC-000206","source-citation",1,"line:6225",null,null],
+    ["SRC-000207","source-citation",1,"line:6240",null,null],
+    ["SRC-000208","source-citation",1,"line:6253",null,null],
+    ["SRC-000209","source-citation",1,"line:6269",null,null],
+    ["SRC-000210","source-citation",1,"line:6290",null,null],
+    ["SRC-000211","source-citation",1,"line:6304",null,null],
+    ["SRC-000212","source-citation",1,"line:6324",null,null],
+    ["line-7","source-checklist-row",2,"line:7","checked",null],
+    ["line-8","source-checklist-row",2,"line:8","unchecked",null],
+    ["line-9","source-checklist-row",2,"line:9","unchecked",null],
+    ["line-10","source-checklist-row",2,"line:10","unchecked",null],
+    ["line-11","source-checklist-row",2,"line:11","unchecked",null],
+    ["line-12","source-checklist-row",2,"line:12","unchecked",null],
+    ["line-16","source-checklist-row",2,"line:16","checked",null],
+    ["line-17","source-checklist-row",2,"line:17","checked",null],
+    ["line-18","source-checklist-row",2,"line:18","checked",null],
+    ["line-19","source-checklist-row",2,"line:19","checked",null],
+    ["line-20","source-checklist-row",2,"line:20","checked",null],
+    ["line-21","source-checklist-row",2,"line:21","unchecked",null],
+    ["line-22","source-checklist-row",2,"line:22","checked",null],
+    ["line-26","source-checklist-row",2,"line:26","checked",null],
+    ["line-27","source-checklist-row",2,"line:27","checked",null],
+    ["line-28","source-checklist-row",2,"line:28","checked",null],
+    ["line-29","source-checklist-row",2,"line:29","unchecked",null],
+    ["line-30","source-checklist-row",2,"line:30","checked",null],
+    ["line-31","source-checklist-row",2,"line:31","unchecked",null],
+    ["line-32","source-checklist-row",2,"line:32","checked",null],
+    ["line-36","source-checklist-row",2,"line:36","checked",null],
+    ["line-37","source-checklist-row",2,"line:37","checked",null],
+    ["line-38","source-checklist-row",2,"line:38","unchecked",null],
+    ["line-39","source-checklist-row",2,"line:39","unchecked",null],
+    ["line-40","source-checklist-row",2,"line:40","unchecked",null],
+    ["MAT-PROV-001","requirement",5,"/requirements/0","IMPLEMENTED_SELF_ATTESTED",null],
+    ["MAT-QA-002","requirement",5,"/requirements/1","IMPLEMENTED_SELF_ATTESTED",null],
+    ["52841917978","qualification-run",6,"/qualification_runs/0","success",null],
+    ["52841918026","qualification-run",6,"/qualification_runs/1","success",null],
+    ["52844857087","qualification-run",6,"/qualification_runs/2","success",null],
+    ["52846465745","qualification-run",6,"/qualification_runs/3","success",null],
+    ["52852820446","qualification-run",6,"/followup_runs/0","success",null],
+    ["52852820534","qualification-run",6,"/followup_runs/1","success",null],
+    ["MAT:0000","scientific-record",7,"/records/0","RESEARCHED",null],
+    ["MAT:0001","scientific-record",7,"/records/1","RESEARCHED",null],
+    ["MAT:0002","scientific-record",7,"/records/2","RESEARCHED",null],
+    ["MAT:0003","scientific-record",7,"/records/3","RESEARCHED",null],
+    ["MAT:0004","scientific-record",7,"/records/4","RESEARCHED",null],
+    ["MAT:0005","scientific-record",7,"/records/5","RESEARCHED",null],
+    ["MAT:0006","scientific-record",7,"/records/6","RESEARCHED",null],
+    ["MAT:0007","scientific-record",7,"/records/7","RESEARCHED",null],
+    ["MAT:0008","scientific-record",7,"/records/8","RESEARCHED",null],
+    ["MAT:0009","scientific-record",7,"/records/9","RESEARCHED",null],
+    ["MAT:0010","scientific-record",7,"/records/10","BASELINE",null],
+    ["MAT:0011","scientific-record",7,"/records/11","RESEARCHED-IN-PROGRESS",null],
+    ["MAT:0012","scientific-record",7,"/records/12","RESEARCHED-IN-PROGRESS",null],
+    ["MAT:0013","scientific-record",7,"/records/13","BASELINE",null],
+    ["MAT:0014","scientific-record",7,"/records/14","BASELINE",null],
+    ["MAT:0015","scientific-record",7,"/records/15","BASELINE",null],
+    ["MAT:0016","scientific-record",7,"/records/16","BASELINE",null],
+    ["MAT:0017","scientific-record",7,"/records/17","BASELINE",null],
+    ["MAT:0018","scientific-record",7,"/records/18","BASELINE",null],
+    ["MAT:0019","scientific-record",7,"/records/19","BASELINE",null],
+    ["MAT:0020","scientific-record",7,"/records/20","BASELINE",null],
+    ["MAT:0021","scientific-record",7,"/records/21","BASELINE",null],
+    ["MAT:0022","scientific-record",7,"/records/22","BASELINE",null],
+    ["MAT:0023","scientific-record",7,"/records/23","BASELINE",null],
+    ["MAT:0024","scientific-record",7,"/records/24","BASELINE",null],
+    ["MAT:0025","scientific-record",7,"/records/25","BASELINE",null],
+    ["MAT:0026","scientific-record",7,"/records/26","BASELINE",null],
+    ["MAT:0027","scientific-record",7,"/records/27","BASELINE",null],
+    ["MAT:0028","scientific-record",7,"/records/28","BASELINE",null],
+    ["MAT:0029","scientific-record",7,"/records/29","BASELINE",null],
+    ["MAT:0030","scientific-record",7,"/records/30","BASELINE",null],
+    ["MAT:0031","scientific-record",7,"/records/31","BASELINE",null],
+    ["MAT:0032","scientific-record",7,"/records/32","BASELINE",null],
+    ["MAT:0033","scientific-record",7,"/records/33","BASELINE",null],
+    ["MAT:0034","scientific-record",7,"/records/34","BASELINE",null],
+    ["MAT:0035","scientific-record",7,"/records/35","BASELINE",null],
+    ["MAT:0036","scientific-record",7,"/records/36","BASELINE",null],
+    ["MAT:0037","scientific-record",7,"/records/37","BASELINE",null],
+    ["MAT:0038","scientific-record",7,"/records/38","BASELINE",null],
+    ["MAT:0039","scientific-record",7,"/records/39","BASELINE",null],
+    ["MAT:0040","scientific-record",7,"/records/40","BASELINE",null],
+    ["MAT:0041","scientific-record",7,"/records/41","BASELINE",null],
+    ["MAT:0042","scientific-record",7,"/records/42","BASELINE",null],
+    ["MAT:0043","scientific-record",7,"/records/43","BASELINE",null],
+    ["MAT:0044","scientific-record",7,"/records/44","BASELINE",null],
+    ["MAT:0045","scientific-record",7,"/records/45","BASELINE",null],
+    ["MAT:0046","scientific-record",7,"/records/46","BASELINE",null],
+    ["MAT:0047","scientific-record",7,"/records/47","BASELINE",null],
+    ["MAT:0048","scientific-record",7,"/records/48","BASELINE",null],
+    ["MAT:0049","scientific-record",7,"/records/49","BASELINE",null],
+    ["MAT:0050","scientific-record",7,"/records/50","BASELINE",null],
+    ["MAT:0051","scientific-record",7,"/records/51","BASELINE",null],
+    ["MAT:0052","scientific-record",7,"/records/52","BASELINE",null],
+    ["MAT:0053","scientific-record",7,"/records/53","BASELINE",null],
+    ["MAT:0054","scientific-record",7,"/records/54","BASELINE",null],
+    ["MAT:0055","scientific-record",7,"/records/55","BASELINE",null],
+    ["MAT:0056","scientific-record",7,"/records/56","BASELINE",null],
+    ["MAT:0057","scientific-record",7,"/records/57","BASELINE",null],
+    ["MAT:0058","scientific-record",7,"/records/58","BASELINE",null],
+    ["MAT:0059","scientific-record",7,"/records/59","BASELINE",null],
+    ["MAT:0060","scientific-record",7,"/records/60","BASELINE",null],
+    ["MAT:0061","scientific-record",7,"/records/61","BASELINE",null],
+    ["MAT:0062","scientific-record",7,"/records/62","BASELINE",null],
+    ["MAT:0063","scientific-record",7,"/records/63","BASELINE",null],
+    ["MAT:0064","scientific-record",7,"/records/64","BASELINE",null],
+    ["MAT:0065","scientific-record",7,"/records/65","BASELINE",null],
+    ["MAT:0066","scientific-record",7,"/records/66","BASELINE",null],
+    ["MAT:0067","scientific-record",7,"/records/67","BASELINE",null],
+    ["MAT:0068","scientific-record",7,"/records/68","BASELINE",null],
+    ["MAT:0069","scientific-record",7,"/records/69","BASELINE",null],
+    ["MAT:0070","scientific-record",7,"/records/70","BASELINE",null],
+    ["MAT:0071","scientific-record",7,"/records/71","BASELINE",null],
+    ["MAT:0072","scientific-record",7,"/records/72","BASELINE",null],
+    ["MAT:0073","scientific-record",7,"/records/73","BASELINE",null],
+    ["MAT:0074","scientific-record",7,"/records/74","BASELINE",null],
+    ["MAT:0075","scientific-record",7,"/records/75","BASELINE",null],
+    ["MAT:0076","scientific-record",7,"/records/76","BASELINE",null],
+    ["MAT:0077","scientific-record",7,"/records/77","BASELINE",null],
+    ["MAT:0078","scientific-record",7,"/records/78","BASELINE",null],
+    ["MAT:0079","scientific-record",7,"/records/79","BASELINE",null],
+    ["MAT:0080","scientific-record",7,"/records/80","BASELINE",null],
+    ["MAT:0081","scientific-record",7,"/records/81","BASELINE",null],
+    ["MAT:0082","scientific-record",7,"/records/82","BASELINE",null],
+    ["MAT:0083","scientific-record",7,"/records/83","BASELINE",null],
+    ["MAT:0084","scientific-record",7,"/records/84","BASELINE",null],
+    ["MAT:0085","scientific-record",7,"/records/85","BASELINE",null],
+    ["MAT:0086","scientific-record",7,"/records/86","BASELINE",null],
+    ["MAT:0087","scientific-record",7,"/records/87","BASELINE",null],
+    ["MAT:0088","scientific-record",7,"/records/88","BASELINE",null],
+    ["MAT:0089","scientific-record",7,"/records/89","BASELINE",null],
+    ["MAT:0090","scientific-record",7,"/records/90","BASELINE",null],
+    ["MAT:0091","scientific-record",7,"/records/91","BASELINE",null],
+    ["MAT:0092","scientific-record",7,"/records/92","BASELINE",null],
+    ["MAT:0093","scientific-record",7,"/records/93","BASELINE",null],
+    ["MAT:0094","scientific-record",7,"/records/94","BASELINE",null],
+    ["MAT:0095","scientific-record",7,"/records/95","BASELINE",null],
+    ["MAT:0096","scientific-record",7,"/records/96","BASELINE",null],
+    ["MAT:0097","scientific-record",7,"/records/97","BASELINE",null],
+    ["MAT:0098","scientific-record",7,"/records/98","BASELINE",null],
+    ["MAT:0099","scientific-record",7,"/records/99","BASELINE",null],
+    ["MAT:0100","scientific-record",7,"/records/100","BASELINE",null],
+    ["MAT:0101","scientific-record",7,"/records/101","BASELINE",null],
+    ["MAT:0102","scientific-record",7,"/records/102","BASELINE",null],
+    ["MAT:0103","scientific-record",7,"/records/103","BASELINE",null],
+    ["MAT:0104","scientific-record",7,"/records/104","BASELINE",null],
+    ["MAT:0105","scientific-record",7,"/records/105","BASELINE",null],
+    ["MAT:0106","scientific-record",7,"/records/106","BASELINE",null],
+    ["MAT:0107","scientific-record",7,"/records/107","BASELINE",null],
+    ["MAT:0108","scientific-record",7,"/records/108","BASELINE",null],
+    ["MAT:0109","scientific-record",7,"/records/109","BASELINE",null],
+    ["MAT:0110","scientific-record",7,"/records/110","BASELINE",null],
+    ["MAT:0111","scientific-record",7,"/records/111","BASELINE",null],
+    ["MAT:0112","scientific-record",7,"/records/112","BASELINE",null],
+    ["MAT:0113","scientific-record",7,"/records/113","BASELINE",null],
+    ["MAT:0114","scientific-record",7,"/records/114","BASELINE",null],
+    ["MAT:0115","scientific-record",7,"/records/115","BASELINE",null],
+    ["MAT:0116","scientific-record",7,"/records/116","BASELINE",null],
+    ["MAT:0117","scientific-record",7,"/records/117","BASELINE",null],
+    ["MAT:0118","scientific-record",7,"/records/118","BASELINE",null],
+    ["title","provenance-field",8,"/field_definitions/0",null,null],
+    ["creators","provenance-field",8,"/field_definitions/1",null,null],
+    ["publication_date","provenance-field",8,"/field_definitions/2",null,null],
+    ["source_type","provenance-field",8,"/field_definitions/3",null,null],
+    ["locator","provenance-field",8,"/field_definitions/4",null,null],
+    ["retrieval_or_access_date","provenance-field",8,"/field_definitions/5",null,null],
+    ["licence_metadata","provenance-field",8,"/field_definitions/6",null,null],
+    ["redistribution_rights_metadata","provenance-field",8,"/field_definitions/7",null,null],
+    ["version_or_edition","provenance-field",8,"/field_definitions/8",null,null],
+    ["engineering-invariants","subsystem",9,"/subsystems/0","LOCAL_PASS",null],
+    ["reader-acceptance","subsystem",9,"/subsystems/1","LOCAL_PASS",null],
+    ["reader-accessibility","subsystem",9,"/subsystems/2","PARTIAL",null],
+    ["performance","subsystem",9,"/subsystems/3","PARTIAL",null],
+    ["scientific-data","subsystem",9,"/subsystems/4","BLOCKED",null],
+    ["security","subsystem",9,"/subsystems/5","NOT_ESTABLISHED",null],
+    ["interoperability","subsystem",9,"/subsystems/6","NOT_ESTABLISHED",null],
+    ["publication","subsystem",9,"/subsystems/7","NOT_ESTABLISHED",null]
+  ],
+  "directory_inventory": [
+    {
+      "path": "docs/03-methodology",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "docs/03-methodology/00-Research-Method.md",
+          "kind": "file",
+          "blob_or_tree_sha": "dcf547026eb9bdbfed541150ea7bfcbdb9a0ffb9",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/03-methodology/01-Data-Acquisition.md",
+          "kind": "file",
+          "blob_or_tree_sha": "337cf72e5b746eb250f092284047931797be8411",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/03-methodology/02-Calculation-and-Derivation.md",
+          "kind": "file",
+          "blob_or_tree_sha": "0fd0ba4a9acf1e2c3ef2e64d512c79239f32d444",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/03-methodology/03-Validation-and-Replication.md",
+          "kind": "file",
+          "blob_or_tree_sha": "a91e6fb13daa63ac8fc58d96af6423e5138a45c1",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/03-methodology/04-Theory-Hypothesis-and-Established-Science.md",
+          "kind": "file",
+          "blob_or_tree_sha": "30dfe587e1333d23811a047077a936e589ddf324",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/03-methodology/05-Sources-Citations-and-Patents.md",
+          "kind": "file",
+          "blob_or_tree_sha": "a34273dec056a32a1b262875616347dd170aa731",
+          "size_bytes": null
+        },
+        {
+          "path": "docs/03-methodology/06-Safety-and-Dual-Use.md",
+          "kind": "file",
+          "blob_or_tree_sha": "c5334cdcc372ab4cf9215b6ed1a22376656f475e",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "data",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "data/catalog",
+          "kind": "dir",
+          "blob_or_tree_sha": "2a522a67ac405a4c70bde26613dd484c6b7f2410",
+          "size_bytes": null
+        },
+        {
+          "path": "data/constants",
+          "kind": "dir",
+          "blob_or_tree_sha": "46463f0a08524ecb15b53376067140fafa6c6c71",
+          "size_bytes": null
+        },
+        {
+          "path": "data/indexes",
+          "kind": "dir",
+          "blob_or_tree_sha": "ad8aa0ca8a9c8b0d8358fb6bc9228b6fb7482535",
+          "size_bytes": null
+        },
+        {
+          "path": "data/intake",
+          "kind": "dir",
+          "blob_or_tree_sha": "7d155be32a0fdd9b55f4c95581f6001dc3be7842",
+          "size_bytes": null
+        },
+        {
+          "path": "data/navigation",
+          "kind": "dir",
+          "blob_or_tree_sha": "189c61e1ab216e1d21ca01ba4f036ad38c696cdb",
+          "size_bytes": null
+        },
+        {
+          "path": "data/publication",
+          "kind": "dir",
+          "blob_or_tree_sha": "57529a22485f9dbe7f3738f15da18aa48826ed9c",
+          "size_bytes": null
+        },
+        {
+          "path": "data/quality",
+          "kind": "dir",
+          "blob_or_tree_sha": "0beda8579687ae3b49255849d48accbffd02c45e",
+          "size_bytes": null
+        },
+        {
+          "path": "data/registries",
+          "kind": "dir",
+          "blob_or_tree_sha": "5e66faeba039e3145229c3ad17ec1a5e9b2a40d7",
+          "size_bytes": null
+        },
+        {
+          "path": "data/research",
+          "kind": "dir",
+          "blob_or_tree_sha": "c008666f35bd04e3957dedf4d8d2a183bd653a0f",
+          "size_bytes": null
+        },
+        {
+          "path": "data/schema",
+          "kind": "dir",
+          "blob_or_tree_sha": "b00e2f1364fb26b6d7b70e6400dde4bcad91843e",
+          "size_bytes": null
+        },
+        {
+          "path": "data/vocabularies",
+          "kind": "dir",
+          "blob_or_tree_sha": "93b13f81f9a37ee2bbc5e7f265d94ba46979cd43",
+          "size_bytes": null
+        }
+      ]
+    },
+    {
+      "path": "data/registries",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "data/registries/README.md",
+          "kind": "file",
+          "blob_or_tree_sha": "b3e4d91fa925887b9d2e3c9183265a9faa9c78dd",
+          "size_bytes": 106
+        },
+        {
+          "path": "data/registries/domains.yaml",
+          "kind": "file",
+          "blob_or_tree_sha": "3113b22fc5a86c6d43ef93b8a57ee1567c83c426",
+          "size_bytes": 14539
+        },
+        {
+          "path": "data/registries/relationship-concepts.yaml",
+          "kind": "file",
+          "blob_or_tree_sha": "84ec25bfc11defd58431cd99b7605a21773079d8",
+          "size_bytes": 19742
+        },
+        {
+          "path": "data/registries/sources.yaml",
+          "kind": "file",
+          "blob_or_tree_sha": "d60072c2626032a64695d5b976687a5ced1f3a27",
+          "size_bytes": 303966
+        }
+      ]
+    },
+    {
+      "path": "data/catalog",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "data/catalog/ame2020-evaluation-index.json",
+          "kind": "file",
+          "blob_or_tree_sha": "d13417216a637c36ff8f01b44434d75b49540aec",
+          "size_bytes": 109451
+        },
+        {
+          "path": "data/catalog/elements-baseline.json",
+          "kind": "file",
+          "blob_or_tree_sha": "882e72b15455d1af49aa53545e4492939273b7bc",
+          "size_bytes": 351954
+        },
+        {
+          "path": "data/catalog/elements-baseline.yaml",
+          "kind": "file",
+          "blob_or_tree_sha": "b2b25f1b77125e9ca93288b36421f4ef43c9f8b2",
+          "size_bytes": 273571
+        },
+        {
+          "path": "data/catalog/ionisation-evaluation-index.json",
+          "kind": "file",
+          "blob_or_tree_sha": "655b4a2633cef8deeb9ce78a9a1a7da9a9bff227",
+          "size_bytes": 61214
+        },
+        {
+          "path": "data/catalog/nist-thermochemistry-accessions.json",
+          "kind": "file",
+          "blob_or_tree_sha": "5c0fe358855c3114b23ccfca34eb2d255336135b",
+          "size_bytes": 78341
+        },
+        {
+          "path": "data/catalog/nuclear-evaluation-index.json",
+          "kind": "file",
+          "blob_or_tree_sha": "c6439085baaa8c2b326aa4157449380f9080ca2f",
+          "size_bytes": 41826
+        },
+        {
+          "path": "data/catalog/proposed-elements-index.json",
+          "kind": "file",
+          "blob_or_tree_sha": "6ea26b257b9f9944b5bb677605e23137f58e9f55",
+          "size_bytes": 31981
+        },
+        {
+          "path": "data/catalog/sources",
+          "kind": "dir",
+          "blob_or_tree_sha": "ac85b63c1ac5d9e36ee477a0e8df041af607607f",
+          "size_bytes": 0
+        },
+        {
+          "path": "data/catalog/thermochemistry-evaluation-index.json",
+          "kind": "file",
+          "blob_or_tree_sha": "7d16a6cab288dc26a5fa32eb53efe8e6de7cf90f",
+          "size_bytes": 1326045
+        }
+      ]
+    },
+    {
+      "path": "data/quality",
+      "coverage": "directory names only (not all contents reviewed)",
+      "entries": [
+        {
+          "path": "data/quality/MAT-TODO.json",
+          "kind": "file",
+          "blob_or_tree_sha": "d15804bfaff6562c2adc1b19f4b5f9f756f22aa8",
+          "size_bytes": 6271684
+        },
+        {
+          "path": "data/quality/acceptance-rating.json",
+          "kind": "file",
+          "blob_or_tree_sha": "4e01d516ca7f61a14bb9a1c1264a3d510507da1e",
+          "size_bytes": 9495
+        },
+        {
+          "path": "data/quality/advanced-batch-2026-09-14.json",
+          "kind": "file",
+          "blob_or_tree_sha": "b72675a1e2fe8300bbd0a04267a62d6ab226ac25",
+          "size_bytes": 4991
+        },
+        {
+          "path": "data/quality/advanced-completion-matrix.json",
+          "kind": "file",
+          "blob_or_tree_sha": "4bc60850717eedbafef48f7125422cddfb3e61f8",
+          "size_bytes": 6572412
+        },
+        {
+          "path": "data/quality/ame-native-intake-batch-2026-09-25.json",
+          "kind": "file",
+          "blob_or_tree_sha": "2a56367aa61a4e516f8787d984ed0172e415ac1c",
+          "size_bytes": 6790
+        },
+        {
+          "path": "data/quality/ame-scope-batch-2026-09-26.json",
+          "kind": "file",
+          "blob_or_tree_sha": "89740a395e69cde7f468f9bf4413a9b25b7094a9",
+          "size_bytes": 52709
+        },
+        {
+          "path": "data/quality/ame2020-chart-manifest.json",
+          "kind": "file",
+          "blob_or_tree_sha": "0bb17d6eace6a907ff3a60a6d1934dc44a9cf8d5",
+          "size_bytes": 66692
+        },
+        {
+          "path": "data/quality/archive-byte-recovery.json",
+          "kind": "file",
+          "blob_or_tree_sha": "1c7b62d5314d3a6848ae192f8fd45e41860cee2e",
+          "size_bytes": 250
+        },
+        {
+          "path": "data/quality/archive-recovery-plan.json",
+          "kind": "file",
+          "blob_or_tree_sha": "072cf619635073457f56086b72f8bb5565e189c6",
+          "size_bytes": 8902460
+        },
+        {
+          "path": "data/quality/archive-removal-receipt.json",
+          "kind": "file",
+          "blob_or_tree_sha": "76a19fe35dee28ece7945d921d79ed76a2318262",
+          "size_bytes": 4159332
+        },
+        {
+          "path": "data/quality/asset-description-provenance.json",
+          "kind": "file",
+          "blob_or_tree_sha": "67e0e99221515637aea78c8e7ff763291eea98d1",
+          "size_bytes": 77839
+        },
+        {
+          "path": "data/quality/benchmark.json",
+          "kind": "file",
+          "blob_or_tree_sha": "b43c95c7744d0f04fd6c008a02370d1a83543bc0",
+          "size_bytes": 4049
+        },
+        {
+          "path": "data/quality/chart-data-first-batch-2026-10-04.json",
+          "kind": "file",
+          "blob_or_tree_sha": "dc18b74c445ba769a7869b1da525dec7c7803798",
+          "size_bytes": 7652
+        },
+        {
+          "path": "data/quality/data-first-audit.json",
+          "kind": "file",
+          "blob_or_tree_sha": "e6e6d22671c38c8d8ee0f1f263af57d94cdde61c",
+          "size_bytes": 4968465
+        },
+        {
+          "path": "data/quality/data-first-batch-2026-09-27.json",
+          "kind": "file",
+          "blob_or_tree_sha": "28fdbc32276ef8ac391da90f0548986d23d7bd89",
+          "size_bytes": 898
+        },
+        {
+          "path": "data/quality/element-scope-0000-0188.json",
+          "kind": "file",
+          "blob_or_tree_sha": "fccc8487670b5176da516b0bb62e3ccb708c893e",
+          "size_bytes": 1523769
+        },
+        {
+          "path": "data/quality/frequency-source-batch-2026-09-27.json",
+          "kind": "file",
+          "blob_or_tree_sha": "51f08211985e981bf28d4574772e77a79761db4c",
+          "size_bytes": 2027
+        },
+        {
+          "path": "data/quality/hydrogen-balmer-chart.json",
+          "kind": "file",
+          "blob_or_tree_sha": "c9eab4e59bec5224ee336ddf0003ebb8ce43a88c",
+          "size_bytes": 636
+        },
+        {
+          "path": "data/quality/intake-gap-batch-2026-09-16.json",
+          "kind": "file",
+          "blob_or_tree_sha": "e20c87fcc730c645d0da1d0273ce8bfb7b564bde",
+          "size_bytes": 2215
+        },
+        {
+          "path": "data/quality/integration-archive-audit.json",
+          "kind": "file",
+          "blob_or_tree_sha": "5df1800233b8258163738ebff526beb94f94c48e",
+          "size_bytes": 9341544
+        },
+        {
+          "path": "data/quality/ionisation-chart-manifest.json",
+          "kind": "file",
+          "blob_or_tree_sha": "58afc05ae90a48a74886d0aed8024f042cebcf12",
+          "size_bytes": 69972
+        },
+        {
+          "path": "data/quality/ionisation-reconciliation.json",
+          "kind": "file",
+          "blob_or_tree_sha": "e56dcb7a502ffd802e7af454e31c928923e98216",
+          "size_bytes": 157467
+        },
+        {
+          "path": "data/quality/mat-update-intake.json",
+          "kind": "file",
+          "blob_or_tree_sha": "df437a487c18548e1c6201fb2a21d2cd989f350d",
+          "size_bytes": 460898
+        },
+        {
+          "path": "data/quality/material-visuals-srm126c.json",
+          "kind": "file",
+          "blob_or_tree_sha": "2e79e7471da065b3a1a15af81b383b4b745c1f2f",
+          "size_bytes": 3402
+        },
+        {
+          "path": "data/quality/model-description-review.json",
+          "kind": "file",
+          "blob_or_tree_sha": "68f7d2bb40f70223ab0456d3f39fe3cee5ef9544",
+          "size_bytes": 8054
+        },
+        {
+          "path": "data/quality/panel-image-plan.json",
+          "kind": "file",
+          "blob_or_tree_sha": "f5b42c37deea1e2eb7d0b4223c749b7d8f1ca382",
+          "size_bytes": 1338577
+        },
+        {
+          "path": "data/quality/panel-image-reviews.json",
+          "kind": "file",
+          "blob_or_tree_sha": "a093006b502e1a3a2a574cfa30e83d65a562fd88",
+          "size_bytes": 26526
+        },
+        {
+          "path": "data/quality/parent-nuclear-link-reconciliation-2026-09-15.json",
+          "kind": "file",
+          "blob_or_tree_sha": "a4e714c32a80c0d64d042a21f5d8fa33548d489a",
+          "size_bytes": 39058
+        },
+        {
+          "path": "data/quality/provenance-coverage.json",
+          "kind": "file",
+          "blob_or_tree_sha": "bfb9c654be4c655957c05cd86105da91bce4ecd2",
+          "size_bytes": 10220
+        },
+        {
+          "path": "data/quality/provenance-coverage.md",
+          "kind": "file",
+          "blob_or_tree_sha": "69c3ff473cc19b0663bbb970f29183300210b57a",
+          "size_bytes": 2340
+        },
+        {
+          "path": "data/quality/qualification-register.json",
+          "kind": "file",
+          "blob_or_tree_sha": "1ccb50b46b321a51c256797e0ea6018e00ed61bb",
+          "size_bytes": 4036
+        },
+        {
+          "path": "data/quality/reader-browser-results.json",
+          "kind": "file",
+          "blob_or_tree_sha": "d8ddcebbfe11d070f0e3751d0572434830d83232",
+          "size_bytes": 23787
+        },
+        {
+          "path": "data/quality/record-coverage.json",
+          "kind": "file",
+          "blob_or_tree_sha": "e2d3d393aaea3ee348f9cc641cd5f6acc2e4240b",
+          "size_bytes": 149918
+        },
+        {
+          "path": "data/quality/relationship-reconciliation.json",
+          "kind": "file",
+          "blob_or_tree_sha": "ffa78bf352de40167bce4bf49a6073f7b174e62d",
+          "size_bytes": 106871
+        },
+        {
+          "path": "data/quality/relocated-archive-audit-2026-09-15.json",
+          "kind": "file",
+          "blob_or_tree_sha": "7a8bdabedd3a525e6111605c3688143b238d1698",
+          "size_bytes": 579
+        },
+        {
+          "path": "data/quality/requirements-registry.json",
+          "kind": "file",
+          "blob_or_tree_sha": "ea42c5a219d8157e6847cb1c778c5421115add2d",
+          "size_bytes": 5973
+        },
+        {
+          "path": "data/quality/sodium-neutral-owner-2026-10-10.json",
+          "kind": "file",
+          "blob_or_tree_sha": "7731bd500b43e3fb7f8c3be170c5068e19678d4b",
+          "size_bytes": 7559
+        },
+        {
+          "path": "data/quality/source-identity-candidates.json",
+          "kind": "file",
+          "blob_or_tree_sha": "e420434e93406ac53593a4bcfb453ea6f208089b",
+          "size_bytes": 5204
+        },
+        {
+          "path": "data/quality/source-identity-reconciliation-b05a.json",
+          "kind": "file",
+          "blob_or_tree_sha": "59e755f525079ed94247b83647932c9ad50228c5",
+          "size_bytes": 7703
+        },
+        {
+          "path": "data/quality/source-identity-reconciliation.json",
+          "kind": "file",
+          "blob_or_tree_sha": "6d7a0ee43118777cba9cff5081cb01003202f995",
+          "size_bytes": 5656
+        },
+        {
+          "path": "data/quality/source-identity-recovery-b06a.json",
+          "kind": "file",
+          "blob_or_tree_sha": "702470b3ba14990c59630c3c0259f192f5f31641",
+          "size_bytes": 2815
+        },
+        {
+          "path": "data/quality/source-review.json",
+          "kind": "file",
+          "blob_or_tree_sha": "7c4294670f39dd387aaf34ec3385a039199c30ec",
+          "size_bytes": 158460
+        },
+        {
+          "path": "data/quality/source-rights-followup.json",
+          "kind": "file",
+          "blob_or_tree_sha": "1247d1dc5525c9354292742aa5a09f1079f94ade",
+          "size_bytes": 10076
+        },
+        {
+          "path": "data/quality/source-rights-review.json",
+          "kind": "file",
+          "blob_or_tree_sha": "02170ae871b3b55a14cc58f515301c383643ae5a",
+          "size_bytes": 18864
+        },
+        {
+          "path": "data/quality/state-flow",
+          "kind": "dir",
+          "blob_or_tree_sha": "7a157b724ebe72bdadeec7739b261021df1ce3d4",
+          "size_bytes": 0
+        },
+        {
+          "path": "data/quality/thermal-arsenic-selenium-batch-2026-10-05.json",
+          "kind": "file",
+          "blob_or_tree_sha": "9197a8551320ebaad572ccb56b79024af71938be",
+          "size_bytes": 13046
+        },
+        {
+          "path": "data/quality/thermal-beryllium-batch-2026-10-06.json",
+          "kind": "file",
+          "blob_or_tree_sha": "b537ff764f8b832b507183e42a753324c135aa7a",
+          "size_bytes": 128396
+        },
+        {
+          "path": "data/quality/thermal-boron-batch-2026-10-06.json",
+          "kind": "file",
+          "blob_or_tree_sha": "47cad52941ac1dc6f59bd9ec0d0ff5498e3435f0",
+          "size_bytes": 65278
+        },
+        {
+          "path": "data/quality/thermal-carbon-batch-2026-10-06.json",
+          "kind": "file",
+          "blob_or_tree_sha": "e888ae099b2988572e04bfd803ad959014d600da",
+          "size_bytes": 31844
+        },
+        {
+          "path": "data/quality/thermal-fluorine-batch-2026-10-07.json",
+          "kind": "file",
+          "blob_or_tree_sha": "26f3eda4c172975c9b8c32097855c169abcc278e",
+          "size_bytes": 79931
+        },
+        {
+          "path": "data/quality/thermal-gallium-germanium-batch-2026-10-04.json",
+          "kind": "file",
+          "blob_or_tree_sha": "1c6d50f6e3f33740de5cf020ee5e0febe1c77dc6",
+          "size_bytes": 11652
+        },
+        {
+          "path": "data/quality/thermal-helium-batch-2026-10-05.json",
+          "kind": "file",
+          "blob_or_tree_sha": "014c1f57055ecaa215a4397e8a095b3a7eacabed",
+          "size_bytes": 44486
+        },
+        {
+          "path": "data/quality/thermal-hydrogen-batch-2026-10-05.json",
+          "kind": "file",
+          "blob_or_tree_sha": "8c0840eafe4574233b2e3359807d96dd23c112af",
+          "size_bytes": 53419
+        },
+        {
+          "path": "data/quality/thermal-lithium-batch-2026-10-06.json",
+          "kind": "file",
+          "blob_or_tree_sha": "483734bb0e03d6aa53364da858763be0a7799fa9",
+          "size_bytes": 44672
+        },
+        {
+          "path": "data/quality/thermal-neon-batch-2026-10-08.json",
+          "kind": "file",
+          "blob_or_tree_sha": "6eb67e05e802a7666683a2d4c56ffe7c95a34687",
+          "size_bytes": 27010
+        },
+        {
+          "path": "data/quality/thermal-nitrogen-batch-2026-10-06.json",
+          "kind": "file",
+          "blob_or_tree_sha": "d0d91397120226f9a4881d3c1d1a660770f012aa",
+          "size_bytes": 43411
+        },
+        {
+          "path": "data/quality/thermal-oxygen-batch-2026-10-07.json",
+          "kind": "file",
+          "blob_or_tree_sha": "0b3a8192fc1aa4e29c27e786392a69ce1daa0c87",
+          "size_bytes": 65911
+        },
+        {
+          "path": "data/quality/thermal-remaining-elements-batch-2026-10-05.json",
+          "kind": "file",
+          "blob_or_tree_sha": "795bbf9fc0c60e761f1e115c95575ce525e7990e",
+          "size_bytes": 147125
+        },
+        {
+          "path": "data/quality/thermochemistry-batch-2026-09-28.json",
+          "kind": "file",
+          "blob_or_tree_sha": "fbcf5f232080893052a5e1dad588d5b11daeedc8",
+          "size_bytes": 30882
+        },
+        {
+          "path": "data/quality/thermochemistry-batch-2026-09-29.json",
+          "kind": "file",
+          "blob_or_tree_sha": "b155111da6fbb1c1d77f5c038042ea32f5a0a890",
+          "size_bytes": 28086
+        },
+        {
+          "path": "data/quality/thermochemistry-chart-manifest.json",
+          "kind": "file",
+          "blob_or_tree_sha": "ba8a889b0c7ef01dbc00056d14db05f193d63277",
+          "size_bytes": 34688
+        },
+        {
+          "path": "data/quality/unified-gap-analysis.json",
+          "kind": "file",
+          "blob_or_tree_sha": "3771fa07d4951de90cf2fdb5bf133fb0aa552c8c",
+          "size_bytes": 536124
+        },
+        {
+          "path": "data/quality/visual-chart-batch-2026-09-15.json",
+          "kind": "file",
+          "blob_or_tree_sha": "5b5a2275aabdb355a45ffb2535d07b62fd623d15",
+          "size_bytes": 46459
+        },
+        {
+          "path": "data/quality/visual-generation-provenance.json",
+          "kind": "file",
+          "blob_or_tree_sha": "df4e7976030ed08281648be48a57dd45b77fa3af",
+          "size_bytes": 2639
+        },
+        {
+          "path": "data/quality/visual-template-policy.json",
+          "kind": "file",
+          "blob_or_tree_sha": "db6815820853f7d3174051142c71a42d803dad8a",
+          "size_bytes": 4007
+        },
+        {
+          "path": "data/quality/water-geometry-chart.json",
+          "kind": "file",
+          "blob_or_tree_sha": "f52b5facc4a4c8917f1652273cee2c19739a65b8",
+          "size_bytes": 576
+        },
+        {
+          "path": "data/quality/water-panels-batch-2026-09-26.json",
+          "kind": "file",
+          "blob_or_tree_sha": "fffdc251d27196129126e5b140535e70fa69a50b",
+          "size_bytes": 4161
+        }
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "path": "docs/03-methodology/",
+      "status": "not fully read; directory or other candidate source"
+    },
+    {
+      "path": "data/quality/MAT-TODO.json",
+      "status": "6 MB register discovered; not read atom by atom"
+    },
+    {
+      "path": "data/quality/advanced-completion-matrix.json",
+      "status": "6 MB matrix discovered; not read atom by atom"
+    }
+  ],
+  "continuation": [
+    "Consult original record and its current revision before implementation; source assertions are not current acceptance.",
+    "Use repo identity plus record kind plus original ID; retain each source observation and reconcile equivalent IDs or conflicts with a reviewer.",
+    "Select existing HMP milestone and exact canonical source ID; check open PRs, claims and owner gates before working.",
+    "Record actual attempts, test results, failures, skips, and exact revision separately in the reviewed evidence history."
+  ]
+}

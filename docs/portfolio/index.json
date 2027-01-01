@@ -1,0 +1,1769 @@
+{
+  "schema": "hive.portfolio-source-index/v1",
+  "date": "2027-01-01",
+  "status": "candidate_source_index_not_acceptance",
+  "parent_hive_candidate": "c828612546bcb75305357e1dad86299321d23b03",
+  "parent_hosted_run": {
+    "id": 53110833478,
+    "conclusion": "success",
+    "scope": "PR 11 only"
+  },
+  "counts": {
+    "projects": 12,
+    "roadmap_milestones": 121,
+    "roadmap_subwork": 487,
+    "source_files": 86,
+    "source_observations": 8118,
+    "distinct_repo_kind_id": 6137,
+    "repeated_repo_kind_id": 1981,
+    "atomic_mappings_accepted": 0
+  },
+  "projects": [
+    {
+      "project_id": "AB",
+      "repository": "jayprophit/Agent-Bridge",
+      "default_branch": "main",
+      "source_revision": "a9bd6ae1e0a2af7a55d043b245b65653b93c924f",
+      "source_map": "source-maps/AB.json",
+      "source_files": 6,
+      "available_source_files": 6,
+      "observations": 489,
+      "distinct_kind_and_id": 489,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "capability-area": 15,
+        "problem-inventory": 450,
+        "shared-component": 24
+      },
+      "milestones": 9,
+      "subwork": 36
+    },
+    {
+      "project_id": "ABC",
+      "repository": "jayprophit/agent-bridge-comm",
+      "default_branch": "main",
+      "source_revision": "d28641fd5ed0bddc33c8d29375aa3eaff61c1485",
+      "source_map": "source-maps/ABC.json",
+      "source_files": 6,
+      "available_source_files": 6,
+      "observations": 64,
+      "distinct_kind_and_id": 64,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "programme-requirement": 35,
+        "work-package": 12,
+        "ecosystem-repository": 12,
+        "defect": 5
+      },
+      "milestones": 9,
+      "subwork": 34
+    },
+    {
+      "project_id": "HM",
+      "repository": "jayprophit/hive-mind",
+      "default_branch": "main",
+      "source_revision": "ad68e038940c13b5f992acd754169af21027c7b1",
+      "source_map": "source-maps/HM.json",
+      "source_files": 5,
+      "available_source_files": 5,
+      "observations": 192,
+      "distinct_kind_and_id": 192,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "defect": 42,
+        "blocker": 12,
+        "request-ledger-row": 38,
+        "audit-area": 100
+      },
+      "milestones": 9,
+      "subwork": 36
+    },
+    {
+      "project_id": "AO",
+      "repository": "jayprophit/Aetherius_One",
+      "default_branch": "main",
+      "source_revision": "9b6bc1fa5ddc5a8e8a36386a88dd463306b3b515fa5c69b8163bbd46b2142a18",
+      "source_map": "source-maps/AO.json",
+      "source_files": 8,
+      "available_source_files": 8,
+      "observations": 1311,
+      "distinct_kind_and_id": 1311,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "finding": 32,
+        "work-package": 25,
+        "blocker": 11,
+        "requirement": 620,
+        "requirement-criteria": 4,
+        "pi-agent-task": 8,
+        "scope": 10,
+        "portfolio-reference": 601
+      },
+      "milestones": 9,
+      "subwork": 35
+    },
+    {
+      "project_id": "ERG",
+      "repository": "jayprophit/Ergynth",
+      "default_branch": "main",
+      "source_revision": "6c3c50ebf3fb6b06f514cbaf2063faca118e3bb1b0b873584d556c277ec247db",
+      "source_map": "source-maps/ERG.json",
+      "source_files": 5,
+      "available_source_files": 5,
+      "observations": 978,
+      "distinct_kind_and_id": 978,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "work-package": 77,
+        "pillar": 30,
+        "requirement": 630,
+        "capability-family": 36,
+        "capability": 205
+      },
+      "milestones": 8,
+      "subwork": 31
+    },
+    {
+      "project_id": "GEN",
+      "repository": "jayprophit/Genesis",
+      "default_branch": "main",
+      "source_revision": "b7377c0745f489186612573710ee1ead83aec9dd",
+      "source_map": "source-maps/GEN.json",
+      "source_files": 16,
+      "available_source_files": 16,
+      "observations": 258,
+      "distinct_kind_and_id": 258,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "blocker": 1,
+        "scope": 11,
+        "part": 12,
+        "engine": 17,
+        "stream": 10,
+        "batch": 8,
+        "model": 1,
+        "requirement": 198
+      },
+      "milestones": 10,
+      "subwork": 40
+    },
+    {
+      "project_id": "OS",
+      "repository": "jayprophit/Aetherius-OS",
+      "default_branch": "master",
+      "source_revision": "7ce26a07868b8f1e67eb471d16c12c54b0d5df70",
+      "source_map": "source-maps/OS.json",
+      "source_files": 9,
+      "available_source_files": 9,
+      "observations": 1070,
+      "distinct_kind_and_id": 1070,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "programme-project": 7,
+        "phase": 32,
+        "blocker": 4,
+        "debt": 1,
+        "scope": 11,
+        "dependency-node": 10,
+        "historical-record": 960,
+        "todo-heading": 14,
+        "reference-capability": 30,
+        "research-experiment": 1
+      },
+      "milestones": 10,
+      "subwork": 39
+    },
+    {
+      "project_id": "MAT",
+      "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+      "default_branch": "main",
+      "source_revision": "276fac5674637ac78969d2ea196add49f18711c1",
+      "source_map": "source-maps/MAT.json",
+      "source_files": 10,
+      "available_source_files": 10,
+      "observations": 611,
+      "distinct_kind_and_id": 611,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "scope": 12,
+        "source-citation": 430,
+        "source-checklist-row": 25,
+        "requirement": 2,
+        "qualification-run": 6,
+        "scientific-record": 119,
+        "provenance-field": 9,
+        "subsystem": 8
+      },
+      "milestones": 9,
+      "subwork": 35
+    },
+    {
+      "project_id": "BC",
+      "repository": "jayprophit/3D-Blockchain",
+      "default_branch": "main",
+      "source_revision": "7e66ab0d285d52df65ba88dcaac80176ea1d71bf",
+      "source_map": "source-maps/BC.json",
+      "source_files": 5,
+      "available_source_files": 5,
+      "observations": 19,
+      "distinct_kind_and_id": 19,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "roadmap-phase": 19
+      },
+      "milestones": 9,
+      "subwork": 35
+    },
+    {
+      "project_id": "FIN",
+      "repository": "jayprophit/financial-system-build",
+      "default_branch": "main",
+      "source_revision": "498c22d8317aaed31f2f52e094b33376be8161fd",
+      "source_map": "source-maps/FIN.json",
+      "source_files": 6,
+      "available_source_files": 6,
+      "observations": 439,
+      "distinct_kind_and_id": 222,
+      "repeated_kind_and_id": 217,
+      "by_kind": {
+        "legacy-requirement": 5,
+        "requirement": 434
+      },
+      "milestones": 9,
+      "subwork": 35
+    },
+    {
+      "project_id": "SC",
+      "repository": "jayprophit/ai-supply-chain",
+      "default_branch": "main",
+      "source_revision": "72f670c6949cb6830855721925c016b1fbe6be2d",
+      "source_map": "source-maps/SC.json",
+      "source_files": 4,
+      "available_source_files": 4,
+      "observations": 25,
+      "distinct_kind_and_id": 25,
+      "repeated_kind_and_id": 0,
+      "by_kind": {
+        "owner-decision": 5,
+        "source-section": 20
+      },
+      "milestones": 9,
+      "subwork": 35
+    },
+    {
+      "project_id": "PI",
+      "repository": "jayprophit/passive-incomes",
+      "default_branch": "main",
+      "source_revision": "5c8632fc2b0fb2c04c6a439dff5f0876e8bc6da7",
+      "source_map": "source-maps/PI.json",
+      "source_files": 6,
+      "available_source_files": 6,
+      "observations": 2662,
+      "distinct_kind_and_id": 898,
+      "repeated_kind_and_id": 1764,
+      "by_kind": {
+        "opportunity": 2646,
+        "quality-gate": 16
+      },
+      "milestones": 9,
+      "subwork": 36
+    }
+  ],
+  "milestone_sources": [
+    {
+      "milestone_id": "HMP-P00",
+      "project_id": "PORT",
+      "depends_on": [],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P01",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P02",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P03",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P04",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P01",
+        "HMP-P02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P05",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P06",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P07",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-AB-07",
+        "HMP-ABC-07",
+        "HMP-HM-07",
+        "HMP-AO-07",
+        "HMP-ERG-06"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P08",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P07",
+        "HMP-GEN-08"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P09",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P07",
+        "HMP-OS-09",
+        "HMP-MAT-08",
+        "HMP-BC-08",
+        "HMP-FIN-08",
+        "HMP-SC-08",
+        "HMP-PI-08"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P10",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P06",
+        "HMP-P09",
+        "HMP-AB-09",
+        "HMP-ABC-09",
+        "HMP-HM-09",
+        "HMP-AO-09",
+        "HMP-ERG-08",
+        "HMP-GEN-10",
+        "HMP-OS-10",
+        "HMP-MAT-09",
+        "HMP-BC-09",
+        "HMP-FIN-09",
+        "HMP-SC-09",
+        "HMP-PI-09"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-P11",
+      "project_id": "PORT",
+      "depends_on": [
+        "HMP-P10"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-01",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01"
+      ],
+      "candidate_source_indices": [
+        0,
+        3,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-02",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-01",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        0,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-03",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-02",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-04",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-05",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-03"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-06",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-02",
+        "HMP-ABC-04"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-07",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-03",
+        "HMP-AB-04",
+        "HMP-AB-05",
+        "HMP-AB-06"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-08",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AB-09",
+      "project_id": "AB",
+      "depends_on": [
+        "HMP-AB-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-01",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01"
+      ],
+      "candidate_source_indices": [
+        2,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-02",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-01",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-03",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-02"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-04",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-02"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-05",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-03",
+        "HMP-ABC-04"
+      ],
+      "candidate_source_indices": [
+        2,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-06",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-05"
+      ],
+      "candidate_source_indices": [
+        1,
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-07",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-03",
+        "HMP-ABC-04",
+        "HMP-ABC-05"
+      ],
+      "candidate_source_indices": [
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-08",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-06",
+        "HMP-ABC-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ABC-09",
+      "project_id": "ABC",
+      "depends_on": [
+        "HMP-ABC-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-01",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-02",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-01",
+        "HMP-P05"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-03",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-02",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-04",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-05",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-03",
+        "HMP-ABC-04",
+        "HMP-AB-02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-06",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-04",
+        "HMP-HM-05"
+      ],
+      "candidate_source_indices": [
+        0
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-07",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-03",
+        "HMP-HM-04",
+        "HMP-HM-05",
+        "HMP-HM-06",
+        "HMP-AB-06",
+        "HMP-ABC-07"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-08",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-07"
+      ],
+      "candidate_source_indices": [
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-HM-09",
+      "project_id": "HM",
+      "depends_on": [
+        "HMP-HM-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-01",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        5,
+        6,
+        7
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-02",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-01"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-03",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-02",
+        "HMP-AB-02"
+      ],
+      "candidate_source_indices": [
+        3,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-04",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-03",
+        "HMP-AB-03",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-05",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-06",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-03",
+        "HMP-ABC-04",
+        "HMP-HM-05"
+      ],
+      "candidate_source_indices": [
+        4,
+        6
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-07",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-04",
+        "HMP-AO-05",
+        "HMP-AO-06",
+        "HMP-AB-07"
+      ],
+      "candidate_source_indices": [
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-08",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-AO-09",
+      "project_id": "AO",
+      "depends_on": [
+        "HMP-AO-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        7
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-01",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-02",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-01"
+      ],
+      "candidate_source_indices": [
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-03",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-02",
+        "HMP-HM-03"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-04",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-03",
+        "HMP-AO-06",
+        "HMP-ABC-04"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-05",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-04"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-06",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-05",
+        "HMP-HM-05",
+        "HMP-AO-07"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-07",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-06"
+      ],
+      "candidate_source_indices": [
+        0,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-ERG-08",
+      "project_id": "ERG",
+      "depends_on": [
+        "HMP-ERG-07",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-01",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-02",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-01"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-03",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-01"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-04",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-03",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-05",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-04"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-06",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-02",
+        "HMP-GEN-04",
+        "HMP-AB-02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-07",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-02",
+        "HMP-GEN-06"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-08",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-05",
+        "HMP-GEN-06",
+        "HMP-P07"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-09",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-07",
+        "HMP-GEN-08"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-GEN-10",
+      "project_id": "GEN",
+      "depends_on": [
+        "HMP-GEN-09",
+        "HMP-P06",
+        "HMP-P08"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-01",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-P00",
+        "HMP-P01",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-02",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-01"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-03",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-02"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-04",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-03",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-05",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-02"
+      ],
+      "candidate_source_indices": [
+        4,
+        8
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-06",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-03"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-07",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-06",
+        "HMP-P07"
+      ],
+      "candidate_source_indices": [
+        2,
+        4,
+        7
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-08",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3,
+        4,
+        7
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-09",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-04",
+        "HMP-OS-05",
+        "HMP-OS-08"
+      ],
+      "candidate_source_indices": [
+        0,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-OS-10",
+      "project_id": "OS",
+      "depends_on": [
+        "HMP-OS-09",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-01",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-02",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-01"
+      ],
+      "candidate_source_indices": [
+        1,
+        8
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-03",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-02"
+      ],
+      "candidate_source_indices": [
+        7
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-04",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-02"
+      ],
+      "candidate_source_indices": [
+        7
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-05",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-02"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-06",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-03",
+        "HMP-MAT-05",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-07",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-03",
+        "HMP-MAT-04",
+        "HMP-MAT-05",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [
+        2,
+        6,
+        9
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-08",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-06",
+        "HMP-MAT-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-MAT-09",
+      "project_id": "MAT",
+      "depends_on": [
+        "HMP-MAT-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        2,
+        3,
+        4,
+        6,
+        9
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-01",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-02",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-01"
+      ],
+      "candidate_source_indices": [
+        0,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-03",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-02"
+      ],
+      "candidate_source_indices": [
+        0
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-04",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-03"
+      ],
+      "candidate_source_indices": [
+        0,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-05",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-02"
+      ],
+      "candidate_source_indices": [
+        0,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-06",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-04",
+        "HMP-BC-05"
+      ],
+      "candidate_source_indices": [
+        0
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-07",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-04"
+      ],
+      "candidate_source_indices": [
+        0
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-08",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-06",
+        "HMP-BC-07",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-BC-09",
+      "project_id": "BC",
+      "depends_on": [
+        "HMP-BC-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-01",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-02",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-01"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-03",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-02"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-04",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-02",
+        "HMP-FIN-03"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-05",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-02"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-06",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-03",
+        "HMP-FIN-05",
+        "HMP-P03"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-07",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-04",
+        "HMP-FIN-05",
+        "HMP-FIN-06"
+      ],
+      "candidate_source_indices": [
+        1,
+        4,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-08",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-FIN-09",
+      "project_id": "FIN",
+      "depends_on": [
+        "HMP-FIN-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-01",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-02",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-01"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-03",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-02"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-04",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-02"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-05",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-02",
+        "HMP-SC-03"
+      ],
+      "candidate_source_indices": [
+        1,
+        2,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-06",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-03",
+        "HMP-SC-05",
+        "HMP-P03",
+        "HMP-FIN-06"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-07",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-04",
+        "HMP-SC-05",
+        "HMP-SC-06"
+      ],
+      "candidate_source_indices": [
+        1,
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-08",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-07"
+      ],
+      "candidate_source_indices": [
+        1
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-SC-09",
+      "project_id": "SC",
+      "depends_on": [
+        "HMP-SC-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-01",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-P00"
+      ],
+      "candidate_source_indices": [
+        0,
+        3,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-02",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-01"
+      ],
+      "candidate_source_indices": [],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-03",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-02"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-04",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-02"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-05",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-02"
+      ],
+      "candidate_source_indices": [
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-06",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-03",
+        "HMP-PI-05"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-07",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-04",
+        "HMP-PI-05",
+        "HMP-PI-06",
+        "HMP-P04"
+      ],
+      "candidate_source_indices": [
+        2,
+        4
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-08",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-07"
+      ],
+      "candidate_source_indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "atomic_mapping_status": "unassessed"
+    },
+    {
+      "milestone_id": "HMP-PI-09",
+      "project_id": "PI",
+      "depends_on": [
+        "HMP-PI-08",
+        "HMP-P06"
+      ],
+      "candidate_source_indices": [
+        2
+      ],
+      "atomic_mapping_status": "unassessed"
+    }
+  ],
+  "scope_complete": false,
+  "history_backfill_complete": false,
+  "independent_acceptance_claimed": false
+}

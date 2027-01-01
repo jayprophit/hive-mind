@@ -114,3 +114,7 @@ The auditor consumes explicitly supplied record files, counts identical replays 
 ## Structural closure and synthetic observations
 
 A `closed` record must contain an accepted review state, approved owner state, an exact result revision, no remaining work and a non-synthetic passing attempt at that result revision. These are consistency checks on reported metadata, not proof that a review or approval occurred, that an attempt was independently reproduced, or that a release is ready. Every audit still reports `qualification_claimed: false`. An attempt labelled `synthetic` is counted in synthetic outcomes even when its parent work record describes real work; real records can retain synthetic fixtures without inflating non-synthetic pass counts. Other modes retain their explicit labels; a reported CI or mocked observation is not native qualification.
+
+## Repository roadmap source crosswalk
+
+See [the source index and master roadmap](portfolio/README.md), including all 12 active projects, pinned native registries and explicit reconciliation gaps. The structural validator verifies IDs, dependency links and count integrity; it does not assert completion, independent acceptance or live execution. Use source-local observations as pointers to reviewed work records, not as new task identities.
