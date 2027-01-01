@@ -43,8 +43,47 @@ class ResultsRegistryTests(unittest.TestCase):
             self.reg._db.execute("DELETE FROM results")
 
     def test_dedup_returns_original_id(self):
-        r1 = self.rec(test_id="same"); r2 = self.rec(test_id="same")
+        r1 = self.rec(test_id="same", deduplicate=True); r2 = self.rec(test_id="same", deduplicate=True)
         self.assertEqual(r1["result_id"], r2["result_id"]); self.assertTrue(r2["deduplicated"])
+
+    def test_distinct_attempts_not_deduplicated_by_default(self):
+        r1 = self.rec(test_id="retry"); r2 = self.rec(test_id="retry")
+        self.assertNotEqual(r1["result_id"], r2["result_id"])
+
+    def test_verification_upgrade_preserves_history(self):
+        r1 = self.rec(test_id="v", verification="reported", deduplicate=True)
+        r2 = self.rec(test_id="v", verification="remotely_verified", deduplicate=True)
+        self.assertFalse(r2["deduplicated"]); self.assertTrue(r2["verification_upgraded"])
+        self.assertEqual(self.reg.get(r1["result_id"])["verification"], "reported")
+        self.assertEqual(self.reg.get(r2["result_id"])["verification"], "remotely_verified")
+        self.assertEqual(self.reg.get(r2["result_id"])["previous_result_id"], r1["result_id"])
+
+    def test_boolean_and_invalid_timestamp_rejected(self):
+        with self.assertRaises(ResultsRegistryError): self.rec(timestamp="not-a-date")
+        with self.assertRaises(ResultsRegistryError): self.rec(timestamp=True)
+
+    def test_lesson_append_only_and_redaction(self):
+        l = self.reg.record_lesson(title="token leaked", confidence="low", verification="reported",
+                                   correction="Bearer abcdef123456 and api_key=secret")
+        row = self.reg.lessons()[0]
+        self.assertNotIn("abcdef123456", row["correction"])
+        self.assertNotIn("secret", row["correction"])
+        with self.assertRaises(sqlite3.DatabaseError):
+            self.reg._db.execute("UPDATE lessons SET title='changed'")
+        with self.assertRaises(sqlite3.DatabaseError):
+            self.reg._db.execute("DELETE FROM lessons")
+
+    def test_history_relation_must_exist(self):
+        with self.assertRaises(ResultsRegistryError):
+            self.rec(previous_result_id="RES-does-not-exist")
+        with self.assertRaises(ResultsRegistryError):
+            self.rec(lesson_id="LES-does-not-exist")
+
+    def test_text_fields_redacted_in_columns(self):
+        r = self.rec(expected="Bearer abcdef123456", actual="token sk-123456789012345")
+        row = self.reg.get(r["result_id"])
+        self.assertNotIn("abcdef123456", row["expected"])
+        self.assertNotIn("sk-123456789012345", row["actual"])
 
     def test_failure_preserved_when_later_pass(self):
         f = self.rec(outcome="FAIL", actual="boom", timestamp="2027-01-01T00:00:00Z")
