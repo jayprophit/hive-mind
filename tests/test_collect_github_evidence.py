@@ -1,4 +1,6 @@
-import importlib.util, json, sqlite3, tempfile, unittest
+import importlib.util, io, json, sqlite3, tempfile, unittest
+from contextlib import redirect_stdout
+from unittest import mock
 from core.results_registry import ResultsRegistry
 from core.evidence_sync import Outbox
 from pathlib import Path
@@ -71,5 +73,48 @@ class CollectorTests(unittest.TestCase):
     def test_max_runs_validation(self):
         with self.assertRaises(ValueError): collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), max_runs=0, **self.args)
         with self.assertRaises(ValueError): collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), max_runs=101, **self.args)
+
+    def test_error_identity_microseconds_distinct_same_second(self):
+        a = collector.error_event("o/r", RuntimeError("x"), now="2027-01-01T00:00:00.000001Z")
+        b = collector.error_event("o/r", RuntimeError("x"), now="2027-01-01T00:00:00.000002Z")
+        self.assertNotEqual(a["event_id"], b["event_id"])
+    def test_persistence_error_redacted_in_output(self):
+        class BadOut:
+            def __init__(self, *a): pass
+            def enqueue(self, e): raise RuntimeError("token=secretpersist")
+            def pending(self, limit=100): return []
+            def close(self): pass
+        with mock.patch.object(collector, "Outbox", BadOut):
+            r = collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), **self.args)
+        self.assertNotIn("secretpersist", json.dumps(r))
+    def test_cleanup_closes_both_resources_even_if_ingest_close_raises(self):
+        flags = {"out": False, "ing": False}
+        class FOut:
+            def __init__(self,*a): pass
+            def enqueue(self,e): pass
+            def pending(self,limit=100): return []
+            def close(self): flags["out"]=True
+        class FIng:
+            def __init__(self,*a): pass
+            def drain(self,o,limit=100): return []
+            def close(self): flags["ing"]=True; raise RuntimeError("close fail")
+        with mock.patch.object(collector,"Outbox",FOut), mock.patch.object(collector,"IngestionService",FIng):
+            with self.assertRaises(RuntimeError): collector.collect(["o/r"], fetcher=lambda u,t=None: self.run_data(), **self.args)
+        self.assertTrue(flags["ing"]); self.assertTrue(flags["out"])
+    def test_backlog_drained_even_when_no_new_runs(self):
+        ob = Outbox(self.args["outbox_path"])
+        ev = collector.run_event("o/old", self.run_data(rid=77)["workflow_runs"][0]); ob.enqueue(ev); ob.close()
+        r = collector.collect(["o/empty"], fetcher=lambda u,t=None: {"workflow_runs":[]}, **self.args)
+        self.assertEqual(len(r["ingested"]), 1); self.assertEqual(r["ingested"][0]["event_id"], ev["event_id"])
+    def test_cli_exit_status_success_and_error(self):
+        with mock.patch.object(collector, "fetch", return_value=self.run_data()):
+            buf = io.StringIO()
+            with redirect_stdout(buf): rc = collector.main(["--repos","o/r","--registry",self.args["registry"],"--ledger",self.args["ledger"],"--outbox",self.args["outbox_path"]])
+        self.assertEqual(rc, 0)
+        def boom(*a, **k): raise RuntimeError("api down")
+        with mock.patch.object(collector, "fetch", side_effect=boom):
+            buf = io.StringIO()
+            with redirect_stdout(buf): rc2 = collector.main(["--repos","o/r2","--registry",self.args["registry"],"--ledger",self.args["ledger"],"--outbox",self.args["outbox_path"]])
+        self.assertEqual(rc2, 1)
 
 if __name__ == "__main__": unittest.main()
