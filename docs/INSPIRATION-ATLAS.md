@@ -6,31 +6,33 @@ attributed design lesson mapped to a concrete Hive Mind capability, with an
 explicit epistemic label.
 
 - Data: [`data/inspiration-atlas.json`](../data/inspiration-atlas.json) — schema `hive.atlas/v1`
-- Size: **132 signals across 42 domains**
+- Size: **169 signals across 42 domains**
 - API: `GET /api/atlas`, `/api/atlas/stats`, `/api/atlas/search?q=&domain=&status=&limit=`
 - Dashboard: “Inspiration atlas” card on `http://127.0.0.1:8787`
 - Tests: `tests/test_atlas.py`
 
 ## Domains and coverage
 
+The table below describes the original domain families; the research-007 comparison adds 37 reference-only signals without creating new canonical work IDs. See [the comparison report](RESEARCH-COMPARISON-BATCH-007.md) and [machine-readable register](../data/research-comparison-batch-007.json) for the full increment.
+
 | Domain | Signals | What it contributes |
 |---|---:|---|
-| Film | 4 | predictive risk dashboards, simulation before automation, agent memory boundaries, authority limits |
-| TV series | 3 | sandboxing, oversight separation, perfect-recall privacy |
-| Books | 4 | relevance/provenance, uncertainty in long-horizon models, federated consent, shared-state integrity |
-| Comics | 2 | surveillance accountability, information abundance and distortion |
+| Film | 5 | predictive risk dashboards, simulation before automation, agent memory boundaries, authority limits |
+| TV series | 4 | sandboxing, oversight separation, perfect-recall privacy |
+| Books | 6 | relevance/provenance, uncertainty in long-horizon models, federated consent, shared-state integrity |
+| Comics | 3 | surveillance accountability, information abundance and distortion |
 | Games | 4 | staged onboarding/tests, throughput observability, persistent knowledge, model assumptions |
-| Anime | 3 | portable identity, identity layers/consent, causal side-effect discipline |
-| Animation | 2 | multi-dimensional memory, offline fallback and human override |
+| Anime | 4 | portable identity, identity layers/consent, causal side-effect discipline |
+| Animation | 3 | multi-dimensional memory, offline fallback and human override |
 | Art | 3 | deterministic seeds, algorithmic attribution, declarative score/instructions |
-| History | 4 | mirrored archives, registries, declarative machinery, incident runbooks |
-| Patents | 3 | explicit confirmation/idempotency, graph ranking, patent-landscape watchlist |
+| History | 5 | mirrored archives, registries, declarative machinery, incident runbooks |
+| Patents | 6 | explicit confirmation/idempotency, graph ranking, patent-landscape watchlist |
 | Science | 4 | feedback loops, system leverage points, normal accidents, bounded rationality |
-| Technology | 4 | associative trails, human-computer symbiosis, local-first data, durable SQLite |
+| Technology | 11 | associative trails, human-computer symbiosis, local-first data, durable SQLite |
 | Theories & frameworks | 3 | digital preservation (OAIS), Bayesian uncertainty, constraint bottlenecks |
-| Conspiracy studies | 3 | epistemic hygiene, incomplete/redacted archives, disinformation provenance |
-| Research | 4 | Memex trails, augmenting intellect, causal ordering, linked information spaces |
-| Development | 4 | short feedback loops, delivery metrics, secure SDLC, decision records |
+| Conspiracy studies | 4 | epistemic hygiene, incomplete/redacted archives, disinformation provenance |
+| Research | 8 | Memex trails, augmenting intellect, causal ordering, linked information spaces |
+| Development | 8 | short feedback loops, delivery metrics, secure SDLC, decision records |
 | Futures | 3 | defensive/verifiable acceleration, graded autonomy, sovereign portable data |
 
 ### WP-HM-001 expansion families (25 added domains)
@@ -74,3 +76,7 @@ Rules enforced by tests and benchmark:
   domains do not require schema migrations.
 - **Future-proofing docs** (`docs/FUTURE-PROOFING.md`) and benchmark/test gates
   covering atlas coverage and API behaviour.
+
+## Reference-only intake boundary (RESEARCH-007)
+
+The original 132 entry objects are preserved. The 37 new entries include a source URL, retrieval date, evidence class, limitations, rights note, existing research seed ID and explicit `review_disposition: reference_only`. They remain searchable via the atlas, but cannot generate proposals or become related-signal inputs in the legacy research workflow. Fiction, contested/debunked claims and patent public records are also excluded from direct proposal generation. Explicit dispositions are fail-closed; a separate reviewed intake is required for any future engineering decision. A high epistemic weight does not confer authority or verify a claim.

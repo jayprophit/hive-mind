@@ -1,0 +1,273 @@
+{
+  "schema": "hive.research-comparison-batch/v1",
+  "batch": "RESEARCH-007",
+  "snapshot_date": "2027-01-01",
+  "base_commit": "c4bffb01966dd704c9f56da99721208eb2351125",
+  "base_pr": 16,
+  "scope": "Reference-only comparison and controlled curation, not new canonical work packages or operational qualification.",
+  "entries_added": 37,
+  "source_review": "Read public search-retrieved documentation, abstracts, public record and publisher descriptions; no source software installed, full paper replication, patent legal opinion or fiction capability asserted.",
+  "recommendations": [
+    {
+      "theme": "review_record_recovery",
+      "priority": "P2",
+      "current": [
+        "core/provenance_lineage.py",
+        "hive_app/research_evidence.py"
+      ],
+      "observation": "PR #16 documents snapshot validation but says it does not resume execution; local research evidence remains single-writer.",
+      "comparison": "LangGraph, CrewAI and Orleans document state-oriented mechanisms; transplanting a runtime would be unjustified.",
+      "proposal": "Review completeness of persisted read-only research and review history, including interrupted records and conflicts.",
+      "acceptance": "Offline synthetic saved-record fixture preserves original identity, explicit incomplete state and historical observations; never resumes execution.",
+      "source_ids": [
+        "technology-05",
+        "technology-06",
+        "computer_science-05"
+      ],
+      "existing_seed_ids": [
+        "RI-0001",
+        "RI-0004"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "bounded_review",
+      "priority": "P2",
+      "current": [
+        "hive_app/research.py",
+        "core/research_intake.py",
+        "docs/RESEARCH-EVIDENCE.md"
+      ],
+      "observation": "Existing research workflow has a bounded summary size and local review gate; source import was able to become an unverified proposal despite a reference-only label.",
+      "comparison": "AutoGen describes explicit termination conditions.",
+      "proposal": "Keep reference-only material separate from proposed engineering work and record explicit terminal review states.",
+      "acceptance": "Reference-only entries remain searchable but not proposal origins or related inputs; local tests include a rejected direct conversion.",
+      "source_ids": [
+        "artificial_intelligence-05"
+      ],
+      "existing_seed_ids": [
+        "RI-0006"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "review_evidence_separation",
+      "priority": "P1",
+      "current": [
+        "docs/RESEARCH-EVIDENCE.md",
+        "core/research_intake.py",
+        "hive_app/research_evidence.py"
+      ],
+      "observation": "PR #16 documents local review, injected verifier and independent reviewer prerequisites; no actual independent authority established.",
+      "comparison": "Copilot, n8n, Semantic Kernel and vendor trust documentation emphasise review or workflow boundaries.",
+      "proposal": "Compare reviewer-facing status labels, with explicit proposed, observed, independently reviewed and unknown states.",
+      "acceptance": "A static synthetic evidence fixture exposes those states without inferring acceptance or transferring authority.",
+      "source_ids": [
+        "development-05",
+        "technology-08",
+        "development-06",
+        "computer_science-04",
+        "artificial_intelligence-07"
+      ],
+      "existing_seed_ids": [
+        "RI-0006",
+        "RI-0002"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "collective_reasoning_evaluation",
+      "priority": "P2",
+      "current": [
+        "tests/test_collective.py",
+        "hive_app/research.py"
+      ],
+      "observation": "Existing tests validate collective disagreement and a synthetic benchmark; no independent superiority established.",
+      "comparison": "MAST reports failure modes; debate research reports results in evaluated settings; honeybee research supplies analogy only.",
+      "proposal": "Review a fixed, non-operational factual question set with known answers; report single-model and reviewed-answer accuracy plus disagreement.",
+      "acceptance": "Publish reproducible fixture provenance, scoring rubric, aggregate metrics, misses and uncertainty; do not infer broad intelligence or automate consequential actions.",
+      "source_ids": [
+        "artificial_intelligence-06",
+        "research-05",
+        "biological_intelligence-04",
+        "research-07"
+      ],
+      "existing_seed_ids": [
+        "RI-0006"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "knowledge_origin_freshness",
+      "priority": "P2",
+      "current": [
+        "hive_app/research.py",
+        "data/inspiration-atlas.json"
+      ],
+      "observation": "Current atlas has source refs, epistemic labels and a searchable interface; source authenticity helper is format-level.",
+      "comparison": "Hearsay-II, Copilot Studio, Library of Congress and ARPANET historical sources suggest attribution and compatibility.",
+      "proposal": "Preserve stable source identifiers, retrieved date, stated limitation and revision; compare stale versus current source display.",
+      "acceptance": "Offline fixture with same source in two revisions retains both source observations and marks uncertainty; no external connectors enabled.",
+      "source_ids": [
+        "technology-07",
+        "research-06",
+        "history-05",
+        "technology-11"
+      ],
+      "existing_seed_ids": [
+        "RI-0005",
+        "RI-0002"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "evidence_lineage",
+      "priority": "P1",
+      "current": [
+        "core/provenance_lineage.py",
+        "docs/RESEARCH-EVIDENCE.md"
+      ],
+      "observation": "Existing evidence lineage is digest-linked and PR #16 explicitly requires external authenticity proof.",
+      "comparison": "OpenLineage and Agents SDK tracing offer terminology for evidence relationships.",
+      "proposal": "Compare non-sensitive reference fields across existing review and evidence contracts.",
+      "acceptance": "Review one static schema mapping with exact source revisions and intentionally missing evidence state; no proof of source authenticity claimed by formatting.",
+      "source_ids": [
+        "technology-09",
+        "development-07"
+      ],
+      "existing_seed_ids": [
+        "RI-0005"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "experiment_comparability",
+      "priority": "P2",
+      "current": [
+        "docs/RESEARCH-EVIDENCE.md",
+        "tests/test_collective.py"
+      ],
+      "observation": "Local regression tests and report digests exist; independent cross-environment comparisons are outstanding.",
+      "comparison": "MLflow, AgentBench and NASA reviewed lessons suggest preserving methods, baseline and outcomes.",
+      "proposal": "Draft an original reusable benchmark record template for deterministic, offline research tests with correction links.",
+      "acceptance": "One offline fixture records a baseline, unsuccessful observation, revised result and limitations; no causal improvement claimed from a single run.",
+      "source_ids": [
+        "research_methodology-05",
+        "engineering-05",
+        "research-08"
+      ],
+      "existing_seed_ids": [
+        "RI-0003",
+        "RI-0006"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "state_vs_claim",
+      "priority": "P2",
+      "current": [
+        "docs/BENCHMARK-REPORT.md",
+        "hive_app/service.py"
+      ],
+      "observation": "Benchmark and atlas endpoints report observed local results; portfolio integration candidate in PR #12 is separate from this branch.",
+      "comparison": "Kubernetes desired/observed state, Ray dashboard and OpenTelemetry views suggest clear status labels.",
+      "proposal": "Compare reported status, last verified revision, missing data and stale evidence in a read-only view.",
+      "acceptance": "A local display fixture distinguishes historical pass from missing current result; no cluster, live trace service or external execution required.",
+      "source_ids": [
+        "engineering-04",
+        "technology-10",
+        "development-08"
+      ],
+      "existing_seed_ids": [
+        "RI-0006",
+        "RI-0005"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "patent_landscape",
+      "priority": "P3",
+      "current": [
+        "data/inspiration-atlas.json",
+        "core/research_intake.py"
+      ],
+      "observation": "Existing intake recognises patent sources, which are not validated inventions or licence permission.",
+      "comparison": "Three public patent publications and EPO search guidance are reference records.",
+      "proposal": "Retain bibliographic pointers and a review-required note; assess legal status and claim applicability separately before designing anything related.",
+      "acceptance": "No copied claim text, no code import, no legal conclusion, no patent filing, no implementation promotion.",
+      "source_ids": [
+        "patents-04",
+        "patents-05",
+        "patents-06",
+        "intellectual_property-05"
+      ],
+      "existing_seed_ids": [
+        "RI-0005",
+        "RI-0003"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "human_agency",
+      "priority": "P3",
+      "current": [
+        "data/inspiration-atlas.json",
+        "core/research_intake.py"
+      ],
+      "observation": "The existing fiction decision is reference-only; fictional capabilities are not proof.",
+      "comparison": "Film, comics, television, animation, anime, books and audiobook references broaden ethical design discussion.",
+      "proposal": "Use original high-level design questions for consent, limits, and evaluation; not product requirements or implementation authority.",
+      "acceptance": "Fiction remains labelled reference-only and cannot directly generate a proposal; no protected assets imported.",
+      "source_ids": [
+        "books-05",
+        "books-06",
+        "anime-04",
+        "animation-03",
+        "tv-04",
+        "comics-03",
+        "film-05"
+      ],
+      "existing_seed_ids": [
+        "RI-0007"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    },
+    {
+      "theme": "epistemic_hygiene",
+      "priority": "P3",
+      "current": [
+        "hive_app/research.py",
+        "core/research_intake.py"
+      ],
+      "observation": "Existing contested/debunked classification prevents high-confidence inference, and intake rejects unverified narratives as facts.",
+      "comparison": "National Archives catalogue records release status, not the truth of associated narratives.",
+      "proposal": "Retain distinctions between observed archival metadata, interpretation, counter-evidence and unresolved claims.",
+      "acceptance": "A static reference entry cannot be promoted to verified fact, capability or execution authority; maintain the documented uncertainty.",
+      "source_ids": [
+        "conspiracy_studies-04"
+      ],
+      "existing_seed_ids": [
+        "RI-0008"
+      ],
+      "disposition": "review_required_reference_only",
+      "implementation_verified": false
+    }
+  ],
+  "pending": [
+    "Review against current main and PR #12 portfolio mappings after approved integration.",
+    "Review source licence/version and full evidence before any implementation beyond original bounded tests.",
+    "Record findings and rejected hypotheses; independent acceptance remains separate."
+  ],
+  "live_dispatch_enabled": false,
+  "independent_acceptance_claimed": false
+}

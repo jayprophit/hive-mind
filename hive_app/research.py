@@ -163,7 +163,23 @@ def connect(signal: dict, atlas_entries: list, limit: int = 5) -> list:
     return [{"id": i, "domain": d, "overlap_terms": n} for n, i, d in scored[:limit]]
 
 
+# Reference-only records may be indexed and displayed, but never become proposals.
+# Existing unlabelled engineering signals retain the legacy proposal behaviour.
+# An explicit disposition is fail-closed until reviewed through the separate intake.
+NON_PROPOSAL_STATES = frozenset({
+    "fiction", "fictional_inspiration", "patent_public_record",
+    "contested_claim", "contested_or_debunked", "debunked_claim",
+})
+
+
+def proposal_eligible(signal: dict) -> bool:
+    return ("review_disposition" not in signal
+            and signal.get("epistemic_status") not in NON_PROPOSAL_STATES)
+
+
 def generate_proposal(signal: dict, related: list | None = None) -> dict:
+    if not proposal_eligible(signal):
+        raise ValueError("reference-only or review-restricted signal cannot generate a proposal")
     ev = evaluate(signal)
     domain = signal.get("domain", "other")
     proposal_id = "PROP-" + str(signal.get("id", "unknown")).upper()
@@ -204,13 +220,15 @@ def prioritise(proposals: list) -> list:
 def pipeline_summary(atlas_path: Path | None = None, limit: int = 5) -> dict:
     atlas = load_atlas(atlas_path)
     entries = atlas.get("entries", [])
-    # deterministic selection: highest evidence score, exclude debunked from proposals
-    ranked = sorted(entries, key=lambda e: (-EVIDENCE_WEIGHTS.get(e.get("epistemic_status", ""), 0.2),
-                                            str(e.get("id"))))
+    # Reference-only imports remain in the searchable atlas but cannot influence
+    # proposal origin or related-signal suggestions through this legacy pipeline.
+    eligible = [entry for entry in entries if proposal_eligible(entry)]
+    ranked = sorted(eligible, key=lambda e: (-EVIDENCE_WEIGHTS.get(e.get("epistemic_status", ""), 0.2),
+                                             str(e.get("id"))))
     selected = [e for e in ranked if EVIDENCE_WEIGHTS.get(e.get("epistemic_status"), 0) >= 0.7][:max(1, min(int(limit), 12))]
     proposals = []
     for entry in selected:
-        rel = connect(entry, entries)
+        rel = connect(entry, eligible)
         proposals.append(generate_proposal(entry, rel))
     proposals = prioritise(proposals)
     stage_counts = {s: 0 for s in STAGES}
@@ -221,6 +239,7 @@ def pipeline_summary(atlas_path: Path | None = None, limit: int = 5) -> dict:
         "stages": STAGES,
         "atlas_entries": len(entries),
         "atlas_domains": len(atlas.get("domains", [])),
+        "review_restricted_signals": len(entries) - len(eligible),
         "selected_signals": [e.get("id") for e in selected],
         "stage_counts": stage_counts,
         "proposals": proposals,
