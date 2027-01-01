@@ -76,11 +76,14 @@ class AuthorityStore:
         now = time.time() if now is None else float(now)
         con = self._tx()
         try:
-            row = con.execute("SELECT 1 FROM authority_nonces WHERE nonce=?", (nonce,)).fetchone()
+            row = con.execute("SELECT status,reason,revoked_at FROM authority_nonces WHERE nonce=?", (nonce,)).fetchone()
+            if row and row[0] == "revoked":
+                con.execute("ROLLBACK")
+                return {"ok": True, "nonce": nonce, "status": "revoked", "revoked_at": row[2], "reason": row[1]}
             if row:
                 con.execute("UPDATE authority_nonces SET status='revoked',reason=?,revoked_at=? WHERE nonce=?", (reason.strip(), now, nonce))
             else:
-                con.execute("INSERT INTO authority_nonces(nonce,status,task_id,worker_id,expires_at,reason,consumed_at,revoked_at) VALUES(?,'revoked','','',0,?,NULL,?)", (nonce, reason.strip(), now))
+                con.execute("INSERT INTO authority_nonces(nonce,status,task_id,worker_id,expires_at,reason,consumed_at,revoked_at) VALUES(?,'revoked','','',-1,?,NULL,?)", (nonce, reason.strip(), now))
             con.execute("COMMIT")
             return {"ok": True, "nonce": nonce, "status": "revoked", "revoked_at": now}
         except Exception:
@@ -96,12 +99,17 @@ class AuthorityStore:
             return None
         return {"nonce": nonce, "status": row[0], "reason": row[1], "consumed_at": row[2], "revoked_at": row[3]}
 
-    def purge_expired(self, cutoff):
-        """Remove terminal entries whose authority expired before cutoff."""
+    def purge_expired(self, cutoff, now=None):
+        """Remove terminal entries with a known expiry older than cutoff."""
+        if isinstance(cutoff, bool) or not isinstance(cutoff, (int, float)) or not math.isfinite(cutoff):
+            raise AuthorityStoreError("valid cutoff required")
         cutoff = float(cutoff)
+        trusted_now = time.time() if now is None else float(now)
+        if cutoff > trusted_now:
+            raise AuthorityStoreError("purge cutoff cannot be in the future")
         con = self._tx()
         try:
-            n = con.execute("DELETE FROM authority_nonces WHERE status IN ('used','revoked') AND expires_at < ?", (cutoff,)).rowcount
+            n = con.execute("DELETE FROM authority_nonces WHERE status IN ('used','revoked') AND expires_at > 0 AND expires_at < ?", (cutoff,)).rowcount
             con.execute("COMMIT")
             return n
         except Exception:
