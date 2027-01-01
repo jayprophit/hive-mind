@@ -87,6 +87,71 @@ class RecordAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(AuditError, "non-finite"):
                 read_record(path)
 
+    def test_synthetic_attempts_in_real_record(self):
+        self.record["synthetic"] = False
+        report = audit([self.record])
+        self.assertEqual(report["synthetic_records"], 0)
+        self.assertEqual(report["synthetic_outcomes"], {"fail": 1, "pass": 1})
+        self.assertEqual(report["non_synthetic_outcomes"], {})
+
+    def test_mixed_real_and_synthetic_attempts(self):
+        self.record["synthetic"] = False
+        self.record["attempts"]["example-002"]["mode"] = "native"
+        report = audit([self.record])
+        self.assertEqual(report["synthetic_outcomes"], {"fail": 1})
+        self.assertEqual(report["non_synthetic_outcomes"], {"pass": 1})
+        self.assertEqual(report["outcomes"], {"fail": 1, "pass": 1})
+
+    def closed_fixture(self):
+        record = copy.deepcopy(self.record)
+        record.update(synthetic=False, work_state="closed",
+                      review_state="accepted", owner_approval="approved",
+                      remaining=[], result_revision=record["attempts"]["example-002"]["revision"])
+        record["attempts"]["example-002"]["mode"] = "native"
+        return record
+
+    def test_closed_requires_review_and_owner_approval(self):
+        for field, value in (("review_state", "pending"), ("owner_approval", "pending")):
+            with self.subTest(field=field):
+                record = self.closed_fixture()
+                record[field] = value
+                with self.assertRaisesRegex(AuditError, "schema"):
+                    audit([record])
+
+    def test_closed_requires_result_revision(self):
+        for missing in (False, True):
+            record = self.closed_fixture()
+            if missing:
+                del record["result_revision"]
+            else:
+                record["result_revision"] = None
+            with self.subTest(missing=missing), self.assertRaisesRegex(AuditError, "schema"):
+                audit([record])
+
+    def test_closed_requires_no_remaining_work(self):
+        record = self.closed_fixture()
+        record["remaining"] = ["unfinished"]
+        with self.assertRaisesRegex(AuditError, "schema"):
+            audit([record])
+
+    def test_closed_requires_passing_attempt_at_result(self):
+        record = self.closed_fixture()
+        record["result_revision"] = "2" * 40
+        with self.assertRaisesRegex(AuditError, "passing attempt at result"):
+            audit([record])
+
+    def test_closed_cannot_use_synthetic_pass(self):
+        record = self.closed_fixture()
+        record["attempts"]["example-002"]["mode"] = "synthetic"
+        with self.assertRaisesRegex(AuditError, "passing attempt at result"):
+            audit([record])
+
+    def test_closed_structure_is_not_qualification(self):
+        report = audit([self.closed_fixture()])
+        self.assertEqual(report["records"], 1)
+        self.assertEqual(report["non_synthetic_outcomes"], {"pass": 1})
+        self.assertFalse(report["qualification_claimed"])
+
     def test_report_deterministic(self):
         other = copy.deepcopy(self.record)
         other["work_id"] = "OTHER-ID"
