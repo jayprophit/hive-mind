@@ -207,8 +207,10 @@ def check_platform_and_ci() -> tuple[bool, str, float]:
     t0 = time.perf_counter()
     plats = all((ROOT / "platforms" / p / "README.md").is_file() for p in ("windows", "macos", "linux"))
     wf = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-    ci_ok = ("ubuntu-latest" in wf and "windows-latest" in wf and "macos-smoke" in wf
-             and "unittest discover" in wf and "benchmark_build.py" in wf)
+    ci_ok = ("ubuntu-latest" in wf and "ubuntu-24.04-arm" in wf
+             and "windows-latest" in wf and "runner: macos-15-intel" in wf
+             and "runner: macos-15" in wf and "loader.discover" in wf
+             and "QUALIFICATION_SUMMARY" in wf and "benchmark_build.py" in wf)
     ms = (time.perf_counter() - t0) * 1000
     ok = plats and ci_ok
     return ok, f"platform docs={plats}, CI matrix+tests+benchmark={ci_ok}", ms
