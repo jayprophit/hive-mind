@@ -32,6 +32,7 @@ class TrustedCliTests(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         self.workers = str(self.dir / "workers.sqlite3")
         self.ledger = str(self.dir / "reservations.sqlite3")
+        self.authority_db = str(self.dir / "authority.sqlite3")
         self.authority = self.dir / "authority.json"
         now = time.time()
         policy = TrustedPolicy(KEY.encode())
@@ -53,7 +54,7 @@ class TrustedCliTests(unittest.TestCase):
     def _args(self, *extra):
         return ["preflight", "--repository", "jayprophit/hive-mind", "--task-id", "T1",
                 "--operation", "build", "--worker-id", "fishstick",
-                "--authority-file", str(self.authority), "--require-authorisation",
+                "--authority-file", str(self.authority), "--authority-db", self.authority_db, "--require-authorisation",
                 "--require-worker", "--required-capabilities", "python",
                 "--workers-registry", self.workers, "--json", *extra]
 
