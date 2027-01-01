@@ -41,11 +41,18 @@ class EvidenceSyncTests(unittest.TestCase):
         self.assertEqual(len(self.ing.registry.query(project_id="ergynth")), 1)
 
     def test_failed_ingest_can_retry(self):
-        e = self.event("EVT-BAD", outcome="BOGUS")
-        with self.assertRaises(EvidenceSyncError): self.ing.ingest(e)
-        self.assertEqual(self.ing.status("EVT-BAD")["status"], "failed")
-        e["payload"]["outcome"] = "PASS"
-        r = self.ing.ingest(e)
+        from unittest import mock
+        e = self.event("EVT-BAD")
+        original = self.ing.registry.record
+        calls = {"n": 0}
+        def flaky(**kw):
+            calls["n"] += 1
+            if calls["n"] == 1: raise RuntimeError("temporary failure")
+            return original(**kw)
+        with mock.patch.object(self.ing.registry, "record", side_effect=flaky):
+            with self.assertRaises(EvidenceSyncError): self.ing.ingest(e)
+            self.assertEqual(self.ing.status("EVT-BAD")["status"], "failed")
+            r = self.ing.ingest(e)
         self.assertFalse(r["duplicate"]); self.assertEqual(self.ing.status("EVT-BAD")["status"], "received")
 
     def test_duplicate_event_with_different_payload_rejected(self):
@@ -80,6 +87,36 @@ class EvidenceSyncTests(unittest.TestCase):
         r2 = self.ing.ingest(e)
         self.assertEqual(r1["result_id"], r2["result_id"])
         self.assertEqual(len(self.ing.registry.query(limit=None)), 1)
+
+    def test_distinct_event_ids_with_same_payload_do_not_collapse(self):
+        r1 = self.ing.ingest(self.event("EVT-A"))
+        r2 = self.ing.ingest(self.event("EVT-B"))
+        self.assertNotEqual(r1["result_id"], r2["result_id"])
+        self.assertEqual(len(self.ing.registry.query(limit=None)), 2)
+
+    def test_received_duplicate_with_changed_payload_rejected(self):
+        e = self.event("EVT-SAME")
+        self.ing.ingest(e)
+        changed = self.event("EVT-SAME", actual="changed")
+        with self.assertRaises(EvidenceSyncError): self.ing.ingest(changed)
+
+    def test_transfer_history_append_only(self):
+        e = self.event(); self.outbox.enqueue(e)
+        self.outbox.mark_failed("EVT-1", "boom")
+        with self.assertRaises(sqlite3.DatabaseError):
+            self.outbox._db.execute("UPDATE outbox_transfers SET status='sent'")
+        with self.assertRaises(sqlite3.DatabaseError):
+            self.outbox._db.execute("DELETE FROM outbox_transfers")
+
+    def test_restart_recovery_preserves_pending_and_received(self):
+        e = self.event("EVT-RESTART")
+        self.outbox.enqueue(e)
+        self.outbox.close(); self.outbox = Outbox(str(self.dir / "outbox.sqlite3"))
+        self.assertEqual(self.outbox.pending()[0]["event_id"], "EVT-RESTART")
+        r = self.ing.ingest(e); self.ing.close()
+        self.ing = IngestionService(str(self.dir / "results.sqlite3"), str(self.dir / "ledger.sqlite3"))
+        r2 = self.ing.ingest(e)
+        self.assertTrue(r2["duplicate"]); self.assertEqual(r["result_id"], r2["result_id"])
 
     def test_drain_marks_sent_and_failed(self):
         self.outbox.enqueue(self.event("EVT-OK"))
