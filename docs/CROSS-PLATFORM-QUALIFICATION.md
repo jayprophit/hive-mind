@@ -3,8 +3,18 @@
 ## Current qualification evidence
 
 - Local benchmark and tests run on iPadOS Python 3.14.7 (phone sandbox).
-- CI `verify-repo` runs Ubuntu + Windows smoke on hosted runners; latest verified
-  passing run recorded in Actions history.
+- CI `verify-repo` now runs native qualification on hosted runners for Linux x64,
+  Linux ARM64, Windows x64, macOS Intel x64 and macOS Apple Silicon ARM64.
+- Latest completed run: 53153969015 on head `5fe656900d45cf3f2ea90e7592756370d5b14e89`
+  (PR #23, base `feature/dependency-registry`). All six jobs passed: `verify` and
+  all five native platform jobs. Each native job asserts `platform.system()` and
+  `platform.machine()` before running the full regression suites.
+- Apple Silicon evidence from job 164599285546: runner image `macos-15-arm64`,
+  `runner OS=Darwin arch=arm64`, `QUALIFICATION_SUMMARY tests=112 passed=112
+  skipped=0 failures=0 errors=0`.
+- Earlier completed run 53153482674 on head `1814b55c9beac88b34b0eb028da5c2d1b3daaa31`
+  also passed all five native platform jobs, including macOS Intel x64
+  (`macos-15-intel`, expected arch `x86_64`).
 - Federation two-node HTTP and Agent-Bridge qualification workflows are separate
   dispatch jobs requiring real process/socket support.
 
