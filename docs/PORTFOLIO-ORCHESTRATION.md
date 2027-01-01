@@ -54,13 +54,40 @@ Use the existing communication protocol where qualified; otherwise use a manual 
 
 Keep implementation, local tests, hosted CI, independent acceptance, owner approval and merge/release as distinct states. Do not infer successful execution from a message acknowledgement, an installed tool, a plan or a green check on a superseded commit. Never publish credentials, sensitive logs, workspace secrets or private artifacts as handoff evidence.
 
+## Portable portfolio work history
+
+Every authorised work item has one permanent ID and a canonical record. Reuse the existing TaskBoard, MemoryStore, governance and Agent-Bridge-Comm delivery records where applicable rather than introducing another execution queue or duplicating source records. Reconcile existing IDs and provenance before importing earlier history. Preserve conflicting observations for review, rather than silently replacing them.
+
+Use a stable work identity (repository, requirement ID and reviewed scope); base and result commits identify revisions, not new requirements. Check existing requirements, active work, branches and PRs before assigning a new item. If work already exists, reuse its ID and document the handoff. Intentional independent review/reproduction is a separate attempt linked to the same item, not duplicate implementation. Existing authorised work ownership and coordination controls remain in force.
+
+Record **every attempt**: successful, failed, blocked, skipped, cancelled, or not run. Append a new attempt on retry or changed revision; retain earlier failures and the links to their remediation. Record whether the result was native, cross-compiled, emulated, mocked, static analysis, or a synthetic fixture. Keep exact source revision, run identity, environment/toolchain, outcome, evidence reference, and blocker/reason when applicable. Never treat skipped, mocked, pending or old-head results as live qualification. A new success does not erase a previous failure, and a result that lacks evidence stays unverified. The portable [work record schema](PORTFOLIO-WORK-RECORD.schema.json) describes an interchange format for review; it is not a claim that live ingestion or deduplication is implemented.
+
+| Surface | Intended view of the same record |
+|---|---|
+| Obsidian | Linked requirements, decisions, handoff summaries, failures and lessons learned |
+| Graphify | Code and knowledge relationships, dependencies, impact and related work; rebuild from reviewed sources |
+| TODO / AGENTS handoff | Remaining tasks, acceptance criteria, blockers and references to work IDs |
+| Grafana / Hive Mind dashboard | Derived status, pass/fail/blocked counts, freshness and qualification coverage |
+| GitHub | Versioned source changes, issues, PRs and exact-head CI evidence |
+| Agent-Bridge-Comm | Reviewed handoff and acknowledgement references; a delivery receipt is not implementation evidence |
+| Mail (where configured and authorised) | Sanitised notification and handoff summaries with record IDs, never the authoritative work store |
+
+These are projections, not independent copies of the authoritative status. Maintain a clear freshness marker and reconcile disagreement against source evidence. Keep private records and sensitive artifacts under their existing access/retention policies; only share redacted references approved for the recipient. Do not publish internal mail, credentials, or raw identifying data to public repositories or decentralized ledgers.
+
+### Model-independent continuation and Genesis pipeline
+
+A replacement AI assistant receives the same authorised, versioned work record, repository/base/head, decisions, unresolved issues, test history and acceptance gates. It can resume the approved engineering scope without requiring the original model's conversation or hidden reasoning. Model/provider identity and version should be recorded when known; unknown is valid. The model does not acquire new permissions or approval authority by reading a record.
+
+For Genesis, this history can provide retrieval context, reproducible evaluation cases and a candidate learning corpus. Keep evidence/reference retrieval separate from model training, and distinguish a training experiment from a verified improvement. Review ownership, licence, sensitive data, consent, retention and dataset provenance before any export or fine-tuning. Preserve failures and correction history for evaluation; do not automatically treat every AI output or successful test as high-quality training data. Genesis remains a consumer of the same versioned handoff contract when independently qualified; replacing a model must not require replacing the engineering record.
+
 ## Integration qualification gates
 
 1. Review current Hive Mind collective and governance functionality; retain existing controls. Reconcile the open PRs against their current base without overwriting others' work.
 2. Review Agent-Bridge's and Agent-Bridge-Comm's current interfaces and exact-head qualification. Preserve capability checks, authorization, isolation, message integrity and acknowledgements.
 3. Demonstrate an owner-reviewed, non-mutating status handoff from Projects Pi chat to Hive Mind and back through the approved interface using a synthetic work record. Verify the record and its provenance; keep live job dispatch disabled until separately approved and qualified.
-4. Verify a local full-stack health/status build on the shared environment using existing repository tests. Report frontend/backend, platform and decentralized support as separate evidence categories.
-5. Only claim that Hive Mind is the active portfolio orchestrator once this handoff and its independent review are complete. Until then, Projects Pi remains the interim coordinator.
+4. Demonstrate a synthetic work record with a failed attempt followed by a passing retry; independently review that both attempts remain visible and that re-import does not create duplicate work. Compare the projections when available; label unconnected views as pending.
+5. Verify a local full-stack health/status build on the shared environment using existing repository tests. Report frontend/backend, platform and decentralized support as separate evidence categories.
+6. Only claim that Hive Mind is the active portfolio orchestrator once this handoff and its independent review are complete. Until then, Projects Pi remains the interim coordinator.
 
 ## Portfolio priorities and constraints
 
