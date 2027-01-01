@@ -10,6 +10,8 @@ This is a view of the shared portfolio work history within the existing Hive Min
 
 - [[Work/Portfolio/2027-01-01-roadmap-role-reconciliation|2027-01-01 roadmap and cross-repository role reconciliation]] — owner roadmap handoff, four verified documentation candidates and qualification continuity.
 
+- [[Work/Portfolio/2027-01-01-record-closure-integrity|2027-01-01 record closure integrity]] — two reproduced accounting defects, regression repair, and exact-head CI follow-up.
+
 ## Existing vault sources to reconcile
 
 - [[Work/PROJECT_MATRIX]]
