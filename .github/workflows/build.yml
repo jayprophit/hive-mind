@@ -141,6 +141,12 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Install established crypto provider (hosted qualification only)
+        run: python -m pip install cryptography
+      - name: Run repository and federation tests on macOS
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          python -m unittest discover -s federation/tests -p 'test_*.py' -v
       - name: Compile scripts
         run: python -m compileall -q scripts
 
@@ -151,16 +157,17 @@ jobs:
         shell: bash
         run: |
           set -e
-          export HOME="$RUNNER_TEMP/hive-home"
+          export HOME="$RUNNER_TEMP/hive-home" HIVE_WORKSPACE="$RUNNER_TEMP/hive-workspace"
           export XDG_CONFIG_HOME="$RUNNER_TEMP/hive-config" XDG_DATA_HOME="$RUNNER_TEMP/hive-data"
           mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
           python scripts/bootstrap.py --apply --scaffold-vault
           python - <<'PY'
           import os
           from pathlib import Path
-          root = Path(os.environ["HOME"])
-          print("HOME:", root)
-          print("vault in home:", (root / "obsidian-vault").is_dir())
+          root = Path(os.environ["HIVE_WORKSPACE"])
+          vault = root / "obsidian-vault"
+          assert (vault / "README.md").is_file(), vault
+          print("Scaffold verified in isolated workspace:", vault)
           PY
 
       - name: Doctor JSON smoke (reports the OS; missing tools are expected on CI)
@@ -173,6 +180,7 @@ jobs:
           d = json.load(open("doctor.json", encoding="utf-8"))
           assert d.get("platform"), "no platform reported"
           results = {r["name"]: r["status"] for r in d.get("results", [])}
+          print("Doctor failures:", [name for name, status in results.items() if status == "fail"])
           assert results.get("platform") == "pass", results.get("platform")
           assert results.get("python") == "pass", results.get("python")
           print("doctor OK on", d["platform"], "| summary", d["summary"])
