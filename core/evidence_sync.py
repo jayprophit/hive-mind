@@ -2,7 +2,8 @@
 from __future__ import annotations
 import json, secrets, sqlite3, time
 from datetime import datetime, timezone
-from .results_registry import ResultsRegistry, ResultsRegistryError
+from .results_registry import ResultsRegistry, ResultsRegistryError, _redact
+import hashlib
 
 SCHEMA = "hive.evidence-event/v1"
 STATUSES = ("pending", "sent", "failed")
@@ -42,20 +43,29 @@ def validate_event(event):
         raise EvidenceSyncError("invalid source")
     _ts(event["created_at"])
     if not isinstance(event["payload"], dict): raise EvidenceSyncError("payload must be object")
+    if event["payload"].get("project_id") is not None and event["payload"]["project_id"] != event["project_id"]:
+        raise EvidenceSyncError("event and payload project_id disagree")
     return event
 
 class Outbox:
     def __init__(self, path):
-        self.path = str(path)
-        self._db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
-        self._db.execute("PRAGMA journal_mode=WAL")
-        self._db.execute("PRAGMA synchronous=FULL")
-        self._db.execute("PRAGMA busy_timeout=30000")
-        self._db.execute("BEGIN IMMEDIATE")
-        self._db.execute("""CREATE TABLE IF NOT EXISTS outbox(
-            event_id TEXT PRIMARY KEY, event_json TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
-            attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)""")
-        self._db.execute("COMMIT")
+        self.path = str(path); self._db = None
+        try:
+            self._db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
+            self._db.execute("PRAGMA journal_mode=WAL")
+            self._db.execute("PRAGMA synchronous=FULL")
+            self._db.execute("PRAGMA busy_timeout=30000")
+            self._db.execute("BEGIN IMMEDIATE")
+            self._db.execute("""CREATE TABLE IF NOT EXISTS outbox(
+                event_id TEXT PRIMARY KEY, event_json TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+                attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)""")
+            self._db.execute("""CREATE TABLE IF NOT EXISTS outbox_transfers(
+                id INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT NOT NULL, status TEXT NOT NULL,
+                error TEXT, attempt INTEGER NOT NULL, timestamp TEXT NOT NULL)""")
+            self._db.execute("COMMIT")
+        except Exception:
+            if self._db is not None: self._db.close()
+            raise
 
     def enqueue(self, event):
         validate_event(event)
@@ -64,15 +74,22 @@ class Outbox:
         con.execute("BEGIN IMMEDIATE")
         try:
             row = con.execute("SELECT status FROM outbox WHERE event_id=?", (event["event_id"],)).fetchone()
+            safe = _redact(event)
+            safe_json = json.dumps(safe, sort_keys=True)
             if row:
+                old_json = con.execute("SELECT event_json FROM outbox WHERE event_id=?", (event["event_id"],)).fetchone()[0]
                 con.execute("ROLLBACK")
+                if old_json != safe_json:
+                    raise EvidenceSyncError("duplicate event_id with different payload")
                 return {"ok": True, "duplicate": True, "event_id": event["event_id"], "status": row[0]}
             con.execute("INSERT INTO outbox(event_id,event_json,status,attempts,last_error,created_at,updated_at) VALUES(?,?,'pending',0,NULL,?,?)",
-                        (event["event_id"], json.dumps(event, sort_keys=True), event["created_at"], now))
+                        (event["event_id"], safe_json, safe["created_at"], now))
             con.execute("COMMIT")
             return {"ok": True, "duplicate": False, "event_id": event["event_id"], "status": "pending"}
         except Exception:
-            con.execute("ROLLBACK"); raise
+            try: con.execute("ROLLBACK")
+            except sqlite3.Error: pass
+            raise
 
     def pending(self, limit=100):
         cur = self._db.execute("SELECT event_json FROM outbox WHERE status='pending' ORDER BY rowid LIMIT ?", (int(limit),))
@@ -81,20 +98,33 @@ class Outbox:
     def mark_sent(self, event_id):
         now = _ts(); con = self._db; con.execute("BEGIN IMMEDIATE")
         try:
-            cur = con.execute("UPDATE outbox SET status='sent',attempts=attempts+1,last_error=NULL,updated_at=? WHERE event_id=?", (now, event_id))
+            cur = con.execute("UPDATE outbox SET status='sent',attempts=attempts+1,last_error=NULL,updated_at=? WHERE event_id=? AND status='pending'", (now, event_id))
+            if cur.rowcount == 1:
+                con.execute("INSERT INTO outbox_transfers(event_id,status,error,attempt,timestamp) SELECT event_id,'sent',NULL,attempts,? FROM outbox WHERE event_id=?", (now, event_id))
             con.execute("COMMIT")
             return {"ok": cur.rowcount == 1, "event_id": event_id, "status": "sent"}
         except Exception:
-            con.execute("ROLLBACK"); raise
+            try: con.execute("ROLLBACK")
+            except sqlite3.Error: pass
+            raise
 
     def mark_failed(self, event_id, error):
         now = _ts(); con = self._db; con.execute("BEGIN IMMEDIATE")
         try:
-            cur = con.execute("UPDATE outbox SET status='failed',attempts=attempts+1,last_error=>,updated_at=? WHERE event_id=?", (str(error), now, event_id))
+            safe_error = _redact(str(error))
+            cur = con.execute("UPDATE outbox SET status='failed',attempts=attempts+1,last_error=?,updated_at=? WHERE event_id=? AND status='pending'", (safe_error, now, event_id))
+            if cur.rowcount == 1:
+                con.execute("INSERT INTO outbox_transfers(event_id,status,error,attempt,timestamp) SELECT event_id,'failed',last_error,attempts,? FROM outbox WHERE event_id=?", (now, event_id))
             con.execute("COMMIT")
             return {"ok": cur.rowcount == 1, "event_id": event_id, "status": "failed"}
         except Exception:
-            con.execute("ROLLBACK"); raise
+            try: con.execute("ROLLBACK")
+            except sqlite3.Error: pass
+            raise
+
+    def history(self, event_id):
+        cur = self._db.execute("SELECT status,error,attempt,timestamp FROM outbox_transfers WHERE event_id=? ORDER BY id", (event_id,))
+        return [{"status": r[0], "error": r[1], "attempt": r[2], "timestamp": r[3]} for r in cur.fetchall()]
 
     def retry(self, event_id):
         now = _ts(); con = self._db; con.execute("BEGIN IMMEDIATE")
@@ -103,7 +133,9 @@ class Outbox:
             con.execute("COMMIT")
             return {"ok": cur.rowcount == 1, "event_id": event_id, "status": "pending"}
         except Exception:
-            con.execute("ROLLBACK"); raise
+            try: con.execute("ROLLBACK")
+            except sqlite3.Error: pass
+            raise
 
     def status(self, event_id):
         row = self._db.execute("SELECT status,attempts,last_error,updated_at FROM outbox WHERE event_id=?", (event_id,)).fetchone()
@@ -115,17 +147,23 @@ class Outbox:
 
 class IngestionService:
     def __init__(self, registry_path, ledger_path):
-        self.registry = ResultsRegistry(registry_path)
-        self.ledger_path = str(ledger_path)
-        self._db = sqlite3.connect(self.ledger_path, timeout=30, isolation_level=None)
-        self._db.execute("PRAGMA journal_mode=WAL")
-        self._db.execute("PRAGMA synchronous=FULL")
-        self._db.execute("PRAGMA busy_timeout=30000")
-        self._db.execute("BEGIN IMMEDIATE")
-        self._db.execute("""CREATE TABLE IF NOT EXISTS sync_ledger(
-            event_id TEXT PRIMARY KEY, project_id TEXT NOT NULL, status TEXT NOT NULL,
-            result_id TEXT, error TEXT, received_at TEXT NOT NULL, updated_at TEXT NOT NULL)""")
-        self._db.execute("COMMIT")
+        self.registry = None; self._db = None
+        try:
+            self.registry = ResultsRegistry(registry_path)
+            self.ledger_path = str(ledger_path)
+            self._db = sqlite3.connect(self.ledger_path, timeout=30, isolation_level=None)
+            self._db.execute("PRAGMA journal_mode=WAL")
+            self._db.execute("PRAGMA synchronous=FULL")
+            self._db.execute("PRAGMA busy_timeout=30000")
+            self._db.execute("BEGIN IMMEDIATE")
+            self._db.execute("""CREATE TABLE IF NOT EXISTS sync_ledger(
+                event_id TEXT PRIMARY KEY, project_id TEXT NOT NULL, status TEXT NOT NULL,
+                result_id TEXT, error TEXT, received_at TEXT NOT NULL, updated_at TEXT NOT NULL)""")
+            self._db.execute("COMMIT")
+        except Exception:
+            if self._db is not None: self._db.close()
+            if self.registry is not None: self.registry.close()
+            raise
 
     def ingest(self, event):
         validate_event(event)
@@ -149,8 +187,19 @@ class IngestionService:
             payload.setdefault("project_id", event["project_id"])
             payload.setdefault("source", event["source"])
             payload.setdefault("timestamp", event["created_at"])
-            payload.setdefault("result_id", "RES-" + secrets.token_hex(12))
-            rec = self.registry.record(**payload)
+            deterministic_id = "RES-EVT-" + hashlib.sha256(event["event_id"].encode()).hexdigest()[:20]
+            existing = self.registry.get(deterministic_id)
+            if existing:
+                rec = {"result_id": existing["result_id"]}
+            else:
+                payload["result_id"] = deterministic_id
+                payload["deduplicate"] = True
+                try:
+                    rec = self.registry.record(**payload)
+                except sqlite3.IntegrityError:
+                    existing = self.registry.get(deterministic_id)
+                    if not existing: raise
+                    rec = {"result_id": existing["result_id"]}
             con = self._db; con.execute("BEGIN IMMEDIATE")
             try:
                 con.execute("UPDATE sync_ledger SET status='received',result_id=?,error=NULL,updated_at=? WHERE event_id=?",
@@ -163,7 +212,7 @@ class IngestionService:
             con = self._db; con.execute("BEGIN IMMEDIATE")
             try:
                 con.execute("UPDATE sync_ledger SET status='failed',error=?,updated_at=? WHERE event_id=?",
-                            (str(exc), _ts(), event["event_id"]))
+                            (_redact(str(exc)), _ts(), event["event_id"]))
                 con.execute("COMMIT")
             except Exception:
                 con.execute("ROLLBACK")
