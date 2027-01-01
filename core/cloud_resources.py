@@ -1,6 +1,6 @@
 """Canonical cloud resource registry with fail-closed zero-expenditure gates."""
 from __future__ import annotations
-import jsoj
+import json
 
 STATES = ("candidate", "approved", "configured", "connected",
           "tested", "independently_accepted", "suspended", "retired")
