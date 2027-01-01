@@ -36,14 +36,17 @@ class TrustedPreflightTests(unittest.TestCase):
                    "required_capabilities": ["python"], "reserve": True,
                    "resource_key": "macos-intel", "capacity": 1, "reservation_expires_at": 300}
             store = AuthorityStore(str(Path(td) / "authority.sqlite3"))
-            r = authorised_preflight(req, inv(), policy=p, authority=auth, authority_store=store,
-                                     ledger=ledger, workers=[worker()], now=100)
-            self.assertTrue(r["allowed"]); self.assertTrue(r["execute_allowed"])
-            self.assertTrue(r["reservation"]["ok"])
-            self.assertEqual(len(ledger.active("macos-intel", now=100)), 1)
-            r2 = authorised_preflight(req, inv(), policy=p, authority=auth, authority_store=store,
-                                      ledger=ledger, workers=[worker()], now=101)
-            self.assertFalse(r2["allowed"]); self.assertFalse(r2["execute_allowed"])
+            try:
+                r = authorised_preflight(req, inv(), policy=p, authority=auth, authority_store=store,
+                                         ledger=ledger, workers=[worker()], now=100)
+                self.assertTrue(r["allowed"]); self.assertTrue(r["execute_allowed"])
+                self.assertTrue(r["reservation"]["ok"])
+                self.assertEqual(len(ledger.active("macos-intel", now=100)), 1)
+                r2 = authorised_preflight(req, inv(), policy=p, authority=auth, authority_store=store,
+                                          ledger=ledger, workers=[worker()], now=101)
+                self.assertFalse(r2["allowed"]); self.assertFalse(r2["execute_allowed"])
+            finally:
+                store.close()
 
     def test_wrong_worker_authority_denied(self):
         p = TrustedPolicy(KEY)
