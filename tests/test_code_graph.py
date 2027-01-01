@@ -1,4 +1,5 @@
 import os, tempfile, unittest
+from pathlib import Path
 from core.code_graph import CodeGraph, GraphError
 
 
@@ -6,7 +7,7 @@ class CodeGraphTests(unittest.TestCase):
     def test_scan_python_symbols_and_imports(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "sample.py")
-            open(p, "w").write("import os\nfrom json import dumps\n\nclass A:\n    def method(self):\n        pass\n\ndef top():\n    pass\n")
+            Path(p).write_text("import os\nfrom json import dumps\n\nclass A:\n    def method(self):\n        pass\n\ndef top():\n    pass\n", encoding="utf-8")
             g = CodeGraph()
             g.scan_python(p, root=d)
             out = g.export()
