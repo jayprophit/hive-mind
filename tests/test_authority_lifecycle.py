@@ -104,6 +104,39 @@ class AuthorityLifecycleTests(unittest.TestCase):
         self.assertEqual(s["reason"], "first")
         self.assertEqual(s["revoked_at"], 15)
 
+    def test_legacy_zero_expiry_revocation_is_migrated_and_preserved(self):
+        self.store.close()
+        con = sqlite3.connect(self.path)
+        con.execute("CREATE TABLE IF NOT EXISTS authority_nonces(nonce TEXT PRIMARY KEY, status TEXT NOT NULL, task_id TEXT NOT NULL, worker_id TEXT NOT NULL, expires_at REAL NOT NULL, reason TEXT NOT NULL DEFAULT '', consumed_at REAL)")
+        con.execute("INSERT INTO authority_nonces(nonce,status,task_id,worker_id,expires_at,reason,consumed_at) VALUES('legacy','revoked','','',0,'legacy block',NULL)")
+        con.commit(); con.close()
+        self.store = AuthorityStore(self.path)
+        self.assertEqual(self.store.purge_expired(500), 0)
+        s = self.store.status("legacy")
+        self.assertEqual(s["status"], "revoked")
+        self.assertEqual(s["reason"], "legacy block")
+
+    def test_concurrent_consumption_allows_only_one_winner(self):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        a = self._auth()
+        barrier = threading.Barrier(2)
+        def attempt():
+            st = AuthorityStore(self.path)
+            try:
+                barrier.wait(timeout=5)
+                st.consume(a, policy=self.policy, repository="jayprophit/hive-mind",
+                           task_id="T1", operation="build", worker_id="fishstick", now=20)
+                return "ok"
+            except AuthorityStoreError:
+                return "rejected"
+            finally:
+                st.close()
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            results = [f.result(timeout=10) for f in [ex.submit(attempt), ex.submit(attempt)]]
+        self.assertEqual(results.count("ok"), 1)
+        self.assertEqual(results.count("rejected"), 1)
+
     def test_init_failure_does_not_leak_connection(self):
         bad = "/nonexistent-directory-xyz/authority.sqlite3"
         with self.assertRaises(sqlite3.Error):
