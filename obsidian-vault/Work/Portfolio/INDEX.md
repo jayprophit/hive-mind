@@ -8,6 +8,8 @@ This is a view of the shared portfolio work history within the existing Hive Min
 
 - [[Work/Portfolio/2027-01-01-portfolio-baseline-and-ci-gate|2027-01-01 portfolio baseline and CI gate]] — twelve default branches, exact-head CI evidence, Hive Mind skipped-test repair, and unresolved blockers.
 
+- [[Work/Portfolio/2027-01-01-roadmap-role-reconciliation|2027-01-01 roadmap and cross-repository role reconciliation]] — owner roadmap handoff, four verified documentation candidates and qualification continuity.
+
 ## Existing vault sources to reconcile
 
 - [[Work/PROJECT_MATRIX]]
