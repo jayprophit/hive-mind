@@ -1,5 +1,6 @@
 """Integrate signed authority and atomic reservations with unified preflight."""
 from __future__ import annotations
+import sqlite3
 from .authority_policy import AuthorityError, ReservationLedger, TrustedPolicy
 from .authority_store import AuthorityStoreError
 from .resource_preflight import PreflightError, unified_preflight
@@ -26,19 +27,9 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                     "execute_allowed": False, "authority_verified": False,
                     "checks": [], "reasons": ["signed authority required"],
                     "authorised_preflight": True, "reservation": None}
-        if authority_store is not None:
-            try:
-                authority_store.consume(authority, policy=policy, repository=repository,
-                                         task_id=task_id, operation=operation,
-                                         worker_id=worker_id, now=now)
-            except (AuthorityError, AuthorityStoreError) as exc:
-                return {"schema": "hive.preflight/v1", "allowed": False, "decision": "deny",
-                        "execute_allowed": False, "authority_verified": False,
-                        "checks": [], "reasons": ["authority rejected: %s" % exc],
-                        "authorised_preflight": True, "reservation": None}
-        else:
-            policy.verify(authority, repository=repository, task_id=task_id,
-                          operation=operation, worker_id=worker_id, now=now)
+        # Signature/binding verification fails fast before resource checks.
+        policy.verify(authority, repository=repository, task_id=task_id,
+                      operation=operation, worker_id=worker_id, now=now)
         authority_verified = True
 
     selected_workers = list(workers)
@@ -55,6 +46,18 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
         result["execute_allowed"] = False
         result["authorised_preflight"] = True
         return result
+    if authority_verified and authority_store is not None:
+        try:
+            authority_store.consume(authority, policy=policy, repository=repository,
+                                    task_id=task_id, operation=operation,
+                                    worker_id=worker_id, now=now)
+        except (AuthorityError, AuthorityStoreError, sqlite3.Error) as exc:
+            result["allowed"] = False
+            result["execute_allowed"] = False
+            result["authority_verified"] = False
+            result["reasons"] = list(result.get("reasons", [])) + ["authority rejected: %s" % exc]
+            result["authorised_preflight"] = True
+            return result
     reservation = None
     if request.get("reserve"):
         if ledger is None:
