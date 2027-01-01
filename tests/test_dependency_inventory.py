@@ -9,6 +9,15 @@ def inv(**kw):
     base.update(kw); return base
 
 class InventoryTests(unittest.TestCase):
+    def test_executable_names(self):
+        installed = {"python3", "sqlite3", "git", "gh", "supabase", "wrangler", "ipfs"}
+        result = inventory(which=installed.__contains__)
+        for profile in ("core", "cloud"):
+            self.assertTrue(doctor(profile, result, min_free_bytes=0)["ok"])
+        self.assertTrue(result["tools"]["ipfs-kubo"])
+        installed.remove("sqlite3")
+        self.assertFalse(inventory(which=installed.__contains__)["tools"]["sqlite"])
+
     def test_inventory_injected_environment(self):
         r=inventory(which=lambda n:n in ("git","python"),system=lambda:"TestOS",machine=lambda:"riscv64",disk_usage=lambda p:SimpleNamespace(free=12345,total=99999))
         self.assertEqual(r["os"],"TestOS"); self.assertEqual(r["architecture"],"riscv64"); self.assertTrue(r["tools"]["git"]); self.assertFalse(r["tools"]["node"]); self.assertEqual(r["available_storage_bytes"],12345)

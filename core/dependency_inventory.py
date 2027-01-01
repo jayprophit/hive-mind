@@ -4,9 +4,20 @@ import os, platform, shutil
 from .dependency_registry import PROFILES, SOFTWARE, DependencyError, DependencyPlan
 
 
+EXECUTABLES = {
+    "python": ("python3", "python"),
+    "sqlite": ("sqlite3",),
+    "github-cli": ("gh",),
+    "supabase-cli": ("supabase",),
+    "cloudflare-wrangler": ("wrangler",),
+    "ipfs-kubo": ("ipfs",),
+}
+
+
 def inventory(which=shutil.which, system=platform.system, machine=platform.machine,
               disk_usage=shutil.disk_usage, path="."):
-    tools = {name: bool(which(name)) for name in sorted(SOFTWARE)}
+    tools = {name: any(which(exe) for exe in EXECUTABLES.get(name, (name,)))
+             for name in sorted(SOFTWARE)}
     usage = disk_usage(path)
     return {"os": system(), "architecture": machine(),
             "tools": tools, "available_storage_bytes": usage.free,
