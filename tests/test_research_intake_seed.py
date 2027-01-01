@@ -15,12 +15,12 @@ class ResearchSeedTests(unittest.TestCase):
 
     def test_seed_schema_and_count(self):
         self.assertEqual(self.data["schema"], "hive-mind.research-intake-seed.v1")
-        self.assertEqual(len(self.entries), 8)
+        self.assertEqual(len(self.entries), 10)
         self.assertEqual([e["id"] for e in self.entries], sorted(e["id"] for e in self.entries))
 
     def test_seed_registry_valid_and_deterministic(self):
         reg = ResearchIntake(self.entries)
-        self.assertEqual(reg.validate(), {"valid": True, "entries": 8})
+        self.assertEqual(reg.validate(), {"valid": True, "entries": 10})
         self.assertEqual(ResearchIntake(self.entries).serialise(), reg.serialise())
         self.assertEqual(len(reg.serialise()), len(json.dumps(json.loads(reg.serialise()), sort_keys=True, separators=(",", ":"))))
 

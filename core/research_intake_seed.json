@@ -121,6 +121,36 @@
       "source_type": "unverified_narrative",
       "summary": "Unverified narratives can illustrate secrecy, capture and disinformation patterns but are not facts.",
       "title": "Conspiracy and unverified narratives as threat-model inputs"
+    },
+    {
+      "decision": "experiment",
+      "effort": 2,
+      "id": "RI-0009",
+      "impact": 4,
+      "license_review": "Reference and original summary only. No code or redistribution rights assumed.",
+      "mechanism": "Replay a duplicate delivery once while retaining equal IDs from distinct sources.",
+      "reliability": "high",
+      "retrieved_at": "2027-01-01",
+      "risk": 2,
+      "source_ref": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id",
+      "source_type": "standard",
+      "summary": "An event identifier is scoped to its source. Redelivery can preserve that pair.",
+      "title": "CloudEvents 1.0.2 event identity"
+    },
+    {
+      "decision": "experiment",
+      "effort": 2,
+      "id": "RI-0010",
+      "impact": 4,
+      "license_review": "Reference and original summary only. No code or redistribution rights assumed.",
+      "mechanism": "Classify failed agent handoffs by problem type across localised messages.",
+      "reliability": "high",
+      "retrieved_at": "2027-01-01",
+      "risk": 2,
+      "source_ref": "https://www.rfc-editor.org/rfc/rfc9457.html#section-3.1.1",
+      "source_type": "standard",
+      "summary": "The resolved type URI identifies a problem independently of its human-readable description.",
+      "title": "RFC 9457 problem types"
     }
   ],
   "schema": "hive-mind.research-intake-seed.v1"

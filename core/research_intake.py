@@ -27,7 +27,7 @@ class ResearchIntake:
     def add(self, entry):
         if not isinstance(entry, dict):
             raise IntakeError("entry must be an object")
-        missing = [k for k in REQUIRED if not entry.get(k)]
+        missing = [k for k in REQUIRED if not isinstance(entry.get(k), str) or not entry[k].strip()]
         if missing:
             raise IntakeError("missing fields: %s" % ", ".join(missing))
         if entry["id"] in self._entries:
@@ -38,8 +38,12 @@ class ResearchIntake:
             raise IntakeError("invalid reliability")
         if entry["decision"] not in DECISIONS:
             raise IntakeError("invalid decision")
-        if entry["source_type"] in ("patent", "open_source", "vendor_claim") and not entry.get("license_review"):
-            raise IntakeError("rights/licence review required")
+        if entry["source_type"] == "fiction" and entry["decision"] != "reference_only":
+            raise IntakeError("fiction is reference-only")
+        if type(entry.get("verified_fact", False)) is not bool:
+            raise IntakeError("verified_fact must be boolean")
+        if entry["reliability"] == "unverified" and entry.get("verified_fact"):
+            raise IntakeError("unverified source cannot assert a fact")
         if entry["source_type"] == "unverified_narrative" and entry["decision"] in ("adopt_pattern", "experiment"):
             raise IntakeError("unverified narrative cannot be adopted as fact")
         # Facts must be separated from claims; only verified standards/papers may mark verified_fact.
@@ -56,15 +60,17 @@ class ResearchIntake:
     def score(self, work_id):
         e = self.get(work_id)
         impact = e.get("impact", 3)
-        effort = max(1, e.get("effort", 3))
+        effort = e.get("effort", 3)
         risk = e.get("risk", 3)
-        if not all(isinstance(x, int) and 1 <= x <= 5 for x in (impact, effort, risk)):
+        if not all(type(x) is int and 1 <= x <= 5 for x in (impact, effort, risk)):
             raise IntakeError("scores must be integers 1..5")
         return round((impact * 2) / (effort + risk), 3)
 
     def validate(self):
         if not self._entries:
             raise IntakeError("register is empty")
+        for work_id in self._entries:
+            self.score(work_id)
         return {"valid": True, "entries": len(self._entries)}
 
     def serialise(self):
