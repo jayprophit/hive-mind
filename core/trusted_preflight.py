@@ -30,6 +30,11 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
         # Signature/binding verification fails fast before resource checks.
         policy.verify(authority, repository=repository, task_id=task_id,
                       operation=operation, worker_id=worker_id, now=now)
+        if authority_store is None:
+            return {"schema": "hive.preflight/v1", "allowed": False, "decision": "deny",
+                    "execute_allowed": False, "authority_verified": False,
+                    "checks": [], "reasons": ["persistent authority store required"],
+                    "authorised_preflight": True, "reservation": None}
         authority_verified = True
 
     selected_workers = list(workers)
@@ -46,18 +51,6 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
         result["execute_allowed"] = False
         result["authorised_preflight"] = True
         return result
-    if authority_verified and authority_store is not None:
-        try:
-            authority_store.consume(authority, policy=policy, repository=repository,
-                                    task_id=task_id, operation=operation,
-                                    worker_id=worker_id, now=now)
-        except (AuthorityError, AuthorityStoreError, sqlite3.Error) as exc:
-            result["allowed"] = False
-            result["execute_allowed"] = False
-            result["authority_verified"] = False
-            result["reasons"] = list(result.get("reasons", [])) + ["authority rejected: %s" % exc]
-            result["authorised_preflight"] = True
-            return result
     reservation = None
     if request.get("reserve"):
         if ledger is None:
@@ -79,6 +72,21 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
             result["allowed"] = False
             result["execute_allowed"] = False
             result["reasons"] = list(result.get("reasons", [])) + ["resource reservation denied"]
+    if authority_verified and authority_store is not None:
+        try:
+            authority_store.consume(authority, policy=policy, repository=repository,
+                                    task_id=task_id, operation=operation,
+                                    worker_id=worker_id, now=now)
+        except (AuthorityError, AuthorityStoreError, sqlite3.Error) as exc:
+            if reservation and reservation.get("ok") and reservation.get("id") is not None:
+                try: ledger.release(reservation["id"], now=now)
+                except Exception: pass
+            result["allowed"] = False
+            result["execute_allowed"] = False
+            result["authority_verified"] = False
+            result["reasons"] = list(result.get("reasons", [])) + ["authority rejected: %s" % exc]
+            result["authorised_preflight"] = True
+            return result
     result["reservation"] = reservation
     result["execute_allowed"] = bool(result["allowed"] and authority_verified)
     result["authorised_preflight"] = True
