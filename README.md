@@ -507,6 +507,51 @@ any driver update.
 
 ---
 
+## Cloud resource federation and usage register
+
+Owner directive: track what is used, where, why, and with what evidence across all current and future projects. Hive Mind is the proposed shared coordinator (HM-CLOUD-001–008); preserve local-first operation and provider portability.
+
+**Status as of 2027-01-01:** GitHub hosted CI is verified; other cloud integrations below are candidates unless explicitly evidenced. No new cloud provisioning is implied.
+
+| Provider / resource | Where | Why | Status / evidence |
+| --- | --- | --- | --- |
+| GitHub Actions | Hive Mind | Native OS, browser, emulator and firmware qualification | Verified: [platform run](https://github.com/jayprophit/hive-mind/actions/runs/53139939028), [graph CI](https://github.com/jayprophit/hive-mind/actions/runs/53140090658); PRs remain unmerged |
+| GitHub Codespaces | Portfolio engineering | Interactive development and temporary tooling | Jubilant Fishstick reported in use; current capacity not independently checked |
+| [Supabase](https://supabase.com/pricing) | Hive Mind, Agent-Bridge-Comm, application backends | PostgreSQL, auth, realtime, storage | Candidate |
+| [Cloudflare](https://developers.cloudflare.com/) | Shared APIs and web applications | Edge hosting, storage, queues | Candidate |
+| [Vercel](https://vercel.com/pricing), Netlify, Render, Koyeb, Deno Deploy | Aetherius ONE, MAT, application frontends | Deployment previews and hosting | Candidates; check commercial-use terms |
+| Neon, Turso, Upstash, Firebase, Appwrite, MongoDB Atlas, Convex | Shared backend and application data | Portable database, cache and authentication options | Candidates |
+| Oracle Cloud, Google Cloud, AWS, Azure, IBM Cloud | Hive Mind, Ergynth, Genesis Model | Compute, workers, scientific workloads | Candidates; billing and capacity gates |
+| Hugging Face, Kaggle, Colab, OpenRouter, Groq, Cerebras, GitHub Models, Workers AI | Genesis, Genesis Model, Ergynth, Hive Mind | Model inference, datasets, experiments | Candidates for this federation; permitted workloads only |
+| GitLab CI, CircleCI, Travis CI, Codemagic, BrowserStack, Sauce Labs, StackBlitz, CodeSandbox | Shared qualification and development | Additional OS, browser, mobile and development environments | Candidates; eligibility and quota checks |
+| IPFS, Nostr, libp2p, Syncthing, Tailscale, Headscale, BOINC | Shared federation and 3D+ Blockchain | Distributed communication, storage and compute | Candidates |
+| Golem, Akash, Filecoin, Storj, Arweave | Decentralised resource federation | Marketplace compute and storage | Candidates; disabled if expenditure required |
+
+### Project allocation (proposed)
+
+| Project | Intended resource use |
+| --- | --- |
+| Agent-Bridge / Agent-Bridge-Comm | Authenticated workers and durable communication |
+| Hive Mind / Ergynth | Resource scheduling, qualification and engineering workers |
+| Aetherius ONE / Aetherius OS | Application hosting, inference and synchronisation |
+| Genesis / Genesis Model | Private AI backend, datasets, training and inference |
+| MAT | Scientific data and search |
+| Financial AI System / AI Supply Chain | Data processing, APIs and dashboards |
+| Passive Incomes | Catalogues, storefronts and delivery on commercially permitted plans |
+| 3D+ Blockchain | Distributed test nodes and network simulations |
+
+### Maintenance and acceptance
+
+Maintain one canonical provider/resource registry linked from this README and from each consuming repository. For each resource record a permanent ID, provider, consuming repository/component, purpose, alternatives, owner, region, plan, verified quota and expiry, commercial-use eligibility, billing exposure, data classification, credential reference (never a secret), lifecycle status, last verification date, commit/run evidence and blockers. Update the register whenever a resource is proposed, connected, changed, qualified, suspended or retired. Preserve historical records and feed the semantic knowledge graph.
+
+Statuses: candidate, approved, configured, connected, tested, independently accepted, suspended, retired. Do not label a candidate as deployed or a hosted test as physical-device qualification.
+
+HM-CLOUD-001 provider research; 002 portable adapters; 003 quota and cost protection; 004 shared backend; 005 compute and qualification; 006 full-stack management; 007 decentralised federation; 008 portfolio rollout. These are proposed work packages, not completed features.
+
+Enforce £0 additional expenditure, fail closed on unknown cost or quota, verify current official terms before activation, and obtain owner authorisation for accounts, credentials and consequential provisioning. Never bypass quotas or publish secrets/private data to public networks. Preserve independent acceptance and licensing gates. Vercel Hobby commercial-use restrictions and all other provider terms must be checked before deployment.
+
+---
+
 ## Related repos
 
 Part of the same build:
