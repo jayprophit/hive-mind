@@ -10,7 +10,7 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                          authority_store=None, ledger: ReservationLedger | None = None,
                          memory_bytes=None, cpu_count=None, cloud_entries=(),
                          workers=(), now=None, heartbeat_ttl_seconds=120):
-    """Run resource preflight, verify authority, optionally consume nonce, then reserve."""
+    """Run resource preflight, reserve, then consume single-use authority; compensate on failure."""
     if not isinstance(request, dict):
         raise PreflightError("request must be object")
     if not isinstance(policy, TrustedPolicy):
@@ -46,6 +46,7 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                              cloud_entries=cloud_entries, workers=selected_workers,
                              now=now, heartbeat_ttl_seconds=heartbeat_ttl_seconds)
     result = dict(base)
+    result.setdefault("reservation", None)
     result["authority_verified"] = authority_verified and base["allowed"]
     if not base["allowed"]:
         result["execute_allowed"] = False
@@ -63,7 +64,7 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                                          units=int(request.get("units", 1)),
                                          expires_at=request["reservation_expires_at"],
                                          capacity=int(request.get("capacity", 1)), now=now)
-        except (AuthorityError, KeyError, TypeError, ValueError) as exc:
+        except (AuthorityError, KeyError, TypeError, ValueError, sqlite3.Error) as exc:
             result["allowed"] = False
             result["execute_allowed"] = False
             result["reasons"] = list(result.get("reasons", [])) + ["reservation error: %s" % exc]
@@ -78,16 +79,23 @@ def authorised_preflight(request, inv, *, policy: TrustedPolicy, authority=None,
                                     task_id=task_id, operation=operation,
                                     worker_id=worker_id, now=now)
         except (AuthorityError, AuthorityStoreError, sqlite3.Error) as exc:
-            if reservation and reservation.get("ok") and reservation.get("id") is not None:
-                try: ledger.release(reservation["id"], now=now)
-                except Exception: pass
             result["allowed"] = False
             result["execute_allowed"] = False
             result["authority_verified"] = False
             result["reasons"] = list(result.get("reasons", [])) + ["authority rejected: %s" % exc]
+            result["reservation_released"] = None
+            if reservation and reservation.get("ok") and (reservation.get("reservation_id") or reservation.get("id")) is not None:
+                try:
+                    ledger.release(reservation.get("reservation_id") or reservation.get("id"), now=now)
+                    result["reservation_released"] = True
+                except Exception as cleanup_exc:
+                    result["reservation_released"] = False
+                    result["reasons"] = list(result["reasons"]) + ["reservation cleanup failed: %s" % cleanup_exc]
+            result["reservation"] = reservation
             result["authorised_preflight"] = True
             return result
     result["reservation"] = reservation
+    result["reservation_released"] = False
     result["execute_allowed"] = bool(result["allowed"] and authority_verified)
     result["authorised_preflight"] = True
     return result
