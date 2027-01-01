@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from core.dependency_inventory import inventory, doctor, missing_dependencies, resource_preflight
+from core.dependency_inventory import inventory, doctor, missing_dependencies, resource_preflight, sqlite_capability
 from core.dependency_registry import DependencyError, PROFILES
 
 def inv(**kw):
@@ -16,7 +16,11 @@ class InventoryTests(unittest.TestCase):
             self.assertTrue(doctor(profile, result, min_free_bytes=0)["ok"])
         self.assertTrue(result["tools"]["ipfs-kubo"])
         installed.remove("sqlite3")
-        self.assertFalse(inventory(which=installed.__contains__)["tools"]["sqlite"])
+        self.assertTrue(inventory(which=installed.__contains__, sqlite_probe=lambda: True)["tools"]["sqlite"])
+        self.assertFalse(inventory(which=installed.__contains__, sqlite_probe=lambda: False)["tools"]["sqlite"])
+
+    def test_sqlite_functional_capability(self):
+        self.assertTrue(sqlite_capability())
 
     def test_inventory_injected_environment(self):
         r=inventory(which=lambda n:n in ("git","python"),system=lambda:"TestOS",machine=lambda:"riscv64",disk_usage=lambda p:SimpleNamespace(free=12345,total=99999))
