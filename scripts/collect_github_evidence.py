@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Read-only GitHub Actions evidence collector feeding Hive Mind outbox and ingestion."""
 from __future__ import annotations
-import argparse, json, os, sys, urllib.request
+import argparse, hashlib, json, os, sys, urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from core.evidence_sync import Outbox, IngestionService, make_event
+from core.results_registry import _redact
 CONCLUSION = {"success":"PASS","failure":"FAIL","cancelled":"CANCELLED","skipped":"SKIPPED",
               "timed_out":"ERROR","action_required":"BLOCKED","neutral":"SKIPPED","stale":"INCONCLUSIVE"}
 def fetch(url, token=None):
@@ -29,12 +31,17 @@ def run_event(repo, run):
     return make_event(event_id="gha-obs-%s-%s-%s" % (repo.replace("/","_"), rid, observation),
         project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=ts)
 def error_event(repo, exc, now=None):
+    ts = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    safe = _redact(str(exc))
     payload = dict(repository=repo, outcome="ERROR", expected="GitHub Actions evidence collection",
-        actual="collection failed: %s" % exc, environment={"provider":"github_actions"},
+        actual="collection failed: %s" % safe, environment={"provider":"github_actions"},
         evidence={"error_type":type(exc).__name__}, verification="reported", component_id="github_actions")
-    return make_event(event_id="gha-collect-error-%s-%s" % (repo.replace("/","_"), abs(hash(str(exc)))),
-                      project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=now)
+    digest = hashlib.sha256(("%s|%s|%s|%s" % (repo, type(exc).__name__, safe, ts)).encode()).hexdigest()[:20]
+    return make_event(event_id="gha-collect-error-%s-%s" % (repo.replace("/","_"), digest),
+                      project_id=repo.split("/")[-1].lower(), source="github_actions_api", payload=payload, created_at=ts)
 def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetcher=fetch):
+    if isinstance(max_runs, bool) or not isinstance(max_runs, int) or max_runs < 1 or max_runs > 100:
+        raise ValueError("max_runs must be integer between 1 and 100")
     out = None; ing = None; created = []; errors = []
     try:
         out = Outbox(outbox_path)
@@ -48,7 +55,7 @@ def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetche
                     drained = ing.drain(out, limit=1000)
                     created.extend(drained)
             except Exception as exc:
-                errors.append({"repository": repo, "error": "%s: %s" % (type(exc).__name__, exc)})
+                errors.append({"repository": repo, "error": "%s: %s" % (type(exc).__name__, _redact(str(exc)))})
                 try:
                     out.enqueue(error_event(repo, exc))
                     created.extend(ing.drain(out, limit=1000))
@@ -57,7 +64,7 @@ def collect(repos, registry, ledger, outbox_path, max_runs=2, token=None, fetche
         return {"schema":"hive.github-collector/v1","repos":list(repos),"ingested":created,"errors":errors}
     finally:
         if ing is not None: ing.close()
-        elif out is not None: out.close()
+        if out is not None: out.close()
 def main(argv=None):
     p = argparse.ArgumentParser(); p.add_argument("--repos", nargs="+", required=True)
     p.add_argument("--max-runs", type=int, default=2)
@@ -66,5 +73,5 @@ def main(argv=None):
     p.add_argument("--outbox", default=str(ROOT/"data"/"evidence_outbox.sqlite3"))
     a = p.parse_args(argv)
     result = collect(a.repos, a.registry, a.ledger, a.outbox, a.max_runs, os.environ.get("GITHUB_TOKEN"))
-    print(json.dumps(result, indent=2, sort_keys=True)); return 0
+    print(json.dumps(result, indent=2, sort_keys=True)); return 1 if result["errors"] or any(not x.get("sent") for x in result["ingested"]) else 0
 if __name__ == "__main__": raise SystemExit(main())
