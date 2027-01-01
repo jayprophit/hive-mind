@@ -34,6 +34,7 @@ class DurableNonceAndTrustTests(unittest.TestCase):
                 t.start()
             for t in threads:
                 t.join()
+            self.assertEqual(len(results), len(threads), "every worker must finish")
             self.assertEqual(sum(1 for x in results if x), 1)
             self.assertFalse(trust.DurableNonceStore(db).use("nonce-1", time.time() + 60))
             self.assertTrue(trust.DurableNonceStore(db).use("nonce-2", time.time() + 60))

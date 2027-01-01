@@ -86,6 +86,30 @@ def verify_request(envelope: dict, public_key: str, expected: dict | None = None
                                                      "task_id", "request_digest", "policy_version")}}
 
 
+def _open_store(path):
+    """Retry only transient SQLite setup contention, never a transaction."""
+    deadline = time.monotonic() + 30
+    delay = 0.005
+    while True:
+        con = sqlite3.connect(path, timeout=max(0, deadline - time.monotonic()),
+                              isolation_level=None)
+        try:
+            # Concurrent first opens may return BUSY immediately on WAL setup.
+            con.execute("PRAGMA journal_mode=WAL").fetchone()
+            con.execute("PRAGMA synchronous=FULL")
+            return con
+        except BaseException as exc:
+            con.close()
+            if not isinstance(exc, sqlite3.OperationalError):
+                raise
+            code = getattr(exc, "sqlite_errorcode", 0) & 0xff
+            remaining = deadline - time.monotonic()
+            if code not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED) or remaining <= 0:
+                raise
+            time.sleep(min(delay, remaining))
+            delay = min(delay * 2, 0.1)
+
+
 class DurableNonceStore:
     """Atomic single-use nonce register in SQLite (restart/concurrency safe)."""
 
@@ -99,10 +123,7 @@ class DurableNonceStore:
             con.close()
 
     def _connect(self):
-        con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
-        con.execute("PRAGMA synchronous=FULL")
-        return con
+        return _open_store(self.db_path)
 
     def use(self, nonce: str, expires_at: float) -> bool:
         """Atomically claim a nonce; False if already used. Never reuses expired nonces."""
@@ -149,10 +170,7 @@ class IdempotencyStore:
             con.close()
 
     def _connect(self):
-        con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
-        con.execute("PRAGMA synchronous=FULL")
-        return con
+        return _open_store(self.db_path)
 
     def _row(self, con, op_id):
         return con.execute("SELECT request_digest, status, result, tenant, external_operation_id FROM operations WHERE operation_id=?",

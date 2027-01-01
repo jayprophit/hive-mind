@@ -1,0 +1,63 @@
+name: Hive platform tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Python / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, ubuntu-24.04-arm, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --only-binary=cryptography cryptography
+      - name: Verify actual runner architecture
+        shell: bash
+        run: |
+          python - <<'PY'
+          import platform
+          print(platform.platform(), platform.machine())
+          expected = {"macos-15-intel": ("Darwin","x86_64"), "ubuntu-24.04-arm": ("Linux","aarch64"), "windows-latest": ("Windows","amd64")}
+          assert (platform.system(), platform.machine().lower()) == expected["${{ matrix.os }}"]
+          PY
+      - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s federation/tests -v
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash qualification/platforms/android.sh
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'selenium>=4.20,<5'
+      - run: python3 qualification/platforms/browser.py
+  uno:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db
+        with:
+          version: '1.2.2'
+      - run: sudo apt-get update -qq && sudo apt-get install -y simavr
+      - run: bash qualification/platforms/uno.sh
