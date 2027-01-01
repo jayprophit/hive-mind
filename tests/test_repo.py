@@ -79,8 +79,14 @@ class RepoIntegrityTests(unittest.TestCase):
         for plat in ("windows", "macos", "linux"):
             self.assertTrue((ROOT / "platforms" / plat / "README.md").is_file(), plat)
         wf = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-        for marker in ("ubuntu-latest", "windows-latest", "macos-smoke", "unittest discover", "benchmark_build.py"):
+        for marker in (
+            "ubuntu-latest", "ubuntu-24.04-arm", "windows-latest",
+            "macos-15-intel", "macos-14", "loader.discover",
+            "benchmark_build.py", "QUALIFICATION_SUMMARY",
+        ):
             self.assertIn(marker, wf)
+        self.assertIn("expected_arch: x86_64", wf)
+        self.assertIn("expected_arch: arm64", wf)
 
     def test_knowledge_db_integrity(self):
         con = sqlite3.connect(str(ROOT / "data" / "knowledge.db"))
