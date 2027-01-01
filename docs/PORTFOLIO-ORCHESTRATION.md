@@ -110,3 +110,7 @@ The auditor consumes explicitly supplied record files, counts identical replays 
 ## Hosted CI observations
 
 `reported_ci` records the conclusion retrieved from a hosted workflow at an exact revision, not direct reproduction or native platform coverage. Use its original run identity and evidence reference; do not infer independent acceptance, release readiness, or current-base compatibility. Preserve local merge analysis separately as `static_analysis` and use distinct attempt IDs for blocked and conflicting results. Provisional observations keyed by repository/PR must be reconciled with existing requirement IDs before they contribute to completion accounting. Do not publish private diagnostic logs or credential-bearing material.
+
+## Structural closure and synthetic observations
+
+A `closed` record must contain an accepted review state, approved owner state, an exact result revision, no remaining work and a non-synthetic passing attempt at that result revision. These are consistency checks on reported metadata, not proof that a review or approval occurred, that an attempt was independently reproduced, or that a release is ready. Every audit still reports `qualification_claimed: false`. An attempt labelled `synthetic` is counted in synthetic outcomes even when its parent work record describes real work; real records can retain synthetic fixtures without inflating non-synthetic pass counts. Other modes retain their explicit labels; a reported CI or mocked observation is not native qualification.
