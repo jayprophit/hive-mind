@@ -76,27 +76,22 @@ jobs:
             runner: ubuntu-latest
             expected_os: Linux
             expected_arch: x86_64
-            shell: bash
           - label: linux-arm64
             runner: ubuntu-24.04-arm
             expected_os: Linux
             expected_arch: aarch64
-            shell: bash
           - label: windows-x64
             runner: windows-latest
             expected_os: Windows
             expected_arch: AMD64
-            shell: bash
           - label: macos-intel-x64
             runner: macos-15-intel
             expected_os: Darwin
             expected_arch: x86_64
-            shell: bash
           - label: macos-apple-silicon-arm64
             runner: macos-14
             expected_os: Darwin
             expected_arch: arm64
-            shell: bash
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -106,7 +101,7 @@ jobs:
           python-version: '3.13'
 
       - name: Verify runner OS and CPU architecture
-        shell: ${{ matrix.shell }}
+        shell: bash
         env:
           EXPECTED_OS: ${{ matrix.expected_os }}
           EXPECTED_ARCH: ${{ matrix.expected_arch }}
@@ -123,13 +118,13 @@ jobs:
           PY
 
       - name: Install established crypto provider and compile
-        shell: ${{ matrix.shell }}
+        shell: bash
         run: |
           python -m pip install cryptography
           python -m compileall -q scripts hive_app tests
 
       - name: Run full repository and federation regression suites
-        shell: ${{ matrix.shell }}
+        shell: bash
         run: |
           python - <<'PY'
           import sys
@@ -147,11 +142,11 @@ jobs:
           PY
 
       - name: Bootstrap dry run (per-OS path resolution)
-        shell: ${{ matrix.shell }}
+        shell: bash
         run: python scripts/bootstrap.py
 
       - name: Bootstrap apply with an isolated temp HOME
-        shell: ${{ matrix.shell }}
+        shell: bash
         run: |
           set -e
           export HOME="$RUNNER_TEMP/hive-home" USERPROFILE="$RUNNER_TEMP/hive-home"
@@ -168,7 +163,7 @@ jobs:
           PY
 
       - name: Doctor JSON smoke (reports the OS; missing tools are expected on CI)
-        shell: ${{ matrix.shell }}
+        shell: bash
         run: |
           set -e
           python scripts/doctor.py --json > doctor.json || true
