@@ -154,6 +154,49 @@ class AuthorityLifecycleTests(unittest.TestCase):
         self.assertEqual(results.count("ok"), 1)
         self.assertEqual(results.count("rejected"), 1)
 
+    def test_missing_persistent_store_is_structured_denial(self):
+        a = self._auth()
+        req = {"profile": "core", "repository": "jayprophit/hive-mind", "task_id": "T1",
+               "operation": "build", "worker_id": "fishstick", "require_worker": False,
+               "required_capabilities": [], "require_authorisation": True}
+        r = authorised_preflight(req, dict(INV), policy=self.policy, authority=a, now=20)
+        self.assertFalse(r["allowed"]); self.assertFalse(r["execute_allowed"])
+        self.assertIn("persistent authority store required", " ".join(r["reasons"]))
+
+    def test_reservation_compensated_when_authority_consumption_replays(self):
+        from core.authority_policy import ReservationLedger
+        a = self._auth()
+        self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind",
+                           task_id="T1", operation="build", worker_id="fishstick", now=20)
+        ledger = ReservationLedger(str(Path(self.td.name) / "res-comp.sqlite3"))
+        req = {"profile": "core", "repository": "jayprophit/hive-mind", "task_id": "T1",
+               "operation": "build", "worker_id": "fishstick", "require_worker": False,
+               "required_capabilities": [], "require_authorisation": True,
+               "reserve": True, "resource_key": "cpu", "capacity": 1,
+               "reservation_expires_at": 300}
+        r = authorised_preflight(req, dict(INV), policy=self.policy, authority=a,
+                                 authority_store=self.store, ledger=ledger, now=21)
+        self.assertFalse(r["allowed"]); self.assertFalse(r["execute_allowed"])
+        self.assertTrue(r["reservation_released"])
+        self.assertEqual(ledger.active("cpu", now=21), [])
+
+    def test_reservation_cleanup_failure_is_surfaced(self):
+        class BrokenLedger:
+            def reserve(self, *a, **k): return {"ok": True, "reservation_id": "res-7"}
+            def release(self, *a, **k): raise sqlite3.OperationalError("release locked")
+        a = self._auth()
+        self.store.consume(a, policy=self.policy, repository="jayprophit/hive-mind",
+                           task_id="T1", operation="build", worker_id="fishstick", now=20)
+        req = {"profile": "core", "repository": "jayprophit/hive-mind", "task_id": "T1",
+               "operation": "build", "worker_id": "fishstick", "require_worker": False,
+               "required_capabilities": [], "require_authorisation": True,
+               "reserve": True, "resource_key": "cpu", "capacity": 1,
+               "reservation_expires_at": 300}
+        r = authorised_preflight(req, dict(INV), policy=self.policy, authority=a,
+                                 authority_store=self.store, ledger=BrokenLedger(), now=21)
+        self.assertFalse(r["allowed"]); self.assertFalse(r["reservation_released"])
+        self.assertIn("reservation cleanup failed", " ".join(r["reasons"]))
+
     def test_init_failure_does_not_leak_connection(self):
         bad = "/nonexistent-directory-xyz/authority.sqlite3"
         with self.assertRaises(sqlite3.Error):
