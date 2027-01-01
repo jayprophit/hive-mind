@@ -14,17 +14,37 @@ EXECUTABLES = {
 }
 
 
+def sqlite_capability():
+    """Probe embedded SQLite with transaction and reopen persistence."""
+    try:
+        import sqlite3, tempfile
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "probe.sqlite3")
+            con = sqlite3.connect(path)
+            try:
+                con.execute("BEGIN")
+                con.execute("CREATE TABLE probe(id INTEGER PRIMARY KEY, value TEXT NOT NULL)")
+                con.execute("INSERT INTO probe(value) VALUES(?)", ("ok",))
+                con.commit()
+            finally:
+                con.close()
+            con = sqlite3.connect(path)
+            try:
+                row = con.execute("SELECT value FROM probe WHERE id=1").fetchone()
+                return row == ("ok",) and con.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+            finally:
+                con.close()
+    except Exception:
+        return False
+
+
 def inventory(which=shutil.which, system=platform.system, machine=platform.machine,
-              disk_usage=shutil.disk_usage, path="."):
+              disk_usage=shutil.disk_usage, path=".", sqlite_probe=sqlite_capability):
     def _present(name):
         if any(which(exe) for exe in EXECUTABLES.get(name, (name,))):
             return True
         if name == "sqlite":
-            try:
-                import sqlite3  # stdlib embedded SQLite is present without CLI binary
-                return True
-            except ImportError:
-                return False
+            return bool(sqlite_probe())
         return False
     tools = {name: _present(name) for name in sorted(SOFTWARE)}
     usage = disk_usage(path)
