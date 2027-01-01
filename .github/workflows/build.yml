@@ -21,6 +21,21 @@ jobs:
           python-version: '3.13'
       - name: Install established crypto provider (hosted qualification only)
         run: python -m pip install cryptography
+      - name: Install portfolio audit qualification dependency
+        run: python -m pip install "jsonschema==4.26.0"
+      - name: Require portfolio audit tests without skips
+        run: |
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("tests", pattern="test_portfolio_record_audit.py")
+          expected = suite.countTestCases()
+          if expected < 13:
+              raise SystemExit(f"portfolio audit gate: expected at least 13 tests; discovered {expected}")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.testsRun != expected or result.skipped:
+              raise SystemExit("portfolio audit gate: failed, incomplete or skipped tests")
+          print(f"portfolio audit gate: {result.testsRun}/{expected} passed, zero skipped")
+          PY
       - name: Check Python scripts compile
         run: python -m compileall -q scripts hive_app tests
       - name: Run repository and federation tests
