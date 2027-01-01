@@ -17,7 +17,7 @@ if [[ ${GITHUB_ACTIONS:-} == true && ! -w /dev/kvm ]]; then
 fi
 test -w /dev/kvm
 image='system-images;android-35;default;x86_64'
-sdkmanager --install 'platform-tools' 'emulator' "$image" </dev/null
+sdkmanager --install 'platform-tools' 'emulator' 'platforms;android-35' 'build-tools;35.0.0' "$image" </dev/null
 echo no | avdmanager create avd -n hive35 -k "$image"
 emulator -avd hive35 -port 5580 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect >"$tmp/emulator.log" 2>&1 &
 emu=$!
@@ -35,17 +35,10 @@ server=$!
 curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:18787/api/health
 kill -0 "$server"
 "${device[@]}" reverse tcp:18787 tcp:18787
-for route in health research; do
-  "${device[@]}" exec-out "printf 'GET /api/$route HTTP/1.0\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' | toybox nc -w 15 127.0.0.1 18787" >"$tmp/$route"
-done
-python3 - "$tmp" <<'PY'
-import json, sys
-from pathlib import Path
-def read(name):
-    headers, body = (Path(sys.argv[1])/name).read_bytes().split(b"\r\n\r\n", 1)
-    assert headers.split()[1] == b"200", headers[:80]
-    return json.loads(body)
-assert read("health")["service"] == "hive-mind"
-assert read("research")["proposals"]
-print("Android guest reached health and research through adb reverse")
-PY
+jar="$sdk/platforms/android-35/android.jar"
+javac --release 8 -cp "$jar" -d "$tmp" qualification/platforms/HiveProbe.java
+"$sdk/build-tools/35.0.0/d8" --lib "$jar" --min-api 35 --output "$tmp/probe.jar" "$tmp/HiveProbe.class"
+"${device[@]}" push "$tmp/probe.jar" /data/local/tmp/hive-probe.jar
+"${device[@]}" shell chmod 444 /data/local/tmp/hive-probe.jar
+"${device[@]}" shell 'CLASSPATH=/data/local/tmp/hive-probe.jar app_process /system/bin HiveProbe' | tee "$tmp/result"
+grep -q HIVE_ANDROID_PASS "$tmp/result"

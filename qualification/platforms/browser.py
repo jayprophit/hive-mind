@@ -7,11 +7,12 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from hive_app.server import make_server
+from http.server import ThreadingHTTPServer
+from chromebook import DeviceCheck
 
 options = webdriver.ChromeOptions()
 options.add_argument("--headless=new")
-with make_server(port=0) as server, webdriver.Chrome(options=options) as driver:
+with ThreadingHTTPServer(("127.0.0.1", 0), DeviceCheck) as server, webdriver.Chrome(options=options) as driver:
     Thread(target=server.serve_forever, daemon=True).start()
     try:
         print(driver.capabilities["browserVersion"], driver.capabilities["platformName"])
@@ -23,5 +24,9 @@ with make_server(port=0) as server, webdriver.Chrome(options=options) as driver:
             wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, "#research-proposals li"))
             assert driver.find_element(By.TAG_NAME, "h1").text == "Hive Mind"
             print("Dashboard and proposals loaded", driver.get_window_size())
+        driver.get(f"http://127.0.0.1:{server.server_port}/device-check")
+        wait.until(lambda d: d.find_element(By.ID, "result").text ==
+                   "Dashboard passed, ChromeOS unconfirmed")
+        print("Device harness renders and refuses a ChromeOS claim on Linux")
     finally:
         server.shutdown()
