@@ -18,6 +18,9 @@ class InventoryTests(unittest.TestCase):
         installed.remove("sqlite3")
         self.assertTrue(inventory(which=installed.__contains__, sqlite_probe=lambda: True)["tools"]["sqlite"])
         self.assertFalse(inventory(which=installed.__contains__, sqlite_probe=lambda: False)["tools"]["sqlite"])
+        # A standalone sqlite3 executable alone must not satisfy embedded SQLite consumers.
+        with_cli = {"sqlite3"}
+        self.assertFalse(inventory(which=with_cli.__contains__, sqlite_probe=lambda: False)["tools"]["sqlite"])
 
     def test_sqlite_functional_capability(self):
         self.assertTrue(sqlite_capability())
