@@ -1,4 +1,4 @@
-import sqlite3, tempfile, unittest
+import json, sqlite3, tempfile, unittest
 from pathlib import Path
 from core.evidence_sync import Outbox, IngestionService, make_event, EvidenceSyncError, validate_event
 
@@ -47,6 +47,39 @@ class EvidenceSyncTests(unittest.TestCase):
         e["payload"]["outcome"] = "PASS"
         r = self.ing.ingest(e)
         self.assertFalse(r["duplicate"]); self.assertEqual(self.ing.status("EVT-BAD")["status"], "received")
+
+    def test_duplicate_event_with_different_payload_rejected(self):
+        e = self.event(); self.outbox.enqueue(e)
+        changed = self.event(actual="different")
+        with self.assertRaises(EvidenceSyncError): self.outbox.enqueue(changed)
+
+    def test_outbox_redacts_secrets_before_storage(self):
+        e = self.event(environment={"api_key": "secret123", "os": "Linux"}, evidence={"log": "Bearer abcdef123456"})
+        self.outbox.enqueue(e)
+        stored = self.outbox.pending()[0]
+        raw = json.dumps(stored)
+        self.assertNotIn("secret123", raw); self.assertNotIn("abcdef123456", raw)
+
+    def test_project_mismatch_rejected(self):
+        e = self.event("EVT-M", "agent-bridge", project_id="ergynth")
+        with self.assertRaises(EvidenceSyncError): validate_event(e)
+
+    def test_mark_failed_redacts_error_and_preserves_history(self):
+        e = self.event(); self.outbox.enqueue(e)
+        self.outbox.mark_failed("EVT-1", "token=supersecret failed")
+        st = self.outbox.status("EVT-1")
+        self.assertEqual(st["status"], "failed"); self.assertNotIn("supersecret", st["last_error"])
+        self.assertEqual(len(self.outbox.history("EVT-1")), 1)
+        self.assertFalse(self.outbox.mark_sent("EVT-1")["ok"])
+
+    def test_interrupted_ingestion_reuses_deterministic_result(self):
+        e = self.event("EVT-INT")
+        r1 = self.ing.ingest(e)
+        # Simulate ledger loss after result write, then retry same event.
+        self.ing._db.execute("DELETE FROM sync_ledger WHERE event_id='EVT-INT'")
+        r2 = self.ing.ingest(e)
+        self.assertEqual(r1["result_id"], r2["result_id"])
+        self.assertEqual(len(self.ing.registry.query(limit=None)), 1)
 
     def test_drain_marks_sent_and_failed(self):
         self.outbox.enqueue(self.event("EVT-OK"))
