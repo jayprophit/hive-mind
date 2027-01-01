@@ -1,3 +1,4 @@
+import json
 import unittest
 from core.provenance_lineage import ProvenanceRegistry, LineageError
 
@@ -61,6 +62,55 @@ class ProvenanceTests(unittest.TestCase):
         r._records["PRV-001"]["commit"] = "tampered"
         with self.assertRaises(LineageError):
             r.verify_chain()
+
+    def test_saved_records_round_trip_with_failed_attempt(self):
+        original = ProvenanceRegistry([rec(status="failed"), rec(id="PRV-002")])
+        saved = original.serialise()
+        restored = ProvenanceRegistry(json.loads(saved)["records"])
+        self.assertEqual(restored.serialise(), saved)
+        self.assertEqual(restored.verify_chain(), original.verify_chain())
+        self.assertEqual(restored.get("PRV-001")["status"], "failed")
+
+    def test_import_checks_fields_before_append(self):
+        registry = ProvenanceRegistry([rec()])
+        saved = registry.get("PRV-001")
+        for field in ("commit", "digest", "previous_digest"):
+            with self.subTest(field=field), self.assertRaises(LineageError):
+                ProvenanceRegistry([dict(saved, **{field: "changed"})])
+        for field in ("digest", "previous_digest"):
+            with self.assertRaises(LineageError):
+                ProvenanceRegistry([{k: v for k, v in saved.items() if k != field}])
+
+    def test_nested_metadata_is_isolated(self):
+        source = rec(metadata={"attempts": [1]})
+        registry = ProvenanceRegistry([source])
+        for obj in (source, registry.get("PRV-001"), registry.lineage_for("REQ-001")[0]):
+            obj["metadata"]["attempts"].append(2)
+        self.assertEqual(registry.get("PRV-001")["metadata"]["attempts"], [1])
+        registry.verify_chain()
+
+    def test_pinned_head_detects_truncation(self):
+        registry = ProvenanceRegistry([rec(), rec(id="PRV-002")])
+        head = registry.verify_chain()["head"]
+        prefix = ProvenanceRegistry([registry.get("PRV-001")])
+        with self.assertRaises(LineageError):
+            prefix.verify_chain(expected_head=head)
+
+    def test_corrupt_index_or_digest_fails_closed(self):
+        for field in ("digest", "id"):
+            registry = ProvenanceRegistry([rec()])
+            registry._records["PRV-001"][field] = "changed"
+            with self.assertRaises(LineageError):
+                registry.serialise()
+        registry._records.clear()
+        with self.assertRaises(LineageError):
+            registry.verify_chain()
+
+    def test_blank_claims_rejected(self):
+        for change in (dict(commit=" "), dict(evidence_digest="  "),
+                       dict(status="independently_accepted", acceptor="  ")):
+            with self.assertRaises(LineageError):
+                ProvenanceRegistry([rec(**change)])
 
 
 if __name__ == "__main__":
