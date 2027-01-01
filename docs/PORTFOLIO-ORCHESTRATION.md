@@ -94,3 +94,15 @@ For Genesis, this history can provide retrieval context, reproducible evaluation
 Primary sequence: Agent-Bridge and Agent-Bridge-Comm, Hive Mind, Aetherius ONE, Ergynth, Genesis. Work on other active repositories when dependency work is needed; preserve separate evidence and ownership. Use isolated feature branches and worktrees, reviewed changes, and explicit release approval. Never treat the shared Codespace as authorization to use unrelated repos, services or credentials. No additional paid resources; confirm remaining allowance before any billable operation. Preserve existing work, licences, independent acceptance and genuine security gates, and keep heavy builds within the shared resource capacity.
 
 Cross-platform qualification must distinguish native tests, emulated tests, cross-compilation, mocks and unsupported targets. No single Linux Codespace demonstrates every OS or device.
+
+## Read-only record audit pilot
+
+Run with Python and the optional `jsonschema` validation package available:
+
+```sh
+python3 -c "import jsonschema"
+python3 -m unittest discover -s tests -p test_portfolio_record_audit.py -v
+python3 scripts/portfolio_record_audit.py docs/PORTFOLIO-WORK-RECORD.example.json docs/PORTFOLIO-WORK-RECORD.example.json
+```
+
+The auditor consumes explicitly supplied record files, counts identical replays once, refuses conflicting snapshots and different IDs for the same repository/requirement/scope, validates retry links, and retains every outcome. Synthetic and non-synthetic outcomes are reported separately; structural validation does not prove evidence or acceptance. No record is modified. The optional dependency is not required for the existing stdlib runtime; skipped tests do not qualify the pilot. Live persistence and dashboard/communication projections remain separate integration work.
