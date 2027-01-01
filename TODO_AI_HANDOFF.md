@@ -4,6 +4,9 @@
 - Intended permanent portfolio coordinator; Projects Pi chat is the interim owner-facing coordinator. Preserve shared communication integrations. See [portfolio orchestration](docs/PORTFOLIO-ORCHESTRATION.md).
 
 ## Next
+- [ ] Map stable work IDs and portable records to existing TaskBoard, MemoryStore, governance and communication evidence. Review duplicates before adding work; keep every pass, failure, retry and blocker.
+- [ ] Reconcile Obsidian, Graphify, TODOs, dashboard/Grafana, GitHub and authorised mail handoff views against the same canonical records; qualify freshness, evidence and model-independent resume.
+- [ ] Prepare reviewed retrieval/evaluation inputs for Genesis using provenance and data-governance gates; training or fine-tuning is a separate authorised workstream.
 - [ ] Qualify the owner-reviewed Projects Pi ↔ Hive Mind status handoff using existing governance and communication interfaces, without live job dispatch. Keep Projects Pi as interim coordinator until independent review.
 - [ ] Move unique hive-mind content (Obsidian vault notes, Grafana/local stack docs, SQLite knowledge DB schema) into Genesis-Model communication bridge/knowledge modules with provenance.
 - [ ] Dedupe with Genesis-Model memory/communication modules; do not duplicate.
