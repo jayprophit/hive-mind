@@ -1,20 +1,28 @@
-"""Unified read-only resource preflight for Hive Mind install/cloud/worker tasks."""
+"""Fail-closed unified resource preflight (HM-INSTALL, HM-CLOUD, workers)."""
 from __future__ import annotations
-
-import os
-import shutil
-
+import math, os, shutil
 from .cloud_resources import CloudRegistryError, CloudResourceRegistry
 from .dependency_inventory import doctor
 from .dependency_registry import DependencyError
 
 SUPPORTED_OS = {"Linux", "Darwin", "Windows"}
 SUPPORTED_ARCH = {"x86_64", "amd64", "AMD64", "arm64", "aarch64"}
-USABLE_CLOUD_STATES = {"configured", "connected", "tested", "independently_accepted"}
+USABLE_CLOUD = {"configured", "connected", "tested", "independently_accepted"}
+AUTHORITIES = {"owner", "delegated-owner"}
 
 
 class PreflightError(ValueError):
     pass
+
+
+def _nonneg_number(value, name, integer=False):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise PreflightError("%s must be numeric" % name)
+    if integer and not isinstance(value, int):
+        raise PreflightError("%s must be integer" % name)
+    if not math.isfinite(value) or value < 0:
+        raise PreflightError("%s must be finite and non-negative" % name)
+    return value
 
 
 def _check(checks, name, ok, reason=""):
@@ -31,8 +39,7 @@ def available_memory_bytes(meminfo_path="/proc/meminfo"):
     except (OSError, ValueError, IndexError):
         pass
     try:
-        pages = os.sysconf("SC_AVPHYS_PAGES")
-        size = os.sysconf("SC_PAGE_SIZE")
+        pages, size = os.sysconf("SC_AVPHYS_PAGES"), os.sysconf("SC_PAGE_SIZE")
         if pages > 0 and size > 0:
             return int(pages * size)
     except (ValueError, OSError, AttributeError):
@@ -46,26 +53,43 @@ def host_resources(path="."):
             "available_storage_bytes": usage.free, "total_storage_bytes": usage.total}
 
 
+def _verified_authority(request):
+    proof = request.get("authorisation")
+    return (isinstance(proof, dict) and proof.get("verified") is True
+            and proof.get("authority") in AUTHORITIES
+            and isinstance(proof.get("evidence"), str) and bool(proof["evidence"].strip()))
+
+
 def unified_preflight(request, inv, *, memory_bytes=None, cpu_count=None,
-                      cloud_entries=(), workers=()):
-    """Return a fail-closed preflight decision. Performs no installation or dispatch."""
+                      cloud_entries=(), workers=(), now=None,
+                      heartbeat_ttl_seconds=120):
     if not isinstance(request, dict):
         raise PreflightError("request must be object")
     profile = request.get("profile", "core")
     checks = []
-    min_storage = int(request.get("min_storage_bytes", 512 * 1024 * 1024))
-    min_memory = int(request.get("min_memory_bytes", 0))
-    min_cpu = int(request.get("min_cpu_count", 0))
-    authorised = bool(request.get("authorised", False))
-    require_auth = bool(request.get("require_authorisation", False))
-    require_worker = bool(request.get("require_worker", False))
-    estimated_cost = float(request.get("estimated_cost_gbp", 0.0))
-    max_cost = float(request.get("max_cost_gbp", 0.0))
+    min_storage = int(_nonneg_number(request.get("min_storage_bytes", 512 * 1024 * 1024), "min_storage_bytes", True))
+    min_memory = int(_nonneg_number(request.get("min_memory_bytes", 0), "min_memory_bytes", True))
+    min_cpu = int(_nonneg_number(request.get("min_cpu_count", 0), "min_cpu_count", True))
+    estimated_cost = float(_nonneg_number(request.get("estimated_cost_gbp", 0.0), "estimated_cost_gbp"))
+    max_cost = float(_nonneg_number(request.get("max_cost_gbp", 0.0), "max_cost_gbp"))
+    require_worker = request.get("require_worker", False)
+    require_auth = request.get("require_authorisation", False)
+    if not isinstance(require_worker, bool) or not isinstance(require_auth, bool):
+        raise PreflightError("authorisation/worker flags must be booleans")
+    if request.get("authorised") is not None and not isinstance(request.get("authorised"), bool):
+        raise PreflightError("authorised must be boolean")
+    ttl = float(_nonneg_number(heartbeat_ttl_seconds, "heartbeat_ttl_seconds"))
 
-    _check(checks, "operating_system", inv.get("os") in SUPPORTED_OS,
-           "unsupported operating system: %s" % inv.get("os"))
+    _check(checks, "operating_system", inv.get("os") in SUPPORTED_OS, "unsupported OS: %s" % inv.get("os"))
     _check(checks, "architecture", inv.get("architecture") in SUPPORTED_ARCH,
-           "unsupported CPU architecture: %s" % inv.get("architecture"))
+           "unsupported architecture: %s" % inv.get("architecture"))
+    required_os = request.get("required_os", [])
+    required_arch = request.get("required_arch", [])
+    if not isinstance(required_os, list) or not isinstance(required_arch, list):
+        raise PreflightError("required_os/required_arch must be lists")
+    _check(checks, "required_os", not required_os or inv.get("os") in required_os, "task OS requirement not met")
+    _check(checks, "required_arch", not required_arch or inv.get("architecture") in required_arch,
+           "task architecture requirement not met")
 
     try:
         dep = doctor(profile, inv, min_free_bytes=0)
@@ -76,51 +100,63 @@ def unified_preflight(request, inv, *, memory_bytes=None, cpu_count=None,
     _check(checks, "dependencies", ok, reason)
 
     storage = inv.get("available_storage_bytes")
-    _check(checks, "storage", isinstance(storage, (int, float)) and storage >= min_storage,
-           "storage unknown or below reserve (%s < %s)" % (storage, min_storage))
-
-    if min_memory > 0:
-        _check(checks, "memory", isinstance(memory_bytes, int) and memory_bytes >= min_memory,
-               "memory unknown or below requirement (%s < %s)" % (memory_bytes, min_memory))
-    else:
-        _check(checks, "memory", True)
-
-    if min_cpu > 0:
-        _check(checks, "cpu", isinstance(cpu_count, int) and cpu_count >= min_cpu,
-               "CPU count unknown or below requirement (%s < %s)" % (cpu_count, min_cpu))
-    else:
-        _check(checks, "cpu", True)
+    _check(checks, "storage", isinstance(storage, (int, float)) and not isinstance(storage, bool)
+           and storage >= min_storage, "storage unknown or below reserve")
+    _check(checks, "memory", min_memory == 0 or (isinstance(memory_bytes, int) and memory_bytes >= min_memory),
+           "memory unknown or below requirement")
+    _check(checks, "cpu", min_cpu == 0 or (isinstance(cpu_count, int) and cpu_count >= min_cpu),
+           "CPU count unknown or below requirement")
 
     cloud_ok, cloud_reason = True, ""
     try:
-        reg = CloudResourceRegistry(cloud_entries)
         if cloud_entries:
-            reg.validate()
+            CloudResourceRegistry(cloud_entries).validate()
+            usable = 0
             for entry in cloud_entries:
-                if entry.get("expenditure_class") != "permanent_free" and not authorised:
-                    cloud_ok, cloud_reason = False, "non-free cloud resource lacks owner authorisation"
+                if entry.get("status") not in USABLE_CLOUD:
+                    cloud_ok, cloud_reason = False, "cloud resource lifecycle not usable: %s" % entry.get("status")
                     break
+                if entry.get("expenditure_class") != "permanent_free":
+                    cloud_ok, cloud_reason = False, "non-free cloud resource requires separate owner policy"
+                    break
+                usable += 1
+            if cloud_ok and profile == "cloud" and usable == 0:
+                cloud_ok, cloud_reason = False, "no usable cloud resource"
         elif profile == "cloud":
-            cloud_ok, cloud_reason = False, "cloud profile requires a validated cloud registry entry"
+            cloud_ok, cloud_reason = False, "cloud profile requires validated cloud registry evidence"
     except (CloudRegistryError, TypeError, ValueError) as exc:
         cloud_ok, cloud_reason = False, "invalid cloud registry: %s" % exc
     _check(checks, "cloud_resources", cloud_ok, cloud_reason)
 
+    verified_auth = _verified_authority(request)
     if require_worker:
-        active = [w for w in workers if isinstance(w, dict) and w.get("status") == "active"
-                  and w.get("authenticated") is True]
-        _check(checks, "worker_availability", bool(active), "no authenticated active worker available")
+        caps = request.get("required_capabilities", [])
+        if not isinstance(caps, list) or not all(isinstance(c, str) and c for c in caps):
+            raise PreflightError("required_capabilities must be list of strings")
+        now_value = __import__("time").time() if now is None else float(now)
+        matched = []
+        for w in workers:
+            if not isinstance(w, dict) or w.get("status") != "active" or w.get("authenticated") is not True:
+                continue
+            hb = w.get("heartbeat_at")
+            if not isinstance(hb, (int, float)) or isinstance(hb, bool) or now_value - hb > ttl or hb > now_value + 5:
+                continue
+            wc = w.get("capabilities", [])
+            if not isinstance(wc, list) or any(c not in wc for c in caps):
+                continue
+            matched.append(w.get("worker_id"))
+        _check(checks, "worker_availability", bool(matched),
+               "no fresh authenticated capability-matched worker")
     else:
         _check(checks, "worker_availability", True)
 
-    _check(checks, "authorisation", authorised or not require_auth,
-           "owner authorisation required for execution")
-    _check(checks, "expenditure", estimated_cost <= max_cost and (estimated_cost <= 0.0 or authorised),
-           "estimated cost exceeds authorised limit or requires owner authorisation")
-
+    _check(checks, "authorisation", verified_auth if require_auth else True,
+           "independently verified owner authority required")
+    policy_ok = estimated_cost <= max_cost and (estimated_cost == 0.0 or (max_cost > 0 and verified_auth))
+    _check(checks, "expenditure", policy_ok, "expenditure exceeds policy or lacks verified authority")
     reasons = [c["reason"] for c in checks if not c["ok"]]
     allowed = not reasons
     return {"schema": "hive.preflight/v1", "allowed": allowed,
             "decision": "allow" if allowed else "deny", "profile": profile,
-            "execute_allowed": bool(allowed and authorised),
-            "checks": checks, "reasons": reasons}
+            "execute_allowed": bool(allowed and verified_auth),
+            "authority_verified": verified_auth, "checks": checks, "reasons": reasons}
