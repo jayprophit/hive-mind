@@ -9,3 +9,7 @@
 - Existing Graphify output preserved; tool unavailable in local scratch environment.
 
 Use the linked source and reviewed evidence records; preserve failed attempts, source uncertainty, and owner decisions. Hosted qualification remains pending at publication.
+
+## Hosted result at exact implementation revision
+
+[verify-repo run 53137426631](https://github.com/jayprophit/hive-mind/actions/runs/53137426631) completed successfully for `70e01d34d74b9d1634d3104bbbad27e9b71834ab`. Job 164547351021 logs show all 8 new reference-only regression tests passed within 158 repository tests (OK), 4 federation tests (OK), and committed JSON parse passed. Ubuntu and Windows smoke passed; macOS opt-in skipped. The base branch advanced during publication to a985f3e09db8cb52ee7b5c31e45e5324531ba71c (CI workflow change only); PR remained mergeable when observed. No independent acceptance, live execution or protected merge claimed. This note-only follow-up records the tested revision, not qualification of the follow-up itself.
