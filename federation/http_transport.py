@@ -34,15 +34,18 @@ class NodeHTTPServer:
                 if self.path not in ("/task", "/local"): return self._send(404, {"error": "not_found"})
                 try:
                     n = int(self.headers.get("Content-Length", "0") or 0)
+                    if n < 0 or n > 1000000:
+                        return self._send(413, {"error": "invalid_length"})
                     body = json.loads(self.rfile.read(n).decode() or "{}")
                     if self.path == "/local":
                         if body.get("trust_token") not in owner.trusted_tokens:
                             return self._send(403, {"error": "permission_denied"})
-                        return self._send(200, owner.node.local_submit(body["task_id"], body["capability"], body.get("payload")))
+                        return self._send(200, owner.node.local_submit(body["task_id"], body["capability"], body.get("payload"), caller_token=body.get("trust_token")))
                     return self._send(200, owner.node.execute_remote(body, owner.trusted_tokens))
                 except Exception as exc:
                     code = getattr(exc, "code", "error")
-                    status = 403 if code in ("permission_denied", "wrong_target") else 400
+                    status = (403 if code in ("permission_denied", "wrong_target") else
+                              409 if code in ("idempotency_conflict", "reconciliation_required") else 400)
                     self._send(status, {"error": code, "message": str(exc)[:200]})
         self.httpd = ThreadingHTTPServer((host, port), Handler)
         self.port = self.httpd.server_address[1]

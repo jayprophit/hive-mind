@@ -56,17 +56,22 @@ def main():
         checks["cross_project_delegation"] = r1.get("status") == "completed" and r1.get("output") == "FEDERATED" and r1.get("project_id") == "Aetherius_One"
         details["cross_1"] = r1
         # Duplicate task from a fresh client is suppressed and not re-executed by B.
-        client2 = FederationNode("node-client-2", "Aetherius_One", ["federation.control"], transport=tr)
+        client2 = FederationNode("node-client", "HiveMind", ["federation.control"], transport=tr)
         client2.register_peer(desc_b, endb, "token-b")
-        rdup = client2.delegate("node-b", "cross-1", "echo.upper", {"text": "should-not-run"})
+        rdup = client2.delegate("node-b", "cross-1", "echo.upper", {"text": "federated"})
         checks["duplicate_prevention"] = rdup.get("status") == "completed" and rdup.get("output") == "FEDERATED" and rdup.get("duplicate_suppressed") is True
+        # An authenticated but different source/payload is a conflict, never a cached result.
+        st_conflict, conflict = post_direct(endb, "/task", {"protocol_version":"aetherius.federation/v1", "task_id": "cross-1", "capability": "echo.upper",
+            "payload": {"text": "should-not-run"}, "source_node": "other", "source_project": "Aetherius_One",
+            "trust_token": "token-b"})
+        checks["conflicting_replay_refused"] = st_conflict == 409 and conflict.get("error") == "idempotency_conflict"
         # Permission refusal direct to node B with wrong token.
         st_bad, bad = post_direct(endb, "/task", {"task_id": "bad-1", "capability": "echo.upper", "payload": {"text": "x"}, "trust_token": "wrong-token"})
         checks["permission_refusal"] = st_bad == 403 and bad.get("error") == "permission_denied"
         # Disconnect/kill node B, observe failure, restart from same state, reconnect and complete.
         pb.terminate(); pb.wait(timeout=5)
         rdown = client.delegate("node-b", "cross-down", "echo.upper", {"text": "down"})
-        checks["peer_failure_isolated"] = rdown.get("status") == "failed" and rdown.get("error", {}).get("code") == "peer_unreachable"
+        checks["peer_failure_isolated"] = rdown.get("status") == "reconciliation_required" and rdown.get("error", {}).get("code") == "peer_unreachable"
         checks["peer_marked_offline"] = client.peers["node-b"]["online"] is False
         pb2, portb2, endb2 = start_node("node-b", "Aetherius_One", "token-b", td / "b.json")
         desc_b2 = tr.get(endb2, "/discover")
