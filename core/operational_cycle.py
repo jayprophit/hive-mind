@@ -46,7 +46,7 @@ def record_verified_publication(registry, *, project_id, repository, component_i
     return persist("PASS", "supplied bytes match")
 
 def operational_summary(registry, *, project_id=None, lesson_id=None):
-    rows = registry.query(limit=None)
+    rows = registry.query(limit=None, reconciled=True)
     if project_id:
         try: canonical = canonical_project(project_id)
         except PortfolioIdentityError as exc: raise ResultsRegistryError(str(exc)) from exc

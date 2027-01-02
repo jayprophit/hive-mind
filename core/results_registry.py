@@ -7,7 +7,7 @@ OUTCOMES = {"PASS", "FAIL", "PARTIAL", "BLOCKED", "SKIPPED", "ERROR", "REGRESSIO
             "INCONCLUSIVE", "CANCELLED", "PENDING", "FLAKY", "NOT_TESTED"}
 VERIFICATION = ("unknown", "reported", "locally_verified", "remotely_verified", "independently_accepted")
 _VRANK = {v: i for i, v in enumerate(VERIFICATION)}
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 _SECRET_KEY = re.compile(r"(token|secret|password|passwd|authorization|api[_-]?key|credential|cookie)", re.I)
 _SECRET_VALUE = re.compile(r"(Bearer\s+[A-Za-z0-9._~+/=-]+|gh[pousr]_[A-Za-z0-9]+|sk-[A-Za-z0-9]{12,}|(?:api[_-]?key|token|secret|password|passwd)\s*[:=]\s*\S+)", re.I)
 
@@ -77,6 +77,23 @@ class ResultsRegistry:
                 BEGIN SELECT RAISE(ABORT,'append-only lessons registry'); END""")
             self._db.execute("""CREATE TRIGGER IF NOT EXISTS lessons_no_delete BEFORE DELETE ON lessons
                 BEGIN SELECT RAISE(ABORT,'append-only lessons registry'); END""")
+            # Explicit, reviewed pairs only. Never infer equivalence from matching content.
+            self._db.execute("""CREATE TABLE IF NOT EXISTS result_aliases(
+                alias_id TEXT PRIMARY KEY NOT NULL REFERENCES results(result_id),
+                canonical_id TEXT NOT NULL REFERENCES results(result_id),
+                reason TEXT NOT NULL CHECK(length(trim(reason)) > 0),
+                CHECK(alias_id <> canonical_id))""")
+            self._db.execute("""CREATE TRIGGER IF NOT EXISTS aliases_validate BEFORE INSERT ON result_aliases
+                WHEN NOT EXISTS (SELECT 1 FROM results a JOIN results b
+                    ON a.project_id=b.project_id AND a.repository=b.repository
+                    WHERE a.result_id=NEW.alias_id AND b.result_id=NEW.canonical_id)
+                OR EXISTS (SELECT 1 FROM result_aliases WHERE alias_id IN (NEW.alias_id,NEW.canonical_id)
+                    OR canonical_id=NEW.alias_id)
+                BEGIN SELECT RAISE(ABORT,'invalid result alias'); END""")
+            self._db.execute("""CREATE TRIGGER IF NOT EXISTS aliases_no_update BEFORE UPDATE ON result_aliases
+                BEGIN SELECT RAISE(ABORT,'append-only result aliases'); END""")
+            self._db.execute("""CREATE TRIGGER IF NOT EXISTS aliases_no_delete BEFORE DELETE ON result_aliases
+                BEGIN SELECT RAISE(ABORT,'append-only result aliases'); END""")
             self._db.execute("INSERT OR REPLACE INTO schema_meta(key,value) VALUES('schema_version',?)", (str(SCHEMA_VERSION),))
             self._db.execute("COMMIT")
         except Exception:
@@ -167,8 +184,11 @@ class ResultsRegistry:
         return dict(zip([d[0] for d in cur.description], row))
 
     def query(self, *, project_id=None, repository=None, outcome=None, requirement_id=None,
-              verification=None, since=None, limit=100):
+              verification=None, since=None, limit=100, reconciled=False):
+        """Read original rows by default. Reconciled queries omit explicit aliases before filtering."""
         sql = "SELECT * FROM results WHERE 1=1"; args = []
+        if reconciled:
+            sql += " AND result_id NOT IN (SELECT alias_id FROM result_aliases)"
         for col, val in [("project_id", project_id), ("repository", repository), ("outcome", outcome),
                          ("requirement_id", requirement_id), ("verification", verification)]:
             if val is not None: sql += " AND %s=?" % col; args.append(val)
@@ -220,7 +240,9 @@ class ResultsRegistry:
         return rows
 
     def export(self):
-        return {"schema_version": SCHEMA_VERSION, "results": self.timeline(), "lessons": self.lessons(limit=None)}
+        aliases = self._db.execute("SELECT alias_id, canonical_id, reason FROM result_aliases ORDER BY alias_id")
+        return {"schema_version": SCHEMA_VERSION, "results": self.timeline(), "lessons": self.lessons(limit=None),
+                "result_aliases": [dict(zip(("alias_id", "canonical_id", "reason"), row)) for row in aliases]}
 
     def close(self):
         if self._db is not None:
