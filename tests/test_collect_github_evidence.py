@@ -9,9 +9,11 @@ spec = importlib.util.spec_from_file_location("collector", ROOT/"scripts"/"colle
 collector = importlib.util.module_from_spec(spec); spec.loader.exec_module(collector)
 class CollectorTests(unittest.TestCase):
     def setUp(self):
-        self.td = tempfile.TemporaryDirectory(); d = Path(self.td.name)
+        self.td = tempfile.TemporaryDirectory()
+        # Cleanups run in reverse order. Close SQLite handles before deleting files on Windows.
+        self.addCleanup(self.td.cleanup)
+        d = Path(self.td.name)
         self.args = dict(registry=str(d/"r.db"), ledger=str(d/"l.db"), outbox_path=str(d/"o.db"))
-    def tearDown(self): self.td.cleanup()
     def run_data(self, rid=1, status="completed", conclusion="success", attempt=1, updated="2027-01-01T00:00:00Z"):
         return {"workflow_runs":[{"id":rid,"status":status,"conclusion":conclusion,"run_attempt":attempt,
             "created_at":"2027-01-01T00:00:00Z","updated_at":updated,"event":"push","head_branch":"main",
