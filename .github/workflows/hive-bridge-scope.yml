@@ -1,0 +1,62 @@
+name: hive-bridge-scope
+on:
+  pull_request:
+    paths:
+      - 'federation/node_process.py'
+      - 'federation/tests/test_node_bridge_scope.py'
+      - 'federation/ENGINEERING_READ_SCOPE.md'
+      - '.github/workflows/hive-bridge-scope.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'federation/node_process.py'
+      - 'federation/tests/test_node_bridge_scope.py'
+      - 'federation/ENGINEERING_READ_SCOPE.md'
+      - '.github/workflows/hive-bridge-scope.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-node:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify local scope and federation regressions
+        run: python -m unittest discover -s federation/tests -p 'test_*.py' -v
+  bridge-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jayprophit/Agent-Bridge
+          ref: 00d87d193066c7dba6124d9fac93beb2167ad7a5
+          path: _agent_bridge
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact Agent-Bridge and qualify read-only integration
+        env:
+          AGENT_BRIDGE_DIR: ${{ github.workspace }}/_agent_bridge
+        run: |
+          set -euo pipefail
+          test "$(git -C "$AGENT_BRIDGE_DIR" rev-parse HEAD)" = 00d87d193066c7dba6124d9fac93beb2167ad7a5
+          python federation/qualify_engineering_bridge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hive-bridge-scope-integration
+          path: federation-engineering-report.json

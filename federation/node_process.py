@@ -2,10 +2,15 @@
 """Run one independent Hive Mind node process with local handlers and HTTP endpoints."""
 from __future__ import annotations
 import argparse, hashlib, json, signal, sys, time, urllib.parse, urllib.request
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from federation.node import FederationNode
+from federation.node import FederationNode, FederationError
 from federation.http_transport import NodeHTTPServer
+
+class _RefuseBridgeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -21,15 +26,33 @@ def main():
     node.register_handler("math.add", lambda p: int(p.get("a", 0)) + int(p.get("b", 0)))
     if args.agent_bridge_url:
         base = args.agent_bridge_url.rstrip("/")
+        parsed = urllib.parse.urlsplit(base)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or parsed.username or parsed.password or parsed.query or parsed.fragment):
+            ap.error("agent bridge URL must be an explicit HTTP(S) endpoint")
+        if not args.agent_bridge_root.strip():
+            ap.error("agent bridge requires an operator-configured workspace root")
+        configured_root = args.agent_bridge_root
+        # The node's authority is the configured endpoint, not another origin
+        # selected by a redirect or ambient process proxy settings.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _RefuseBridgeRedirect())
+
         def _engineering_file_read(payload):
-            path = str((payload or {}).get("path", "")).strip()
-            if not path: raise ValueError("path is required")
-            root = str((payload or {}).get("root", args.agent_bridge_root))
-            q = urllib.parse.urlencode({"root": root, "path": path})
+            if not isinstance(payload, dict):
+                raise FederationError("read payload must be an object", "invalid_request")
+            if "root" in payload and payload["root"] != configured_root:
+                raise FederationError("requested root is outside configured workspace", "permission_denied")
+            path = payload.get("path")
+            if (not isinstance(path, str) or not path.strip() or "\x00" in path
+                    or PurePosixPath(path).is_absolute()
+                    or PureWindowsPath(path).drive or PureWindowsPath(path).root
+                    or ".." in PurePosixPath(path).parts or ".." in PureWindowsPath(path).parts):
+                raise FederationError("read path must be relative to configured workspace", "invalid_request")
+            q = urllib.parse.urlencode({"root": configured_root, "path": path})
             req = urllib.request.Request(base + "/v1/workspace/file?" + q, method="GET")
             if args.agent_bridge_token: req.add_header("Authorization", "Bearer " + args.agent_bridge_token)
             try:
-                with urllib.request.urlopen(req, timeout=8) as r: data = json.loads(r.read().decode())
+                with opener.open(req, timeout=8) as r: data = json.loads(r.read().decode())
             except Exception as exc:
                 raise RuntimeError("agent-bridge request failed: " + type(exc).__name__)
             if not isinstance(data, dict) or not data.get("ok"):
