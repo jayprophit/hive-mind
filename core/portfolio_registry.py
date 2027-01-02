@@ -1,5 +1,6 @@
 """Authoritative active-project and absorbed-project identity registry."""
 from __future__ import annotations
+import json
 ACTIVE_PROJECTS = {
     "agent-bridge": "jayprophit/Agent-Bridge",
     "agent-bridge-comm": "jayprophit/agent-bridge-comm",
@@ -60,10 +61,19 @@ def coverage_from_results(results):
     for row in results:
         if not isinstance(row, dict): continue
         # Collection failures are valid history but do not establish ingestion coverage.
-        if (row.get("component_id") == "github_actions" and row.get("outcome") == "ERROR"
-                and ("collection failed" in str(row.get("actual", "")).lower()
-                     or "error_type" in str(row.get("evidence_json", "")))):
-            continue
+        if row.get("component_id") == "github_actions" and row.get("outcome") == "ERROR":
+            evidence = row.get("evidence_json") or row.get("evidence") or {}
+            if isinstance(evidence, str):
+                try:
+                    evidence = json.loads(evidence)
+                except ValueError:
+                    evidence = {}
+            kind = evidence.get("kind") if isinstance(evidence, dict) else None
+            if kind == "collection_error":
+                continue
+            if not kind and ("collection failed" in str(row.get("actual", "")).lower()
+                             or "error_type" in str(row.get("evidence_json", ""))):
+                continue
         repo = row.get("repository")
         try: present.append(canonical_repository(repo))
         except PortfolioIdentityError: pass

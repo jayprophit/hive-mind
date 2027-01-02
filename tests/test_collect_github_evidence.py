@@ -117,4 +117,75 @@ class CollectorTests(unittest.TestCase):
             with redirect_stdout(buf): rc2 = collector.main(["--repos","o/r2","--registry",self.args["registry"],"--ledger",self.args["ledger"],"--outbox",self.args["outbox_path"]])
         self.assertEqual(rc2, 1)
 
+    def job(self, jid=8, rid=1):
+        return {"id":jid, "run_id":rid, "name":"linux", "status":"completed",
+                "conclusion":"failure", "completed_at":"2027-01-01T00:10:00Z",
+                "steps":[{"number":1, "name":"check", "status":"completed", "conclusion":"failure"}]}
+
+    def test_job_pages_replay_and_step_outcome(self):
+        def fetch(url, token):
+            if "/jobs?" not in url:
+                return self.run_data(attempt=2)
+            self.assertIn("/runs/1/attempts/2/jobs?", url)
+            return {"jobs":[self.job(int(url.split("=")[-1]))], "total_count":2}
+        def run():
+            return collector.collect(["jayprophit/hive-mind"], include_jobs=True, fetcher=fetch, **self.args)
+        self.assertEqual(len(run()["ingested"]), 3)
+        self.assertEqual(run()["ingested"], [])
+        reg = ResultsRegistry(self.args["registry"])
+        self.addCleanup(reg.close)
+        jobs = reg.query(outcome="FAIL")
+        self.assertEqual(len(jobs), 2)
+        self.assertEqual(json.loads(jobs[0]["evidence_json"])["steps"][0]["conclusion"], "failure")
+        self.assertEqual(jobs[0]["project_id"], "hive-mind")
+
+    def test_job_error_does_not_drop_later_run(self):
+        def fetch(url, token):
+            if "/jobs?" not in url:
+                return {"workflow_runs":[self.run_data(i)["workflow_runs"][0] for i in (1,2)]}
+            if "/runs/1/" in url:
+                return {"jobs":[], "total_count":1}
+            return {"jobs":[self.job(rid=2)], "total_count":1}
+        r = collector.collect(["o/r"], fetcher=fetch, include_jobs=True, **self.args)
+        self.assertEqual(len(r["ingested"]), 4)
+        self.assertEqual(r["errors"][0]["run_id"], 1)
+        reg = ResultsRegistry(self.args["registry"])
+        self.addCleanup(reg.close)
+        self.assertEqual(json.loads(reg.query(outcome="ERROR")[0]["evidence_json"])["kind"], "collection_error")
+        self.assertEqual(reg.query(outcome="FAIL")[0]["workflow_id"], "2")
+
+    def test_repeated_page_or_wrong_run_denied(self):
+        run = self.run_data()["workflow_runs"][0]
+        for job in (self.job(), self.job(rid=3), dict(self.job(), run_attempt=3)):
+            with self.assertRaises(ValueError):
+                list(collector.job_events("o/r", run, lambda *_: {"jobs":[job],"total_count":2}, None))
+
+    def test_step_change_preserved_and_redacted(self):
+        run = self.run_data()["workflow_runs"][0]
+        job = self.job()
+        job["steps"][0]["name"] = "password=abcxyz"
+        old = collector.job_event("o/r", run, job)
+        job["steps"][0]["conclusion"] = "success"
+        new = collector.job_event("o/r", run, job)
+        self.assertNotEqual(old["event_id"], new["event_id"])
+        ob = Outbox(self.args["outbox_path"])
+        self.addCleanup(ob.close)
+        ob.enqueue(old)
+        self.assertNotIn("abcxyz", json.dumps(ob.pending()))
+
+    def test_portfolio_cli_uses_registry(self):
+        with mock.patch.object(collector, "collect", return_value={"ingested":[],"errors":[]}) as call:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(collector.main(["--portfolio","--include-jobs"]), 0)
+            self.assertEqual(call.call_args.args[0], collector.active_repositories())
+            self.assertTrue(call.call_args.kwargs["include_jobs"])
+
+    def test_structured_coverage(self):
+        from core.portfolio_registry import coverage_from_results
+        row = dict(component_id="github_actions", repository="jayprophit/Genesis", outcome="ERROR",
+                   evidence_json='{"kind":"collection_error"}', actual="network issue")
+        self.assertEqual(coverage_from_results([row])["count"], 0)
+        row.update(evidence_json='{"kind":"workflow_job"}', actual="collection failed")
+        self.assertEqual(coverage_from_results([row])["count"], 1)
+
 if __name__ == "__main__": unittest.main()
