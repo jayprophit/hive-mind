@@ -100,8 +100,12 @@ class DurableNonceStore:
 
     def _connect(self):
         con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
-        con.execute("PRAGMA synchronous=FULL")
+        try:
+            con.execute("PRAGMA journal_mode=WAL")
+            con.execute("PRAGMA synchronous=FULL")
+        except Exception:
+            con.close()
+            raise
         return con
 
     def use(self, nonce: str, expires_at: float) -> bool:
@@ -150,8 +154,12 @@ class IdempotencyStore:
 
     def _connect(self):
         con = sqlite3.connect(self.db_path, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
-        con.execute("PRAGMA synchronous=FULL")
+        try:
+            con.execute("PRAGMA journal_mode=WAL")
+            con.execute("PRAGMA synchronous=FULL")
+        except Exception:
+            con.close()
+            raise
         return con
 
     def _row(self, con, op_id):

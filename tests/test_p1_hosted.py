@@ -133,6 +133,10 @@ class MultiProcessQualificationTests(unittest.TestCase):
             finally:
                 if proc.poll() is None:
                     proc.kill()
+                    proc.wait(timeout=15)
+                for stream in (proc.stdout, proc.stderr):
+                    if stream is not None:
+                        stream.close()
             rid = line
             ledger = DurableBudgetLedger(db)
             self.assertEqual(ledger.status("a1")["reserved"], 2.0)

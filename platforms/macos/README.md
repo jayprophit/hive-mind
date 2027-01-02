@@ -1,7 +1,13 @@
 # macOS
 
-Supported. Paths resolve to `~/Library/Application Support`; binaries are looked up
-in `/opt/homebrew/bin` and `/usr/local/bin` as well as `PATH`.
+Supported on native macOS Intel x64 and Apple Silicon ARM64. Paths resolve to
+`~/Library/Application Support`; binaries are looked up in `/opt/homebrew/bin`
+and `/usr/local/bin` as well as `PATH`.
+
+CI qualifies both architectures on hosted runners: `macos-15-intel` (expected
+`Darwin`/`x86_64`) and `macos-15` (expected `Darwin`/`arm64`). Each job verifies
+host OS/architecture, runs the full repository and federation regression suites,
+bootstrap dry-run/apply and doctor checks. See `docs/CROSS-PLATFORM-QUALIFICATION.md`.
 
 ## Install
 
