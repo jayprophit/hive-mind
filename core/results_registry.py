@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 OUTCOMES = {"PASS", "FAIL", "PARTIAL", "BLOCKED", "SKIPPED", "ERROR", "REGRESSION",
             "INCONCLUSIVE", "CANCELLED", "PENDING", "FLAKY", "NOT_TESTED"}
-VERIFICATION = ("reported", "locally_verified", "remotely_verified", "independently_accepted", "unknown")
+VERIFICATION = ("unknown", "reported", "locally_verified", "remotely_verified", "independently_accepted")
 _VRANK = {v: i for i, v in enumerate(VERIFICATION)}
 SCHEMA_VERSION = 2
 _SECRET_KEY = re.compile(r"(token|secret|password|passwd|authorization|api[_-]?key|credential|cookie)", re.I)
@@ -28,14 +28,16 @@ def _text(value):
 
 def _ts(value):
     if value is None:
-        return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        value = datetime.now(timezone.utc).isoformat()
     if not isinstance(value, str) or not value:
         raise ResultsRegistryError("timestamp must be ISO-8601 string")
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError as exc:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:  # legacy records used naive UTC
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
+    except (ValueError, OverflowError) as exc:
         raise ResultsRegistryError("invalid timestamp") from exc
-    return value
 
 class ResultsRegistry:
     def __init__(self, path):
@@ -43,6 +45,7 @@ class ResultsRegistry:
         self._db = None
         try:
             self._db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
+            self._db.create_function("utc_stamp", 1, _ts, deterministic=True)
             self._db.execute("PRAGMA journal_mode=WAL")
             self._db.execute("PRAGMA synchronous=FULL")
             self._db.execute("PRAGMA foreign_keys=ON")
@@ -113,6 +116,7 @@ class ResultsRegistry:
         rid = result_id or "RES-" + secrets.token_hex(12)
         ts = _ts(timestamp)
         con = self._tx()
+        upgraded = False
         try:
             if previous_result_id and not con.execute("SELECT 1 FROM results WHERE result_id=?", (previous_result_id,)).fetchone():
                 raise ResultsRegistryError("previous_result_id does not exist")
@@ -121,14 +125,25 @@ class ResultsRegistry:
             if deduplicate or fingerprint:
                 old = con.execute("SELECT result_id,verification FROM results WHERE fingerprint=?", (fp,)).fetchone()
                 if old:
-                    if _VRANK[verification] > _VRANK.get(old[1], -1):
-                        # Preserve both original record and verification upgrade via a linked append.
-                        previous_result_id = previous_result_id or old[0]
-                        rid = "RES-" + secrets.token_hex(12)
-                        fp = hashlib.sha256((fp + "|verification|" + verification).encode()).hexdigest()
-                    else:
+                    # Include upgrades written by earlier versions without rewriting history.
+                    best_id, best_level = old
+                    best_fp = fp
+                    for level in reversed(VERIFICATION):
+                        if _VRANK[level] <= _VRANK[best_level]:
+                            break
+                        candidate = hashlib.sha256((fp + "|verification|" + level).encode()).hexdigest()
+                        match = con.execute("SELECT result_id FROM results WHERE fingerprint=? AND verification=?",
+                                            (candidate, level)).fetchone()
+                        if match:
+                            best_id, best_level, best_fp = match[0], level, candidate
+                            break
+                    if _VRANK[verification] <= _VRANK[best_level]:
                         con.execute("ROLLBACK")
-                        return {"ok": True, "deduplicated": True, "result_id": old[0], "fingerprint": fp, "verification_upgraded": False}
+                        return {"ok": True, "deduplicated": True, "result_id": best_id,
+                                "fingerprint": best_fp, "verification_upgraded": False}
+                    previous_result_id = best_id
+                    upgraded = True
+                    fp = hashlib.sha256((fp + "|verification|" + verification).encode()).hexdigest()
             con.execute("""INSERT INTO results(result_id,project_id,repository,requirement_id,component_id,
                 experiment_id,test_id,commit_sha,branch,workflow_id,environment_json,expected,actual,outcome,
                 evidence_json,root_cause,remediation_id,previous_result_id,lesson_id,verification,source,
@@ -139,7 +154,7 @@ class ResultsRegistry:
                  previous_result_id, lesson_id, verification, source_t, ts, fp, canonical))
             con.execute("COMMIT")
             return {"ok": True, "deduplicated": False, "result_id": rid, "fingerprint": fp, "timestamp": ts,
-                    "verification_upgraded": bool(deduplicate or fingerprint) and previous_result_id is not None}
+                    "verification_upgraded": upgraded}
         except Exception:
             con.execute("ROLLBACK"); raise
         finally:
@@ -157,15 +172,15 @@ class ResultsRegistry:
         for col, val in [("project_id", project_id), ("repository", repository), ("outcome", outcome),
                          ("requirement_id", requirement_id), ("verification", verification)]:
             if val is not None: sql += " AND %s=?" % col; args.append(val)
-        if since: sql += " AND timestamp>=?"; args.append(since)
-        sql += " ORDER BY timestamp ASC, result_id ASC"
+        if since is not None: sql += " AND utc_stamp(timestamp)>=?"; args.append(_ts(since))
+        sql += " ORDER BY utc_stamp(timestamp) ASC, result_id ASC"
         if limit is not None: sql += " LIMIT ?"; args.append(int(limit))
         cur = self._db.execute(sql, args)
         return [dict(zip([d[0] for d in cur.description], r)) for r in cur.fetchall()]
 
     def search(self, text, *, limit=100):
         like = "%" + str(_redact(str(text))) + "%"
-        cur = self._db.execute("SELECT * FROM results WHERE payload_json LIKE ? OR root_cause LIKE ? OR evidence_json LIKE ? ORDER BY timestamp ASC LIMIT ?", (like, like, like, int(limit)))
+        cur = self._db.execute("SELECT * FROM results WHERE payload_json LIKE ? OR root_cause LIKE ? OR evidence_json LIKE ? ORDER BY utc_stamp(timestamp) ASC LIMIT ?", (like, like, like, int(limit)))
         return [dict(zip([d[0] for d in cur.description], r)) for r in cur.fetchall()]
 
     def record_lesson(self, *, title, confidence, verification, project_id=None, context="",
@@ -195,14 +210,14 @@ class ResultsRegistry:
         sql = "SELECT * FROM lessons WHERE 1=1"; args = []
         if project_id: sql += " AND project_id=?"; args.append(project_id)
         if verification: sql += " AND verification=?"; args.append(verification)
-        sql += " ORDER BY timestamp ASC"
+        sql += " ORDER BY utc_stamp(timestamp) ASC"
         if limit is not None: sql += " LIMIT ?"; args.append(int(limit))
         cur = self._db.execute(sql, args)
         return [dict(zip([d[0] for d in cur.description], r)) for r in cur.fetchall()]
 
     def timeline(self, *, project_id=None, repository=None):
         rows = self.query(project_id=project_id, repository=repository, limit=None)
-        return sorted(rows, key=lambda r: (r["timestamp"], r["result_id"]))
+        return rows
 
     def export(self):
         return {"schema_version": SCHEMA_VERSION, "results": self.timeline(), "lessons": self.lessons(limit=None)}

@@ -1,8 +1,8 @@
 """End-to-end authorised change preparation and verified publication recording."""
 from __future__ import annotations
 from .active_learning import find_lessons, qualification_requirements_v2, record_application, lesson_effectiveness
-from .portfolio_registry import canonical_project, canonical_repository, coverage_from_results, PortfolioIdentityError
-from .publication_integrity import sha256_bytes, verify_bytes, verify_remote_source, PublicationIntegrityError
+from .portfolio_registry import ACTIVE_PROJECTS, canonical_project, canonical_repository, coverage_from_results, PortfolioIdentityError
+from .publication_integrity import sha256_bytes, verify_remote_source, PublicationIntegrityError
 from .results_registry import ResultsRegistryError
 
 def prepare_change(registry, project_id, text, *, component_id=None, limit=5):
@@ -19,17 +19,31 @@ def record_verified_publication(registry, *, project_id, repository, component_i
     try:
         canonical = canonical_project(project_id); canonical_repo = canonical_repository(repository)
     except PortfolioIdentityError as exc: raise ResultsRegistryError(str(exc)) from exc
-    expected = sha256_bytes(bytes(local_bytes))
-    verify_remote_source(expected, bytes(remote_bytes), expected_size=len(local_bytes))
-    actual = sha256_bytes(bytes(remote_bytes))
-    return record_application(
-        registry, lesson_id=lesson_id, project_id=canonical, repository=canonical_repo,
-        component_id=component_id, outcome="PASS", verification="remotely_verified",
-        expected="published source matches locally qualified source",
-        actual="retrieved source hash matches local hash",
-        evidence={"path": path, "remote_sha256": actual, "local_sha256": expected,
-                  "retrieval_url": retrieval_url, "workflow_id": workflow_id},
-        commit_sha=commit_sha, workflow_id=workflow_id, attempt_id=attempt_id)
+    if canonical != canonical_repo:
+        raise ResultsRegistryError("repository does not belong to project")
+    local, remote = bytes(local_bytes), bytes(remote_bytes)
+    expected, actual = sha256_bytes(local), sha256_bytes(remote)
+
+    def persist(outcome, description):
+        return record_application(
+            registry, lesson_id=lesson_id, project_id=canonical,
+            repository=ACTIVE_PROJECTS[canonical], component_id=component_id,
+            outcome=outcome, verification="locally_verified",
+            expected="supplied publication bytes match local bytes",
+            actual=description,
+            evidence={"path": path, "remote_sha256": actual, "local_sha256": expected,
+                      "remote_size": len(remote), "local_size": len(local),
+                      "retrieval_url": retrieval_url, "workflow_id": workflow_id,
+                      "provenance": "caller_supplied"},
+            commit_sha=commit_sha, workflow_id=workflow_id, attempt_id=attempt_id)
+
+    # A comparison cannot authenticate the origin of caller-supplied bytes.
+    try:
+        verify_remote_source(expected, remote, expected_size=len(local))
+    except PublicationIntegrityError as exc:
+        persist("FAIL", str(exc))
+        raise
+    return persist("PASS", "supplied bytes match")
 
 def operational_summary(registry, *, project_id=None, lesson_id=None):
     rows = registry.query(limit=None)
@@ -40,5 +54,6 @@ def operational_summary(registry, *, project_id=None, lesson_id=None):
     summary = {"schema": "hive.operational-summary/v1", "results": len(rows),
                "coverage": coverage_from_results(rows)}
     if lesson_id:
-        summary["lesson_effectiveness"] = lesson_effectiveness(registry, lesson_id)
+        summary["lesson_effectiveness"] = lesson_effectiveness(
+            registry, lesson_id, project_id=canonical if project_id else None)
     return summary

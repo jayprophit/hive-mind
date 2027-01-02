@@ -81,8 +81,8 @@ def record_application(registry, *, lesson_id, project_id, repository, component
         expected=expected, actual=actual, environment={"lesson_id": lesson_id, "component_id": component_id, "attempt_id": aid},
         evidence=ev, verification=verification, source="active_learning", component_id=component_id,
         commit_sha=commit_sha, workflow_id=workflow_id, timestamp=timestamp, lesson_id=lesson_id)
-def lesson_effectiveness(registry, lesson_id, *, commit_sha=None, component_id=None):
-    rows = registry.query(limit=None)
+def lesson_effectiveness(registry, lesson_id, *, commit_sha=None, component_id=None, project_id=None):
+    rows = registry.query(project_id=project_id, limit=None)
     apps = []; excluded_fixture = 0
     for r in rows:
         if r.get("lesson_id") != lesson_id or r.get("source") != "active_learning": continue

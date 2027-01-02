@@ -21,12 +21,27 @@ class OperationalCycleTests(unittest.TestCase):
         res=record_verified_publication(self.r, project_id="hive-mind", repository="jayprophit/hive-mind", component_id="publisher",
             lesson_id=self.l, commit_sha=sha, path="core/x.py", local_bytes=b, remote_bytes=b,
             retrieval_url="https://raw.githubusercontent.com/jayprophit/hive-mind/"+sha+"/core/x.py", attempt_id="ATT-PUB1")
-        row=self.r.get(res["result_id"]); self.assertEqual(row["verification"],"remotely_verified")
+        row=self.r.get(res["result_id"]); self.assertEqual(row["verification"],"locally_verified")
         self.assertEqual(operational_summary(self.r, lesson_id=self.l)["lesson_effectiveness"]["applications"],1)
-    def test_mismatched_remote_bytes_rejected_without_record(self):
+        self.assertEqual(row["repository"], "jayprophit/hive-mind")
+        other = operational_summary(self.r, project_id="genesis", lesson_id=self.l)
+        self.assertEqual(other["lesson_effectiveness"]["applications"], 0)
+        self.assertEqual(operational_summary(self.r)["coverage"]["count"], 1)
+
+    def test_cross_project_publication_denied(self):
+        with self.assertRaisesRegex(ResultsRegistryError, "does not belong"):
+            record_verified_publication(self.r, project_id="genesis", repository="jayprophit/hive-mind",
+                component_id="publisher", lesson_id=self.l, commit_sha="a"*40, path="core/x.py",
+                local_bytes=b"x", remote_bytes=b"x", retrieval_url="https://example.org")
+        self.assertEqual(self.r.query(), [])
+
+    def test_mismatched_remote_bytes_recorded_and_rejected(self):
         with self.assertRaises(PublicationIntegrityError):
             record_verified_publication(self.r, project_id="hive-mind", repository="jayprophit/hive-mind", component_id="publisher",
                 lesson_id=self.l, commit_sha="a"*40, path="core/x.py", local_bytes=b"local", remote_bytes=b"remote",
                 retrieval_url="https://raw.githubusercontent.com/jayprophit/hive-mind/"+("a"*40)+"/core/x.py", attempt_id="ATT-PUB2")
-        self.assertEqual(operational_summary(self.r, lesson_id=self.l)["results"],0)
+        row, = self.r.query()
+        self.assertEqual(row["outcome"], "FAIL")
+        self.assertEqual(row["lesson_id"], self.l)
+        self.assertEqual(row["verification"], "locally_verified")
 if __name__=="__main__": unittest.main()

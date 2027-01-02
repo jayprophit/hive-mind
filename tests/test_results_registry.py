@@ -58,6 +58,26 @@ class ResultsRegistryTests(unittest.TestCase):
         self.assertEqual(self.reg.get(r2["result_id"])["verification"], "remotely_verified")
         self.assertEqual(self.reg.get(r2["result_id"])["previous_result_id"], r1["result_id"])
 
+    def test_upgrade_retry_chain_and_unknown_rank(self):
+        def add(level):
+            return self.rec(verification=level, deduplicate=True)["result_id"]
+        first = add("unknown")
+        local = add("locally_verified")
+        self.assertEqual(add("locally_verified"), local)
+        remote = add("remotely_verified")
+        self.assertEqual(self.reg.get(local)["previous_result_id"], first)
+        self.assertEqual(self.reg.get(remote)["previous_result_id"], local)
+        self.assertEqual(add("unknown"), remote)
+        self.assertEqual(add("reported"), remote)
+        self.assertEqual(len(self.reg.query()), 3)
+
+    def test_order_by_instant_including_legacy_offsets(self):
+        later = self.rec(timestamp="2027-01-01T00:00:00.000002Z")["result_id"]
+        earlier = self.rec(timestamp="2027-01-01T01:00:00.000001+01:00")["result_id"]
+        self.assertEqual(self.reg.get(earlier)["timestamp"], "2027-01-01T00:00:00.000001Z")
+        self.assertEqual([r["result_id"] for r in self.reg.timeline()], [earlier, later])
+        self.assertEqual(len(self.reg.query(since="2026-12-31T19:00:00.000002-05:00")), 1)
+
     def test_boolean_and_invalid_timestamp_rejected(self):
         with self.assertRaises(ResultsRegistryError): self.rec(timestamp="not-a-date")
         with self.assertRaises(ResultsRegistryError): self.rec(timestamp=True)
